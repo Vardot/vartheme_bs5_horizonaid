@@ -26,21 +26,16 @@
 # extension-installer) under .phpstan-tools/ - it never touches Canvas or any
 # other contrib module, so the crash cannot recur.
 #
-# The theme owns three PHP files, listed under `paths` below. `excludePaths`
+# The theme's PHP lives in src/ (the #[Hook] classes) and scripts/, listed under
+# `paths` below. `excludePaths`
 # covers the case where the CLI path argument (`.`) takes precedence over
 # `paths`.
 parameters:
   level: 1
 
   paths:
-    - vartheme_bs5_horizonaid.theme
-    - theme-settings.php
     - src
-
-  # `.theme` is PHP; PHPStan only reads `.php` unless told otherwise.
-  fileExtensions:
-    - php
-    - theme
+    - scripts
 
   excludePaths:
     analyseAndScan:
@@ -52,12 +47,12 @@ parameters:
       - dist/*
       - .phpstan-tools/*
 
-  # Drupal's procedural theme layer legitimately uses global functions and untyped
-  # hook signatures; do not report the absence of type hints in them.
+  # The hook methods keep Drupal's untyped hook signatures; do not report the
+  # absence of type hints in them.
   treatPhpDocTypesAsCertain: false
 
   # Teach PHPStan about Drupal's own procedural global functions used by this
-  # theme's hooks (base_path(), theme_get_setting()). These are declared in
+  # theme's hooks (base_path()). These are declared in
   # Drupal core's *.inc files, which are include_once'd at bootstrap time.
   # Composer's class autoloader never loads them, so without this PHPStan
   # reports a false "Function ... not found" for perfectly valid Drupal API use.
