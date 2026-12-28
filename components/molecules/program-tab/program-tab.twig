@@ -101,25 +101,26 @@
 {% set link_context_attributes = link_context_attributes.addClass(['visually-hidden']) %}
 {% set link_content %}{{ link_label }}<span{{ link_context_attributes }}> {{ card_title }}</span>{% endset %}
 
+{# Logic: without an image, a light box keeps the room for the card. #}
+{% set has_image = image.src|default('') is not empty %}
+{% set media_attributes = create_attribute().addClass(['program-tab__media']|merge(has_image ? [] : ['bg-light', 'ratio', ratio])) %}
+
 {# Print the HTML. #}
 <div{{ attributes }}>
   <button{{ nav_button_attributes }}>{{ title }}</button>
 
   <div class="program-tab__panel position-relative rounded-4 overflow-hidden shadow-sm">
-    <div class="program-tab__media">
-      {{ include('vartheme_bs5_horizonaid:image', {
-        media: {
-          src: image.src|default(''),
-          alt: image.alt|default(''),
-          width: image.width|default(null),
-          height: image.height|default(null),
-        },
-        ratio: ratio,
-        fit: 'object-fit-cover',
-        width: 'w-100',
-        rounded: 'rounded-0',
-        loading: 'lazy',
-      }, false, true) }}
+    <div{{ media_attributes }}>
+      {% if has_image %}
+        {{ include('vartheme_bs5_horizonaid:image', {
+          media: image,
+          ratio: ratio,
+          fit: 'object-fit-cover',
+          width: 'w-100',
+          rounded: 'rounded-0',
+          loading: 'lazy',
+        }, false, true) }}
+      {% endif %}
     </div>
 
     <div class="program-tab__card bg-white p-4 p-lg-5 d-flex flex-column justify-content-center">

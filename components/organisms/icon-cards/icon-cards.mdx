@@ -1,0 +1,39 @@
+import { Meta, Source, Canvas, Controls, Stories } from '@storybook/addon-docs/blocks';
+import * as IconCardsStories from './icon-cards.stories.json';
+import templateSource from './icon-cards.twig?raw';
+
+<Meta of={IconCardsStories} name="Docs" />
+
+# Icon Cards
+
+A grid of cards from two lists: the titles and their texts. It prints one Icon Text Card for each item, so a layout may show a field with any number of values.
+
+- Two cards in a row. The icon and the color follow the place of the card: people, check, handshake, search, then again from the start.
+- The icons are decoration, so their `alt` text is empty.
+- Empty lists print nothing.
+
+> ### Bootstrap documentation
+> - [Columns](https://getbootstrap.com/docs/5.3/layout/grid/#row-columns)
+> - [Cards](https://getbootstrap.com/docs/5.3/components/card/)
+
+## Properties
+
+<Canvas of={IconCardsStories.Default} />
+<Controls of={IconCardsStories.Default} />
+
+## Stories
+
+<Stories of={IconCardsStories} />
+
+## Example
+
+```twig
+{{ include('vartheme_bs5_horizonaid:icon-cards', {
+  titles: ['First title', 'Second title', 'Third title', 'Fourth title'],
+  texts: ['First text', 'Second text', 'Third text', 'Fourth text'],
+}, with_context = false) }}
+```
+
+## Source code
+[//]: # (Twig Template source code)
+<Source code={templateSource} />

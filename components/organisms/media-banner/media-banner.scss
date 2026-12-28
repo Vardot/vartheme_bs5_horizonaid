@@ -113,6 +113,8 @@
       grid-column: 1;
       justify-self: start;
       width: var(--desktop-columns-4col, 22.4375rem);
+      min-width: min-content;
+      max-width: calc(100% - var(--media-banner-content-offset-start) * 2);
       margin: 0;
       margin-inline-start: var(--media-banner-content-offset-start);
     }

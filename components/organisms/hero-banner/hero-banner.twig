@@ -83,21 +83,18 @@
 {# Print the HTML. #}
 <div{{ attributes }}>
   <div{{ media_attributes }}>
-    {{ include('vartheme_bs5_horizonaid:image', {
-      media: {
-        src: media.src|default(''),
-        alt: media.alt|default(''),
-        width: media.width|default(''),
-        height: media.height|default(''),
-      },
-      fit: 'object-fit-cover',
-      width: 'w-100',
-      align: 'me-auto',
-      rounded: atom_image_rounded,
-      ratio: 'ratio-auto',
-      loading: 'eager',
-      cover_fill: true,
-    }, false, true) }}
+    {% if media.src|default('') is not empty %}
+      {{ include('vartheme_bs5_horizonaid:image', {
+        media: media,
+        fit: 'object-fit-cover',
+        width: 'w-100',
+        align: 'me-auto',
+        rounded: atom_image_rounded,
+        ratio: 'ratio-auto',
+        loading: 'eager',
+        cover_fill: true,
+      }, false, true) }}
+    {% endif %}
   </div>
 
   {% if content_slot %}

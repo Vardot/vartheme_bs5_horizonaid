@@ -47,7 +47,8 @@
 <div{{ attributes }}>
   {% if has_slot_content %}
     {{ accordion_content }}
-  {% else %}
+  {% elseif canvas_is_preview|default(false) %}
+    {# Only the editor sees two sample items while the slot is empty. #}
     {% set demo_1_content %}<p class="mb-0">Lorem ipsum dolor sit amet, consectetur adipisicing elit.</p>{% endset %}
     {{ include('vartheme_bs5_horizonaid:accordion-block', {
       title: 'Accordion 1',

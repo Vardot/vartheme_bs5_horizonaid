@@ -98,7 +98,7 @@
  # component already treated as needing white text) so the section stays
  # legible against any of the available background colors.
  #}
-{% set dark_backgrounds = ['bg-primary', 'bg-secondary', 'bg-success', 'bg-danger', 'bg-dark', 'bg-black', 'bg-accent'] %}
+{% set dark_backgrounds = ['bg-secondary', 'bg-accent', 'bg-success', 'bg-danger', 'bg-dark', 'bg-black', 'bg-body-tertiary'] %}
 {% set is_dark_background = background_color in dark_backgrounds %}
 {% set text_color_class = is_dark_background ? 'text-white' : '' %}
 {% set heading_text_color = is_dark_background ? 'text-white' : 'text-dark' %}

@@ -13,7 +13,6 @@ use Drupal\Core\Hook\Attribute\Hook;
 use Drupal\Core\Language\LanguageInterface;
 use Drupal\Core\Language\LanguageManagerInterface;
 use Drupal\Core\Path\PathMatcherInterface;
-use Drupal\Core\Render\Element;
 use Drupal\Core\Routing\RouteMatchInterface;
 use Drupal\Core\Session\AccountInterface;
 use Drupal\Core\Session\AccountProxyInterface;
@@ -210,36 +209,27 @@ class ThemeHooks {
       }
     }
 
-    // Canvas page regions drop the page title block, so give 4xx pages their h1.
-    $route_match = $this->routeMatch;
-    if (in_array($route_match->getRouteName(), ['system.401', 'system.403', 'system.404'], TRUE)
-      && isset($variables['page']['content'])
-      && !$this->regionHasPageTitle($variables['page']['content'])) {
-      $variables['page']['content']['vartheme_bs5_horizonaid_page_title'] = [
-        '#type' => 'page_title',
-        '#title' => $this->titleResolver->getTitle($this->requestStack->getCurrentRequest(), $route_match->getRouteObject()),
-        '#weight' => -100,
-      ];
-    }
-
-  }
-
-  /**
-   * Checks whether a region already renders a page title block.
-   *
-   * @param array $region
-   *   The region render array.
-   *
-   * @return bool
-   *   TRUE when the region holds a page title block.
-   */
-  protected function regionHasPageTitle(array $region): bool {
-    foreach (Element::children($region) as $key) {
-      if (($region[$key]['#base_plugin_id'] ?? NULL) === 'page_title_block') {
-        return TRUE;
+    // Pages that are not built in Drupal Canvas have no title of their own. The
+    // page component prints this one when the content comes without an h1.
+    $routes_without_title = [
+      'entity.taxonomy_term.canonical',
+      'entity.webform.canonical',
+      'entity.webform.confirmation',
+      'system.401',
+      'system.403',
+      'system.404',
+    ];
+    $route_name = (string) $this->routeMatch->getRouteName();
+    if (in_array($route_name, $routes_without_title, TRUE) || str_starts_with($route_name, 'view.')) {
+      $title = $this->titleResolver->getTitle($this->requestStack->getCurrentRequest(), $this->routeMatch->getRouteObject());
+      if ($title) {
+        $variables['page_title'] = [
+          '#type' => 'page_title',
+          '#title' => $title,
+        ];
       }
     }
-    return FALSE;
+
   }
 
   /**
@@ -321,6 +311,25 @@ class ThemeHooks {
       }
       if (isset($form['search'])) {
         $form['search']['#attributes']['placeholder'] = $this->t('Search Keyword');
+      }
+    }
+
+    // A new keyword or another date on the search page keeps the ticked filters.
+    // They stand in the "f" parameter of the address, which the forms leave out.
+    if ($form_id === 'views_exposed_form'
+      && in_array($form['#id'] ?? '', ['views-exposed-form-search-results-block', 'views-exposed-form-search-date-block'], TRUE)) {
+      $form['#cache']['contexts'][] = 'url.query_args:f';
+      $filters = $this->requestStack->getCurrentRequest()->query->all()['f'] ?? [];
+      foreach (is_array($filters) ? array_filter($filters, 'is_string') : [] as $key => $filter) {
+        $form["filter_$key"] = [
+          '#type' => 'html_tag',
+          '#tag' => 'input',
+          '#attributes' => [
+            'type' => 'hidden',
+            'name' => "f[$key]",
+            'value' => $filter,
+          ],
+        ];
       }
     }
 

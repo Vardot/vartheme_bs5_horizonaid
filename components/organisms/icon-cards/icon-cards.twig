@@ -1,0 +1,72 @@
+{#
+/**
+ * @file
+ * Vartheme BS5 Horizonaid Starter Kit implementation for the Icon Cards component.
+ *
+ * A grid of icon cards from two lists. Prints one card for each item, so a
+ * layout may show a field with any number of values.
+ *
+ * Available properties:
+ * - titles: The title of each card, in order.
+ * - texts: The text of each card, in the same order.
+ *
+ * Available attributes:
+ * - attributes: HTML attributes for the row.
+ */
+#}
+
+{# AI guidance:
+ # - Do not alter property descriptions or existing logic unless new
+ #   properties are added.
+ # - Keep the structure: 1) variables, 2) logical variable manipulations,
+ #   3) print the HTML.
+ # - Always handle classes as arrays with `merge` (never string
+ #   concatenation) to avoid duplicate classes and data type conflicts.
+ #}
+
+{# Variables: list props. #}
+{% set titles = titles|default([]) %}
+{% set texts = texts|default([]) %}
+
+{# Logic: the icon and the color of a card by its place; a longer list starts again. #}
+{% set looks = [
+  { icon: 'people', color: 'accent' },
+  { icon: 'check', color: 'primary' },
+  { icon: 'handshake', color: 'primary' },
+  { icon: 'search', color: 'accent' },
+] %}
+{% set icon_path = base_path|default('/') ~ 'themes/contrib/vartheme_bs5_horizonaid/components/foundation/images/assets/icon-' %}
+
+{% set count = max(titles|length, texts|length) %}
+{% set attributes = attributes.addClass(['icon-cards', 'row', 'row-cols-1', 'row-cols-md-2', 'g-4']) %}
+
+{# Print the HTML. #}
+{% if count %}
+  <div{{ attributes }}>
+    {% for i in 0..(count - 1) %}
+      {% set look = cycle(looks, i) %}
+      <div class="col">
+        {% embed 'vartheme_bs5_horizonaid:card-icon-text' with {
+          background_color: 'bg-' ~ look.color ~ '-subtle',
+          padded: true,
+          equal_height: true,
+          icon_url: icon_path ~ look.icon ~ '.svg',
+          icon_classes: ['d-inline-flex', 'align-self-start', 'p-3', 'rounded-3', 'bg-' ~ look.color],
+          title: titles[i]|default(''),
+          text: texts[i]|default(''),
+        } only %}
+          {% block content %}
+            <span class="{{ icon_classes|join(' ') }}"><img src="{{ icon_url }}" alt="" width="28" height="28"></span>
+            {{ include('vartheme_bs5_horizonaid:spacer', { size: 'py-5' }, with_context = false) }}
+            {% if title %}
+              {{ include('vartheme_bs5_horizonaid:heading', { heading_text: title, level: 3, text_size: 'h4', attributes: create_attribute({ class: ['mb-2'] }) }, with_context = false) }}
+            {% endif %}
+            {% if text %}
+              {{ include('vartheme_bs5_horizonaid:text', { text: text }, with_context = false) }}
+            {% endif %}
+          {% endblock %}
+        {% endembed %}
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}

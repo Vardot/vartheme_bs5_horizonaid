@@ -37,7 +37,8 @@
  *                      Same enum as number_color. Defaults to `text-black`.
  *
  * Available attributes:
- * - attributes: HTML attributes for the root element.
+ * - attributes: HTML attributes for the root element. With the class `p-0`
+ *               there is no space around the number and the description.
  */
 #}
 
@@ -69,9 +70,10 @@
   'flex-column',
   align,
   background_color_class,
-  'p-4',
-  'p-lg-5',
 ]|filter(v => v is not empty) %}
+{% if not attributes.hasClass('p-0') %}
+  {% set classes = classes|merge(['p-4', 'p-lg-5']) %}
+{% endif %}
 
 {# Logic: number and description class lists. #}
 {% set number_classes = [number_size, number_color, 'lh-1'] %}

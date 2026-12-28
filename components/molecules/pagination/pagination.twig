@@ -156,8 +156,8 @@
 
       {% if items.current and (items.previous or items.next) %}
         <li class="page-item disabled">
-          <span class="page-link">
-            {{ 'Page' ~ items.current|t }}
+          <span class="page-link w-auto px-2 text-nowrap opacity-100">
+            {% trans %}Page {{ items.current }}{% endtrans %}
           </span>
         </li>
       {% endif %}

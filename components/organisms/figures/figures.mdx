@@ -1,0 +1,41 @@
+import { Meta, Source, Canvas, Controls, Stories } from '@storybook/addon-docs/blocks';
+import * as FiguresStories from './figures.stories.json';
+import templateSource from './figures.twig?raw';
+
+<Meta of={FiguresStories} name="Docs" />
+
+# Figures
+
+A row of figures from two lists: the numbers and their descriptions. It prints one Figure for each item, so a layout may show a field with any number of values.
+
+- The longer list sets the number of figures, up to three in a row.
+- Empty lists print nothing.
+
+> ### Bootstrap documentation
+> - [Columns](https://getbootstrap.com/docs/5.3/layout/grid/#row-columns)
+
+## Properties
+
+<Canvas of={FiguresStories.Default} />
+<Controls of={FiguresStories.Default} />
+
+## Stories
+
+<Stories of={FiguresStories} />
+
+## Example
+
+```twig
+{{ include('vartheme_bs5_horizonaid:figures', {
+  numbers: ['48K+', '2.9M', '99%'],
+  descriptions: ['First description', 'Second description', 'Third description'],
+  padded: true,
+  align: 'text-center',
+  number_size: 'display-3',
+  number_color: 'text-secondary',
+}, with_context = false) }}
+```
+
+## Source code
+[//]: # (Twig Template source code)
+<Source code={templateSource} />

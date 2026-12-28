@@ -9,7 +9,7 @@
  * - Headings dropped in the content slot switch to the accent color on hover
  *
  * Available properties:
- * - taxonomy_label: Eyebrow label shown above the content. Defaults to `Webinar`.
+ * - taxonomy_label: Eyebrow label shown above the content. Empty: no label.
  * - date_start: Event start date, shown as-is (e.g. "12 Jun").
  * - date_end: Optional event end date, shown as-is (e.g. "30 Jul"). Leave
  *             empty for a single-day event — only date_start is shown.
@@ -43,7 +43,7 @@
  #}
 
 {# Variables: scalar props with schema defaults. #}
-{% set taxonomy_label = taxonomy_label|default('Webinar') %}
+{% set taxonomy_label = taxonomy_label|default('') %}
 {% set date_start = date_start|default('') %}
 {% set date_end = date_end|default('') %}
 {% set time = time|default('') %}
@@ -181,14 +181,16 @@
 {# Print the HTML. #}
 <div{{ attributes }}>
   <div{{ top_attributes }}>
-    <div{{ taxonomy_attributes }}>
-      <span>{{ taxonomy_label }}</span>
-    </div>
+    {% if taxonomy_label|trim is not empty %}
+      <div{{ taxonomy_attributes }}>
+        <span>{{ taxonomy_label }}</span>
+      </div>
+    {% endif %}
 
     <div{{ content_wrap_attributes }}>
       {% if has_content_slot %}
         {{ content_slot }}
-      {% else %}
+      {% elseif canvas_is_preview|default(false) %}
         <div{{ content_placeholder_attributes }}>Drop content here</div>
       {% endif %}
     </div>
@@ -204,7 +206,8 @@
   </div>
 
   {% if use_stretched_link %}
-    {% set _link_accessible_label = content_slot|striptags|trim %}
+    {# As markup, so that the attribute decodes the text once: "won't", not "won&#039;t". #}
+    {% set _link_accessible_label = { '#markup': content_slot|striptags|trim }|render %}
     {{ include('vartheme_bs5_horizonaid:link', {
       url: link_url,
       target: link_target,

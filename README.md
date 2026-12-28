@@ -2,7 +2,7 @@
 
 # Vartheme BS5 Horizon Aid
 [![pipeline status](https://git.drupalcode.org/project/vartheme_bs5_horizonaid/badges/1.0.x/pipeline.svg)](https://git.drupalcode.org/project/vartheme_bs5_horizonaid/-/pipelines)
-[![Vartheme BS5 Horizon Aid](https://img.shields.io/badge/Vartheme%20BS5%20Horizon%20Aid-1.0.2-0d6efc?labelColor=001d38&style=flat-square)](https://www.drupal.org/project/vartheme_bs5_horizonaid)
+[![Vartheme BS5 Horizon Aid](https://img.shields.io/gitlab/v/tag/project%2Fvartheme_bs5_horizonaid?gitlab_url=https%3A%2F%2Fgit.drupalcode.org&filter=1.0.*&sort=semver&label=Vartheme%20BS5%20Horizon%20Aid&labelColor=001d38&color=0d6efc&style=flat-square)](https://git.drupalcode.org/project/vartheme_bs5_horizonaid/-/tags)
 
 > **1.1.x is the Drupal 12 line** (`1.1.x-dev`, no release yet). It supports Drupal 12 only. Drupal 11 sites update to 1.0.x first, upgrade to Drupal 12, then move to 1.1.x.
 
@@ -38,7 +38,7 @@ You can read a guide on how to install node here:
 https://docs.npmjs.com/getting-started/installing-node
 
 If you prefer to use [Yarn](https://yarnpkg.com) instead of npm, install Yarn by
-following the guide [here](https://yarnpkg.com/docs/install).
+following the guide [here](https://yarnpkg.com/getting-started/install).
 
 #### Step 2
 
