@@ -226,6 +226,27 @@ phpunit:
     - composer create-project $HOST_PROJECT "$SITE_DIR" --no-interaction --no-install --no-scripts
     - cd "$SITE_DIR"
     - composer config minimum-stability dev
+    - composer config prefer-stable true
+    # CI only: contrib without a Drupal 12 release yet resolves through Drupal
+    # Lenient, with the allowed list and the patches of the Varbase 11.1.x line.
+    - composer config allow-plugins.cweagans/composer-patches true
+    - composer config allow-plugins.vardot/varbase-patches true
+    - composer config allow-plugins.oomphinc/composer-installers-extender true
+    - composer config allow-plugins.mglaman/composer-drupal-lenient true
+    - composer global config --no-interaction allow-plugins.mglaman/composer-drupal-lenient true
+    - composer global require --no-interaction --no-progress mglaman/composer-drupal-lenient:^2.0
+    - composer require mglaman/composer-drupal-lenient:^2.0 --no-update
+    - curl -fsSL "https://git.drupalcode.org/project/varbase_project/-/raw/11.1.x/composer.json" -o /tmp/varbase_project.composer.json
+    - |
+      composer config --json extra.drupal-lenient.allowed-list "$(php -r 'echo json_encode(json_decode(file_get_contents("/tmp/varbase_project.composer.json"), TRUE)["extra"]["drupal-lenient"]["allowed-list"]);')"
+    - composer config --json extra.enable-patching true
+    - composer config --json extra.composer-exit-on-patch-failure true
+    - composer config --json extra.composer-patches.allowed-dependency-patches '["vardot/varbase-patches","vardot/drupal-core-patches"]'
+    - composer require vardot/varbase-patches:11.1.x-dev --no-update
+    # CI only, temporary: Recipe Installer Kit 1.0.4 requires Drush ^13, which
+    # does not install on Drupal 12; use the upstream MR !26 (#3574343).
+    - composer config repositories.recipe-installer-kit-mr26 vcs https://git.drupalcode.org/issue/recipe_installer_kit-3574343.git
+    - composer require --no-update "drupal/recipe_installer_kit:dev-3574343-allow-drush-15-for#45cdcf07b1b6bdd2aeebc19ec7e17b48498dbc70 as 1.0.4"
     # Keep the site template a recipe folder instead of unpacking it into the root.
     - composer config extra.drupal-recipe-unpack.on-require --json false
     # Substitute the checked-out theme for the packaged one; the version alias
@@ -242,11 +263,16 @@ phpunit:
     # Drupal 12 has no Drush: core's dr installs on SQLite, and
     # scripts/ci/drupal-php.php runs PHP against the booted site.
     - export DPHP="php $CI_PROJECT_DIR/scripts/ci/drupal-php.php $SITE_DIR/web"
+    # dr takes the host from the globals; without one the file addresses of the
+    # sample content are not valid.
+    - export HTTP_HOST=default
     - php ./vendor/bin/dr install "$SITE_DIR/recipes/horizonaid" --password="$DRUPAL_ADMIN_PASSWORD" --site-name="Horizon Aid Theme Test" --langcode=en
     - $DPHP '$u = \Drupal\user\Entity\User::create(["name" => getenv("DRUPAL_ADMIN_USERNAME"), "mail" => "webmaster@vardot.com", "pass" => getenv("DRUPAL_ADMIN_PASSWORD"), "status" => 1]); foreach (\Drupal\user\Entity\Role::loadMultiple() as $r) { if ($r->isAdmin()) { $u->addRole($r->id()); } } $u->save();'
     - $DPHP '\Drupal::configFactory()->getEditable("system.logging")->set("error_level", "all")->save();'
     - php ./vendor/bin/dr cache:rebuild
-    - php ./vendor/bin/dr server --host 127.0.0.1 --port 8888 --suppress-login > $CI_PROJECT_DIR/runserver.log 2>&1 &
+    # Not "dr server": its boot does not load the .module files, and it stops
+    # on a procedural hook_entity_type_build() (Inline Entity Form).
+    - (cd web && PHP_CLI_SERVER_WORKERS=8 php -S 127.0.0.1:8888 .ht.router.php > "$CI_PROJECT_DIR/runserver.log" 2>&1 &)
     - sleep 8
     - cd "$CI_PROJECT_DIR"
     # varbase-e2e 2.0.8 brings Cucumber 12 itself, so nothing installs
@@ -262,10 +288,7 @@ phpunit:
         --out  "tests/reports/${REPORT}.html"
         --format all
         --pdf-out "tests/reports/${REPORT}.pdf" || true
-  # Blocked upstream: no Drupal 12 release yet of the drupal_cms_* recipes,
-  # recipe_installer_kit (needs drush ^13) or the pending Varbase base recipe
-  # 1.1.x lines. Make this a gate again once composer resolves on Drupal 12.
-  allow_failure: true
+  allow_failure: false
 
 stylelint:
   variables:
