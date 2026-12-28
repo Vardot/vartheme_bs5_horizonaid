@@ -81,6 +81,13 @@
 {% set figure_classes = (['d-block', 'm-0', width_class, align_class])|filter(v => v is not empty) %}
 {% set attributes = attributes.addClass(figure_classes) %}
 
+{# Logic: a small image without a crop, like a logo, keeps its own size
+ # instead of being stretched over a wide column. #}
+{% set own_width = media_ok ? media.width|default(0) : 0 %}
+{% if not fills_container and width_class == 'w-auto' and own_width > 0 and own_width < 400 %}
+  {% set attributes = attributes.setAttribute('style', 'max-width: ' ~ own_width ~ 'px') %}
+{% endif %}
+
 {# Logic: image classes — w-100 always; h-100 inside a ratio box, or when
  # cover_fill asks the image to fill its container's actual height. Without
  # h-100 here, the wrapper chain (this figure > the drimage wrapper div >

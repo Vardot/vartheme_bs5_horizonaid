@@ -17,12 +17,13 @@
     position: static;
     margin-block-end: $spacer;
 
+    // As wide as its tabs, up to the whole image. Centered by `mx-auto`.
     @include media-breakpoint-up(lg) {
       position: absolute;
       z-index: 1;
-      transform: translateX(-50%);
+      width: fit-content;
       inset-block-start: 0;
-      inset-inline-start: 50%;
+      inset-inline: 0;
       margin-block: $spacer 0;
     }
   }

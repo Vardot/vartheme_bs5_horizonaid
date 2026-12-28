@@ -1,0 +1,66 @@
+{#
+/**
+ * @file
+ * Vartheme BS5 Horizonaid Starter Kit implementation for the Figures component.
+ *
+ * A row of figures from two lists. Prints one figure for each item, so a
+ * layout may show a field with any number of values.
+ *
+ * Available properties:
+ * - numbers: The number of each figure, in order.
+ * - descriptions: The description of each figure, in the same order.
+ * - padded: Adds space around each figure. Defaults to `true`.
+ * - align: Bootstrap text-* utility for the figures. Defaults to `text-start`.
+ * - number_size: Bootstrap display-* utility for the numbers.
+ *                Defaults to `display-1`.
+ * - number_color: Bootstrap text color for the numbers.
+ *                 Defaults to `text-black`.
+ *
+ * Available attributes:
+ * - attributes: HTML attributes for the row.
+ */
+#}
+
+{# AI guidance:
+ # - Do not alter property descriptions or existing logic unless new
+ #   properties are added.
+ # - Keep the structure: 1) variables, 2) logical variable manipulations,
+ #   3) print the HTML.
+ # - Always handle classes as arrays with `merge` (never string
+ #   concatenation) to avoid duplicate classes and data type conflicts.
+ #}
+
+{# Variables: list props. #}
+{% set numbers = numbers|default([]) %}
+{% set descriptions = descriptions|default([]) %}
+{% set figure_attributes = (padded ?? true) ? {} : {class: ['p-0']} %}
+
+{# Logic: the longer list sets the number of figures, up to three in a row. #}
+{% set count = max(numbers|length, descriptions|length) %}
+{% set attributes = attributes.addClass([
+  'figures',
+  'row',
+  'row-cols-1',
+  'row-cols-md-' ~ min(max(count, 1), 3),
+  'g-5',
+]) %}
+
+{# Print the HTML. #}
+{% if count %}
+  <div{{ attributes }}>
+    {% for i in 0..(count - 1) %}
+      <div class="col">
+        {{ include('vartheme_bs5_horizonaid:figure', {
+          number: numbers[i]|default(''),
+          description: descriptions[i]|default(''),
+          background_color: 'none',
+          align: align|default('text-start'),
+          number_size: number_size|default('display-1'),
+          number_color: number_color|default('text-black'),
+          description_color: 'text-body',
+          attributes: create_attribute(figure_attributes),
+        }, with_context = false) }}
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}

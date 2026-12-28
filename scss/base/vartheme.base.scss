@@ -81,19 +81,33 @@ body.user-logged-in {
   }
 }
 
-h1,
-.h1,
-h2,
-.h2,
-h3,
-.h3,
-h4,
-.h4,
-h5,
-.h5,
-h6,
-.h6 {
+// Title case is an English style; other languages keep their own spelling.
+h1:where(:lang(en)),
+.h1:where(:lang(en)),
+h2:where(:lang(en)),
+.h2:where(:lang(en)),
+h3:where(:lang(en)),
+.h3:where(:lang(en)),
+h4:where(:lang(en)),
+.h4:where(:lang(en)),
+h5:where(:lang(en)),
+.h5:where(:lang(en)),
+h6:where(:lang(en)),
+.h6:where(:lang(en)) {
   text-transform: capitalize;
+}
+
+// A quote written in the editor looks like the Blockquote component.
+blockquote:not([class]) {
+  padding-inline-start: $spacer * 1.5;
+  border-inline-start: 2px solid var(--bs-secondary);
+  font-size: 1.25em;
+  font-weight: 500;
+  font-style: italic;
+
+  > :last-child {
+    margin-bottom: 0;
+  }
 }
 
 // Change Underline offset for inline links.
@@ -119,6 +133,25 @@ a {
 [data-bs-theme='light'] {
   --bs-emphasis-color: var(--bs-black);
   --bs-emphasis-color-rgb: #{to-rgb($black)};
+}
+
+// Headings are navy, the color of the dark surfaces, so there they take the
+// text color instead.
+.bg-secondary,
+.bg-accent,
+.bg-success,
+.bg-danger,
+.bg-dark,
+.bg-black,
+.bg-body-tertiary,
+[data-bs-theme='dark'] {
+  --bs-heading-color: currentColor;
+}
+
+.bg-white,
+.bg-light,
+[data-bs-theme='light'] {
+  --bs-heading-color: #{$headings-color};
 }
 
 // Header chrome — background and shadow transition. The sticky positioning,
@@ -669,4 +702,72 @@ footer.footer {
       }
     }
   }
+}
+
+// On small screens, the widest side spacing of a group or a section leaves too
+// little room for its text.
+:is([data-component-id$=':group'], [data-component-id$=':section']) {
+  @include media-breakpoint-down(lg) {
+    &.ps-5 {
+      padding-inline-start: $spacer * 1.5 !important;
+    }
+
+    &.pe-5 {
+      padding-inline-end: $spacer * 1.5 !important;
+    }
+
+    &.ms-5 {
+      margin-inline-start: $spacer * 1.5 !important;
+    }
+
+    &.me-5 {
+      margin-inline-end: $spacer * 1.5 !important;
+    }
+  }
+
+  @include media-breakpoint-down(md) {
+    &.ps-5 {
+      padding-inline-start: $spacer !important;
+    }
+
+    &.pe-5 {
+      padding-inline-end: $spacer !important;
+    }
+
+    &.ms-5 {
+      margin-inline-start: 0 !important;
+    }
+
+    &.me-5 {
+      margin-inline-end: 0 !important;
+    }
+  }
+}
+
+// The text of a checkbox or radio button stands beside its box, also when it
+// takes more than one line.
+.webform-type-checkbox,
+.webform-type-radio {
+  display: flex;
+  flex-wrap: wrap;
+
+  > label {
+    flex: 1;
+  }
+
+  > .description,
+  > .invalid-feedback {
+    flex: 0 0 100%;
+  }
+}
+
+// The number of results stands above the first result of a listing, not on it.
+.vb-result-summary {
+  display: block;
+  margin-block-end: $spacer * 1.5;
+}
+
+// The cards on a tag page do not touch each other.
+.view-taxonomy-term .views-row + .views-row {
+  margin-block-start: $spacer * 1.5;
 }

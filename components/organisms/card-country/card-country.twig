@@ -140,7 +140,7 @@
 
     {% if has_link %}
       {# Design: plain bold white text, no underline decoration. #}
-      <div class="card-country__link-wrap mt-3 mb-4">
+      <div class="card-country__link-wrap position-relative z-2 mt-3 mb-4">
         {{ include('vartheme_bs5_horizonaid:link', {
           url: link_url,
           link_utility_classes: ['card-country__link', 'text-white', 'fw-bold', 'text-decoration-none'],
@@ -153,4 +153,19 @@
     {% endif %}
 
   </div>
+
+  {# The link above only shows on hover and focus. This one makes the whole card
+   # work on a touch screen too. It repeats the link, so assistive technology
+   # and the keyboard skip it. #}
+  {% if has_link %}
+    {{ include('vartheme_bs5_horizonaid:link', {
+      url: link_url,
+      link_utility_classes: ['stretched-link'],
+      attributes: create_attribute()
+        .setAttribute('target', link_target)
+        .setAttribute('aria-hidden', 'true')
+        .setAttribute('tabindex', '-1'),
+      content: '',
+    }, with_context = false) }}
+  {% endif %}
 </div>

@@ -29,7 +29,7 @@ Use this component to promote an event with:
 
 ### Content
 
-- `taxonomy_label`: eyebrow label shown above the content slot; defaults to `Webinar`
+- `taxonomy_label`: eyebrow label shown above the content slot; leave it empty for no label
 - `date_start`: event start date, shown as-is (e.g. `12 Jun`); plain text, not tied to any date format
 - `date_end`: optional event end date, shown as-is (e.g. `30 Jul`); when set, the range shown is `date_start – date_end`; leave empty for a single-day event (shows `date_start` only)
 - `time`: event time, e.g. `11:00 - 2:30 CET`; plain text

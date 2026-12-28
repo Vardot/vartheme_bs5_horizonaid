@@ -604,6 +604,7 @@
     "wordmark",
     "phpstan",
     "mglaman",
-    "analyse"
+    "analyse",
+    "webform"
   ]
 }
