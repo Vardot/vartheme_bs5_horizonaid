@@ -44,3 +44,13 @@ Feature: Horizon Aid theme - The site renders through the theme without errors
       And I wait until the page is loaded
      Then "#edit-name" should be visible
       And "#edit-pass" should be visible
+
+  # An icon font glyph is a character: a screen reader reads it out as part of
+  # the name of a button or a link unless the icon is hidden from it.
+  @check @theme
+  Scenario: Every icon is hidden from screen readers
+    Given I am an anonymous user
+     When I go to "/"
+      And I wait until the page is loaded
+     Then "i.bi" should be attached
+      And "i.bi:not([aria-hidden='true'], [aria-hidden='true'] *)" should have a count of 0
