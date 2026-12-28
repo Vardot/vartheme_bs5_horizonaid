@@ -39,6 +39,7 @@ module.exports = {
     'pages/page-better-login/page-better-login': ['./components/pages/page-better-login/page-better-login.scss'],
     'organisms/social-auth/social-auth': ['./components/organisms/social-auth/social-auth.scss'],
     'organisms/card-impressed/card-impressed': ['./components/organisms/card-impressed/card-impressed.scss'],
+    'organisms/card-overlay/card-overlay': ['./components/organisms/card-overlay/card-overlay.scss'],
     'organisms/card-text/card-text': ['./components/organisms/card-text/card-text.scss'],
     'organisms/card-profile/card-profile': ['./components/organisms/card-profile/card-profile.scss'],
     'organisms/card-country/card-country': ['./components/organisms/card-country/card-country.scss'],
@@ -62,6 +63,7 @@ module.exports = {
     'atoms/button/button': ['./components/atoms/button/button.scss'],
     'atoms/badge/badge': ['./components/atoms/badge/badge.scss'],
     'atoms/divider-vertical/divider-vertical': ['./components/atoms/divider-vertical/divider-vertical.scss'],
+    'organisms/user/user': ['./components/organisms/user/user.scss'],
   },
   output: {
     path: path.resolve(__dirname, 'components'),
