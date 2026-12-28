@@ -254,6 +254,10 @@ phpunit:
     - composer config repositories.theme --json '{"type":"path","url":"'"$CI_PROJECT_DIR"'","options":{"versions":{"drupal/vartheme_bs5_horizonaid":"1.1.x-dev"}}}'
     # Until its 2.0.x-dev release node exists, read the site template from git.
     - composer config repositories.horizonaid vcs https://git.drupalcode.org/project/horizonaid.git
+    # drupal/core-recommended 12.0.1 allows masterminds/html5 ~2.12.0 only, and
+    # Composer refuses that version because of its advisories. Install the fixed
+    # one in its place until a core release allows it.
+    - composer require --no-update "masterminds/html5:2.13.1 as 2.12.0"
     - composer require drupal/horizonaid:2.0.x-dev --no-interaction --no-progress --prefer-dist --with-all-dependencies
     # The drupal.org packaging of 2.0.x-dev can lag the branch by hours. The
     # dependencies above are fine either way; the recipe FILES must be current,

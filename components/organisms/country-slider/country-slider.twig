@@ -118,7 +118,7 @@
       {% endif %}
 
       <div class="country-slider__controls d-flex gap-2 ms-auto">
-        <button class="{{ control_classes|join(' ') }}" type="button" data-country-slider-prev aria-label="Previous">
+        <button class="{{ control_classes|join(' ') }}" type="button" data-country-slider-prev aria-label="{{ 'Previous'|t }}">
           <svg class="country-slider__control-icon" viewBox="0 0 56 38" fill="none" width="56" height="38" aria-hidden="true" focusable="false">
             <rect x="0.5" y="0.5" width="55" height="37" rx="18.5" stroke="currentColor"/>
             <g class="country-slider__control-arrow">
@@ -127,7 +127,7 @@
             </g>
           </svg>
         </button>
-        <button class="{{ control_classes|join(' ') }}" type="button" data-country-slider-next aria-label="Next">
+        <button class="{{ control_classes|join(' ') }}" type="button" data-country-slider-next aria-label="{{ 'Next'|t }}">
           <svg class="country-slider__control-icon" viewBox="0 0 56 38" fill="none" width="56" height="38" aria-hidden="true" focusable="false">
             <rect x="0.5" y="0.5" width="55" height="37" rx="18.5" stroke="currentColor"/>
             <g class="country-slider__control-arrow">
