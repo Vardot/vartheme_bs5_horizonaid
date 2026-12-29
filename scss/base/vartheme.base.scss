@@ -136,7 +136,12 @@ a {
 }
 
 // Headings are navy, the color of the dark surfaces, so there they take the
-// text color instead.
+// text color instead. On a light surface they have the color of the site, which
+// its brand kit can change.
+:root {
+  --vartheme-heading-color: var(--bs-heading-color);
+}
+
 .bg-secondary,
 .bg-accent,
 .bg-success,
@@ -150,8 +155,13 @@ a {
 
 .bg-white,
 .bg-light,
-[data-bs-theme='light'] {
-  --bs-heading-color: #{$headings-color};
+[data-bs-theme='light']:not(:root) {
+  --bs-heading-color: var(--vartheme-heading-color, currentColor);
+}
+
+// Primary is yellow, so the active item of a list group has dark text.
+.list-group {
+  --bs-list-group-active-color: #{color-contrast($primary)};
 }
 
 // Header chrome — background and shadow transition. The sticky positioning,

@@ -55,18 +55,20 @@
 {% endif %}
 
 {# Logic: image radius. `rounded-hero` is this component's own 1.25rem
- # preset (see media-banner.scss) applied via a BEM modifier; every other
- # value is a stock Bootstrap utility passed straight to atoms/image.
+ # preset (see media-banner.scss) applied via a BEM modifier. Image has no
+ # `rounded-5`, so the media wrapper gets it. Every other value is a stock
+ # Bootstrap utility passed straight to atoms/image.
  #}
 {% set is_custom_radius = image_radius == 'rounded-hero' %}
-{% set atom_image_rounded = is_custom_radius ? 'none' : image_radius %}
+{% set wrapper_radius_classes = is_custom_radius ? ['media-banner__media--radius-hero'] : (image_radius == 'rounded-5' ? ['rounded-5'] : []) %}
+{% set atom_image_rounded = wrapper_radius_classes ? 'none' : image_radius %}
 
 {# Logic: slot content. #}
 {% set content_slot %}{% block content %}{% endblock %}{% endset %}
 {% set content_slot = content_slot|trim %}
 
 {# Logic: root / media / content classes. #}
-{% set media_classes = ['media-banner__media', 'position-relative', 'overflow-hidden']|merge(is_custom_radius ? ['media-banner__media--radius-hero'] : []) %}
+{% set media_classes = ['media-banner__media', 'position-relative', 'overflow-hidden']|merge(wrapper_radius_classes) %}
 {% set content_classes = ['media-banner__content', content_bg, content_color] %}
 
 {% set attributes = attributes.addClass(['media-banner', 'position-relative']) %}
