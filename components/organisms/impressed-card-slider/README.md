@@ -49,7 +49,21 @@ Drupal Canvas has no field/widget mapping for a `type: array` prop whose items a
 ## Example
 
 ```twig
-{% embed 'vartheme_bs5_horizonaid:impressed-card-slider' with {
+{% set cards %}
+  {% embed 'vartheme_bs5_horizonaid:card-impressed' with {
+    media_image: { src: '/sites/default/files/news-1.jpg', alt: 'Volunteer handing supplies to a person in need', width: 800, height: 450 },
+    background_color: 'bg-dark'
+  } %}
+    {% block overlay %}
+      {% include 'vartheme_bs5_horizonaid:badge' with { label: 'News', variant: 'text-bg-dark' } only %}
+    {% endblock %}
+    {% block content %}
+      <h3>Bridging Medical Gaps in Border Corridors</h3>
+      <p>Our mobile health units successfully delivered emergency pediatric medicine and preventative care.</p>
+    {% endblock %}
+  {% endembed %}
+{% endset %}
+{{ include('vartheme_bs5_horizonaid:impressed-card-slider', {
   heading_text: 'Latest Updates',
   link_1_label: 'Healthcare & Medicine',
   link_1_url: '/updates/healthcare',
@@ -57,23 +71,9 @@ Drupal Canvas has no field/widget mapping for a `type: array` prop whose items a
   link_2_label: 'Sustenance & Growth',
   link_2_url: '/updates/sustenance',
   cta_label: 'Explore More',
-  cta_url: '/updates'
-} %}
-  {% block cards %}
-    {% embed 'vartheme_bs5_horizonaid:card-impressed' with {
-      media_image: { src: '/sites/default/files/news-1.jpg', alt: 'Volunteer handing supplies to a person in need', width: 800, height: 450 },
-      background_color: 'bg-dark'
-    } %}
-      {% block overlay %}
-        {% include 'vartheme_bs5_horizonaid:badge' with { label: 'News', variant: 'text-bg-dark' } only %}
-      {% endblock %}
-      {% block content %}
-        <h3>Bridging Medical Gaps in Border Corridors</h3>
-        <p>Our mobile health units successfully delivered emergency pediatric medicine and preventative care.</p>
-      {% endblock %}
-    {% endembed %}
-  {% endblock %}
-{% endembed %}
+  cta_url: '/updates',
+  cards: cards
+}, with_context: false) }}
 ```
 
 ## Notes

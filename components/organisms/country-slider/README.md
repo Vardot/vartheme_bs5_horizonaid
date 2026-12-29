@@ -43,20 +43,20 @@ Drupal Canvas has no field/widget mapping for a `type: array` prop whose items a
 ## Example
 
 ```twig
-{% embed 'vartheme_bs5_horizonaid:country-slider' with {
+{% set cards %}
+  {% include 'vartheme_bs5_horizonaid:card-country' with {
+    image: { src: '/sites/default/files/ecuador.jpg', alt: 'A mother holding her child', width: 600, height: 780 }
+  } only %}
+  {% include 'vartheme_bs5_horizonaid:card-country' with {
+    image: { src: '/sites/default/files/kenya.jpg', alt: 'Women standing together', width: 600, height: 780 }
+  } only %}
+{% endset %}
+{{ include('vartheme_bs5_horizonaid:country-slider', {
   heading_text: 'Where We Work',
   cta_label: 'View All Countries',
-  cta_url: '/countries'
-} %}
-  {% block cards %}
-    {% include 'vartheme_bs5_horizonaid:card-country' with {
-      image: { src: '/sites/default/files/ecuador.jpg', alt: 'A mother holding her child', width: 600, height: 780 }
-    } only %}
-    {% include 'vartheme_bs5_horizonaid:card-country' with {
-      image: { src: '/sites/default/files/kenya.jpg', alt: 'Women standing together', width: 600, height: 780 }
-    } only %}
-  {% endblock %}
-{% endembed %}
+  cta_url: '/countries',
+  cards: cards
+}, with_context: false) }}
 ```
 
 Each `card-country` instance carries its own name/description via its `content` slot (drop a Heading + Text) — see [`organisms/card-country`'s README](../card-country/README.md).

@@ -38,27 +38,27 @@ Drupal Canvas has no field/widget mapping for a `type: array` prop whose items a
 ## Example
 
 ```twig
-{% embed 'vartheme_bs5_horizonaid:programs' with {
-  tabs_id: 'programs-tabs'
-} %}
-  {% block tabs %}
-    {% include 'vartheme_bs5_horizonaid:program-tab' with {
-      active: true,
-      title: 'Education',
-      image: { src: '/sites/default/files/education.jpg', alt: 'Children smiling outside a rebuilt school', width: 1200, height: 675 },
-      card_title: 'Education',
-      card_text: 'Building safe schools and training local teachers to give children a clear path to a brighter future.',
-      link_url: '/programs/education'
-    } only %}
-    {% include 'vartheme_bs5_horizonaid:program-tab' with {
-      title: 'Women',
-      image: { src: '/sites/default/files/women.jpg', alt: 'Two women standing together in a field', width: 1200, height: 675 },
-      card_title: 'Women',
-      card_text: 'Providing legal defense, grants, and leadership training to help women break poverty cycles.',
-      link_url: '/programs/women'
-    } only %}
-  {% endblock %}
-{% endembed %}
+{% set tabs %}
+  {% include 'vartheme_bs5_horizonaid:program-tab' with {
+    active: true,
+    title: 'Education',
+    image: { src: '/sites/default/files/education.jpg', alt: 'Children smiling outside a rebuilt school', width: 1200, height: 675 },
+    card_title: 'Education',
+    card_text: 'Building safe schools and training local teachers to give children a clear path to a brighter future.',
+    link_url: '/programs/education'
+  } only %}
+  {% include 'vartheme_bs5_horizonaid:program-tab' with {
+    title: 'Women',
+    image: { src: '/sites/default/files/women.jpg', alt: 'Two women standing together in a field', width: 1200, height: 675 },
+    card_title: 'Women',
+    card_text: 'Providing legal defense, grants, and leadership training to help women break poverty cycles.',
+    link_url: '/programs/women'
+  } only %}
+{% endset %}
+{{ include('vartheme_bs5_horizonaid:programs', {
+  tabs_id: 'programs-tabs',
+  tabs: tabs
+}, with_context: false) }}
 ```
 
 ## Notes
