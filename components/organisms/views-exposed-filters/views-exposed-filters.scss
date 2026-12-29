@@ -236,6 +236,12 @@
   list-style: none;
 }
 
+// A long word in a facet label breaks, so it stays inside the rail.
+.facets-widget-checkbox .form-check-label {
+  max-width: 100%;
+  hyphens: auto;
+}
+
 // The rail's Date Published form sits inside the rail panel, so it drops its own.
 .block-views[class*='search-date-block'] .views-exposed-form {
   margin-bottom: 0;
