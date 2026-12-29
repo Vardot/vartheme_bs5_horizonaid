@@ -238,6 +238,11 @@
   list-style: none;
 }
 
+.facets-widget-checkbox .form-check-label {
+  max-width: 100%;
+  hyphens: auto;
+}
+
 .block-views[class*="search-date-block"] .views-exposed-form {
   margin-bottom: 0;
   padding: 0;
