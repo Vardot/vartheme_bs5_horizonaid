@@ -7,25 +7,13 @@
 
 #edit-moderation-state-wrapper #edit-moderation-state-0 .container-inline,
 #content-moderation-entity-moderation-form #edit-moderation-state-0 .container-inline {
-  margin-right: calc(1.625rem + 4.5vw);
-}
-
-[dir="rtl"] #edit-moderation-state-wrapper #edit-moderation-state-0 .container-inline,
-[dir="rtl"] #content-moderation-entity-moderation-form #edit-moderation-state-0 .container-inline {
-  margin-right: 0;
-  margin-left: calc(1.625rem + 4.5vw);
+  margin-inline-end: calc(1.625rem + 4.5vw);
 }
 
 @media (min-width: 1200px) {
   #edit-moderation-state-wrapper #edit-moderation-state-0 .container-inline,
   #content-moderation-entity-moderation-form #edit-moderation-state-0 .container-inline {
-    margin-right: 5rem;
-  }
-
-  [dir="rtl"] #edit-moderation-state-wrapper #edit-moderation-state-0 .container-inline,
-  [dir="rtl"] #content-moderation-entity-moderation-form #edit-moderation-state-0 .container-inline {
-    margin-right: 0;
-    margin-left: 5rem;
+    margin-inline-end: 5rem;
   }
 }
 
@@ -38,15 +26,14 @@
 
 #edit-moderation-state-wrapper #edit-moderation-state-0 label,
 #content-moderation-entity-moderation-form #edit-moderation-state-0 label {
-  float: left;
+  float: inline-start;
   width: fit-content;
   margin: 0 0.5rem 0 0;
   font-weight: bold;
 }
 
-[dir="rtl"] #edit-moderation-state-wrapper #edit-moderation-state-0 label,
-[dir="rtl"] #content-moderation-entity-moderation-form #edit-moderation-state-0 label {
-  float: right;
+:where([dir="rtl"]) #edit-moderation-state-wrapper #edit-moderation-state-0 label,
+:where([dir="rtl"]) #content-moderation-entity-moderation-form #edit-moderation-state-0 label {
   margin: 0 0 0 0.5rem;
 }
 
@@ -76,8 +63,8 @@
   font-weight: bold;
 }
 
-[dir="rtl"] #edit-moderation-state-wrapper .entity-moderation-form__item label,
-[dir="rtl"] #content-moderation-entity-moderation-form .entity-moderation-form__item label {
+:where([dir="rtl"]) #edit-moderation-state-wrapper .entity-moderation-form__item label,
+:where([dir="rtl"]) #content-moderation-entity-moderation-form .entity-moderation-form__item label {
   margin: 0 0 0.5rem 0.5rem;
 }
 
@@ -101,13 +88,8 @@
 
   #edit-moderation-state-wrapper .form-item-moderation-state-0-current label,
   #content-moderation-entity-moderation-form .form-item-moderation-state-0-current label {
-    float: left;
+    float: inline-start;
     margin-top: 0.5rem;
-  }
-
-  [dir="rtl"] #edit-moderation-state-wrapper .form-item-moderation-state-0-current label,
-  [dir="rtl"] #content-moderation-entity-moderation-form .form-item-moderation-state-0-current label {
-    float: right;
   }
 
   #edit-moderation-state-wrapper .form-control,
@@ -127,13 +109,7 @@
   #edit-moderation-state-wrapper .entity-moderation-form__item,
   #content-moderation-entity-moderation-form .entity-moderation-form__item {
     display: table;
-    margin-right: 2em;
-  }
-
-  [dir="rtl"] #edit-moderation-state-wrapper .entity-moderation-form__item,
-  [dir="rtl"] #content-moderation-entity-moderation-form .entity-moderation-form__item {
-    margin-right: 0;
-    margin-left: 2em;
+    margin-inline-end: 2em;
   }
 
   #edit-moderation-state-wrapper .entity-moderation-form__item:first-child,
@@ -166,24 +142,12 @@
     margin-right: 0;
     margin-left: calc(1.625rem + 4.5vw);
   }
-
-  [dir="rtl"] [dir="rtl"] #edit-moderation-state-wrapper,
-  [dir="rtl"] [dir="rtl"] #content-moderation-entity-moderation-form {
-    margin-right: calc(1.625rem + 4.5vw);
-    margin-left: 0;
-  }
 }
 
 @media (min-width: 992px) and (min-width: 1200px) {
   [dir="rtl"] #edit-moderation-state-wrapper,
   [dir="rtl"] #content-moderation-entity-moderation-form {
     margin-left: 5rem;
-  }
-
-  [dir="rtl"] [dir="rtl"] #edit-moderation-state-wrapper,
-  [dir="rtl"] [dir="rtl"] #content-moderation-entity-moderation-form {
-    margin-right: 5rem;
-    margin-left: 0;
   }
 }
 
@@ -194,31 +158,15 @@
     margin: 0 0 0 0.5rem;
   }
 
-  [dir="rtl"] [dir="rtl"] #edit-moderation-state-wrapper label,
-  [dir="rtl"] [dir="rtl"] #content-moderation-entity-moderation-form label {
-    float: left;
-    margin: 0 0.5rem 0 0;
-  }
-
   [dir="rtl"] #edit-moderation-state-wrapper .form-item-moderation-state-0-current label,
   [dir="rtl"] #content-moderation-entity-moderation-form .form-item-moderation-state-0-current label {
     float: right;
     margin-top: 0.5rem;
   }
 
-  [dir="rtl"] [dir="rtl"] #edit-moderation-state-wrapper .form-item-moderation-state-0-current label,
-  [dir="rtl"] [dir="rtl"] #content-moderation-entity-moderation-form .form-item-moderation-state-0-current label {
-    float: left;
-  }
-
   [dir="rtl"] #edit-moderation-state-wrapper .form-control,
   [dir="rtl"] #content-moderation-entity-moderation-form .form-control {
     float: right;
-  }
-
-  [dir="rtl"] [dir="rtl"] #edit-moderation-state-wrapper .form-control,
-  [dir="rtl"] [dir="rtl"] #content-moderation-entity-moderation-form .form-control {
-    float: left;
   }
 
   [dir="rtl"] #edit-moderation-state-wrapper .entity-moderation-form__item,
@@ -227,22 +175,10 @@
     margin-left: 1rem;
   }
 
-  [dir="rtl"] [dir="rtl"] #edit-moderation-state-wrapper .entity-moderation-form__item,
-  [dir="rtl"] [dir="rtl"] #content-moderation-entity-moderation-form .entity-moderation-form__item {
-    margin-right: 1rem;
-    margin-left: 0;
-  }
-
   [dir="rtl"] #edit-moderation-state-wrapper .entity-moderation-form__item:last-child,
   [dir="rtl"] #content-moderation-entity-moderation-form .entity-moderation-form__item:last-child {
     margin-right: auto;
     margin-left: 0;
-  }
-
-  [dir="rtl"] [dir="rtl"] #edit-moderation-state-wrapper .entity-moderation-form__item:last-child,
-  [dir="rtl"] [dir="rtl"] #content-moderation-entity-moderation-form .entity-moderation-form__item:last-child {
-    margin-right: 0;
-    margin-left: auto;
   }
 }
 

@@ -44,7 +44,7 @@
 {% set stat_2_value = stat_2_value|default('')|trim %}
 {% set stat_2_label = stat_2_label|default('')|trim %}
 {% set link_url = link_url|default('')|trim %}
-{% set link_text = link_text|default('Learn More')|trim %}
+{% set link_text = link_text|default('Learn More'|t ~ '')|trim %}
 
 {# Logic: stat rows — each shown only when its value is present. #}
 {% set has_stat_1 = stat_1_value is not empty %}

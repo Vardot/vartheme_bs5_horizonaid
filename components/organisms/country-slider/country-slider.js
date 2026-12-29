@@ -30,10 +30,18 @@
     return first.getBoundingClientRect().width + gap;
   }
 
+  // In RTL, scrollLeft starts at 0 and goes negative.
+  function scrollByCard(track, direction) {
+    const isRtl = window.getComputedStyle(track).direction === 'rtl';
+    const left = stepWidth(track) * direction * (isRtl ? -1 : 1);
+    track.scrollBy({ left, behavior: 'smooth' });
+  }
+
   function updateControls(track, prevButton, nextButton) {
-    const maxScrollLeft = track.scrollWidth - track.clientWidth;
-    prevButton.disabled = track.scrollLeft <= 0;
-    nextButton.disabled = track.scrollLeft >= maxScrollLeft - 1;
+    const maxScroll = track.scrollWidth - track.clientWidth;
+    const position = Math.abs(track.scrollLeft);
+    prevButton.disabled = position <= 0;
+    nextButton.disabled = position >= maxScroll - 1;
   }
 
   function initSlider(root) {
@@ -46,12 +54,8 @@
 
     flattenTrackItems(track);
 
-    prevButton.addEventListener('click', () => {
-      track.scrollBy({ left: -stepWidth(track), behavior: 'smooth' });
-    });
-    nextButton.addEventListener('click', () => {
-      track.scrollBy({ left: stepWidth(track), behavior: 'smooth' });
-    });
+    prevButton.addEventListener('click', () => scrollByCard(track, -1));
+    nextButton.addEventListener('click', () => scrollByCard(track, 1));
 
     updateControls(track, prevButton, nextButton);
     track.addEventListener('scroll', () =>

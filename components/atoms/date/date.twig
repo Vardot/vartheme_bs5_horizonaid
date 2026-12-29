@@ -37,7 +37,7 @@
 {# Variables: scalar props with schema defaults. #}
 {% set date = date|default('now'|date('Y-m-d')) %}
 {% set text_color = text_color|default('text-body') %}
-{% set format = format|default('M j, Y') %}
+{% set format = format|default('M j, Y')|t({}, {'context': 'PHP date format'}) ~ '' %}
 {% set icon = icon|default('none') %}
 
 {# Logic: a Smart Date field item gives a UNIX timestamp and wins over an ISO

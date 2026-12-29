@@ -75,8 +75,13 @@
   // The arrow's own outline/fill color comes from the SVG's `currentColor`
   // (inherits `.text-primary` on the button), not a CSS border/background —
   // Bootstrap has no utility for a filled custom-artwork icon button.
-  &__control-icon--flip {
+  &__control-icon--flip,
+  [dir='rtl'] &__control-icon {
     transform: scaleX(-1);
+  }
+
+  [dir='rtl'] &__control-icon--flip {
+    transform: none;
   }
 
   // Nudges only the arrow (not the pill outline) a little further in the
@@ -84,12 +89,12 @@
   // the arrow paths so the outline stays put — no Bootstrap utility for a
   // direction-aware icon micro-interaction like this.
   &__control-arrow {
-    transition: transform 0.15s ease;
+    transition: translate 0.15s ease;
   }
 
   &__control:not(:disabled):hover &__control-arrow,
   &__control:not(:disabled):focus-visible &__control-arrow {
-    transform: translateX(calc(-1 * var(--impressed-card-slider-arrow-nudge)));
+    translate: calc(-1 * var(--impressed-card-slider-arrow-nudge));
   }
 
   // `atoms/link`'s `underline_color` prop adds `.link-underline-primary`

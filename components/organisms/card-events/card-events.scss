@@ -15,6 +15,11 @@
       letter-spacing: 0.06rem;
       font-size: 0.75rem; // 12px
       line-height: 1.35;
+
+      // Spacing would pull the joined Arabic letters apart.
+      [dir='rtl'] & {
+        letter-spacing: normal;
+      }
     }
   }
 

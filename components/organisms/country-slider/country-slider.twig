@@ -51,11 +51,11 @@
  #}
 
 {# Variables: scalar props with schema defaults. #}
-{% set heading_text = heading_text|default('Where We Work') %}
+{% set heading_text = heading_text|default('Where We Work'|t ~ '') %}
 {% set heading_level = heading_level|default(2) %}
 {% set description_text = description_text|default('') %}
 {% set container_type = container_type|default('container') %}
-{% set cta_label = cta_label|default('View All Countries') %}
+{% set cta_label = cta_label|default('View All Countries'|t ~ '') %}
 {% set cta_url = cta_url|default('')|trim %}
 {% set cta_target_raw = cta_target|default('default') %}
 
@@ -100,7 +100,7 @@
       {% if has_cards %}
         {{ cards }}
       {% else %}
-        <p class="text-secondary small mb-0">Add "Country Card" components here.</p>
+        <p class="text-secondary small mb-0">{{ 'Add "Country Card" components here.'|t }}</p>
       {% endif %}
     </div>
 
