@@ -613,11 +613,16 @@ footer.footer {
       text-decoration: none;
       color: var(--bs-primary);
 
-      // The link text stays for screen readers; the glyph is the ::before mask.
+      // The link text stays for screen readers, only the icon shows.
       font-size: 0 !important;
       line-height: 0 !important;
 
       &::before {
+        font-size: $spacer;
+      }
+
+      // The networks of the design have their own drawing, other icons come from the icon font.
+      &:is(.bi-facebook, .bi-instagram, .bi-linkedin, .bi-twitter-x)::before {
         width: $spacer;
         height: $spacer;
         content: '';

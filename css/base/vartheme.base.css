@@ -562,6 +562,10 @@ footer.footer .block-system-menu-blocksocial-media-menu li.nav-item > a {
 }
 
 footer.footer .block-system-menu-blocksocial-media-menu li.nav-item > a::before {
+  font-size: 1rem;
+}
+
+footer.footer .block-system-menu-blocksocial-media-menu li.nav-item > a:is(.bi-facebook, .bi-instagram, .bi-linkedin, .bi-twitter-x)::before {
   width: 1rem;
   height: 1rem;
   content: "";
