@@ -59,6 +59,11 @@
     }
   }
 
+  // The arrows point along the reading direction.
+  [dir='rtl'] &__control-icon {
+    transform: scaleX(-1);
+  }
+
   // Nudges only the arrow (not the pill outline) a little further in the
   // direction it points on hover/focus. Scoped to the `<g>` wrapping just
   // the arrow paths so the outline stays put — no Bootstrap utility for a
@@ -67,19 +72,19 @@
   // single nudge rule reads correctly in both directions), prev/next here
   // use distinct left-/right-pointing artwork, so each needs its own sign.
   &__control-arrow {
-    transition: transform 0.15s ease;
+    transition: translate 0.15s ease;
   }
 
   &__control[data-country-slider-prev]:not(:disabled):hover &__control-arrow,
   &__control[data-country-slider-prev]:not(:disabled):focus-visible
     &__control-arrow {
-    transform: translateX(calc(-1 * var(--country-slider-arrow-nudge)));
+    translate: calc(-1 * var(--country-slider-arrow-nudge));
   }
 
   &__control[data-country-slider-next]:not(:disabled):hover &__control-arrow,
   &__control[data-country-slider-next]:not(:disabled):focus-visible
     &__control-arrow {
-    transform: translateX(var(--country-slider-arrow-nudge));
+    translate: var(--country-slider-arrow-nudge);
   }
 
   @media (prefers-reduced-motion: reduce) {

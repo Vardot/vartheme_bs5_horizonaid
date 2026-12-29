@@ -13,6 +13,10 @@
   line-height: 1.35;
 }
 
+[dir="rtl"] .card-events__taxonomy span {
+  letter-spacing: normal;
+}
+
 .card-events__bottom {
   padding-block: 0.75rem;
 }

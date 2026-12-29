@@ -79,6 +79,16 @@ $pagination-active-color: var(--bs-dark-text-emphasis);
     }
   }
 
+  // The glyph points to the start of the line; next and last turn it around.
+  .pager__icon--flip,
+  [dir='rtl'] & .page-link svg {
+    transform: scaleX(-1);
+  }
+
+  [dir='rtl'] & .page-link .pager__icon--flip {
+    transform: none;
+  }
+
   .pager__icon-bar {
     transition: fill 0.2s ease;
   }

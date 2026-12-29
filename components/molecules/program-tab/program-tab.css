@@ -20,7 +20,7 @@
     inset-block-start: calc(100% - var(--program-tab-card-height-fraction));
   }
 
-  [dir="rtl"] .program-tab__card {
+  :where([dir="rtl"]) .program-tab__card {
     border-radius: 0 var(--bs-border-radius-xl) var(--bs-border-radius-xl) 0;
   }
 }

@@ -220,6 +220,13 @@ $carousel-control-play-icon-dark: url("data:image/svg+xml,<svg xmlns='http://www
       }
     }
 
+    [dir='rtl'] & {
+      .carousel-control-prev-icon,
+      .carousel-control-next-icon {
+        transform: scaleX(-1);
+      }
+    }
+
     @media screen and (max-width: map.get($grid-breakpoints, 'lg')) {
       .carousel-controls {
         position: relative;

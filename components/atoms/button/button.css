@@ -79,7 +79,7 @@
   inset-inline-start: 0;
 }
 
-[dir="rtl"] .btn:not(.btn-link, :disabled, [aria-disabled="true"])::before {
+:where([dir="rtl"]) .btn:not(.btn-link, :disabled, [aria-disabled="true"])::before {
   transform-origin: right center;
 }
 
@@ -88,7 +88,7 @@
   inset-inline-end: 0;
 }
 
-[dir="rtl"] .btn:not(.btn-link, :disabled, [aria-disabled="true"])::after {
+:where([dir="rtl"]) .btn:not(.btn-link, :disabled, [aria-disabled="true"])::after {
   transform-origin: left center;
 }
 

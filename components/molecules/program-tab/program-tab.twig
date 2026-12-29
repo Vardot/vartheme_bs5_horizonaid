@@ -48,13 +48,13 @@
  #}
 
 {# Variables: scalar props with schema defaults. #}
-{% set title = title|default('Program') %}
+{% set title = title|default('Program'|t ~ '') %}
 {% set image = image|default({}) %}
 {% set ratio = ratio|default('ratio-16x9') %}
-{% set card_title = card_title|default('Program title') %}
+{% set card_title = card_title|default('Program title'|t ~ '') %}
 {% set card_text = card_text|default('') %}
 {% set link_url = link_url|default('')|trim %}
-{% set link_label = link_label|default('Learn More') %}
+{% set link_label = link_label|default('Learn More'|t ~ '') %}
 {% set link_target_raw = link_target|default('default') %}
 
 {# Variables: boolean props.

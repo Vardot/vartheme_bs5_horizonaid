@@ -80,9 +80,9 @@
 {% set container_type = container_type|default('container') %}
 {% set padding_block_start = padding_block_start|default('pt-5') %}
 {% set padding_block_end = padding_block_end|default('pb-5') %}
-{% set heading_text = heading_text|default('Latest Updates') %}
+{% set heading_text = heading_text|default('Latest Updates'|t ~ '') %}
 {% set heading_level = heading_level|default(2) %}
-{% set cta_label = cta_label|default('Explore More') %}
+{% set cta_label = cta_label|default('Explore More'|t ~ '') %}
 {% set cta_url = cta_url|default('')|trim %}
 {% set cta_target_raw = cta_target|default('default') %}
 
@@ -199,7 +199,7 @@
           {% if has_cards %}
             {{ cards }}
           {% else %}
-            <p class="{{ placeholder_text_color }} small mb-0">Add "Impressed Card" components here.</p>
+            <p class="{{ placeholder_text_color }} small mb-0">{{ 'Add "Impressed Card" components here.'|t }}</p>
           {% endif %}
         </div>
 

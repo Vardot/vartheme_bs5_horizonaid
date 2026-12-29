@@ -51,7 +51,7 @@
     {# Only the editor sees two sample items while the slot is empty. #}
     {% set demo_1_content %}<p class="mb-0">Lorem ipsum dolor sit amet, consectetur adipisicing elit.</p>{% endset %}
     {{ include('vartheme_bs5_horizonaid:accordion-block', {
-      title: 'Accordion 1',
+      title: 'Accordion 1'|t ~ '',
       heading_level: 2,
       open_by_default: true,
       parent_id: accordion_id,
@@ -61,7 +61,7 @@
 
     {% set demo_2_content %}<p class="mb-0">Sed ut perspiciatis unde omnis iste natus error sit voluptatem.</p>{% endset %}
     {{ include('vartheme_bs5_horizonaid:accordion-block', {
-      title: 'Accordion 2',
+      title: 'Accordion 2'|t ~ '',
       heading_level: 2,
       open_by_default: false,
       parent_id: accordion_id,

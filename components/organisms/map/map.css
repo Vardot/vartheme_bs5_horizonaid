@@ -65,12 +65,7 @@
   position: absolute;
   z-index: 1;
   bottom: 1rem;
-  left: 1rem;
-}
-
-[dir="rtl"] .map__controls {
-  right: 1rem;
-  left: auto;
+  inset-inline-start: 1rem;
 }
 
 .map__control {

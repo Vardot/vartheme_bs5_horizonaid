@@ -53,9 +53,5 @@
 }
 
 .toolbar-horizontal .toolbar-menu.nav {
-  float: left;
-}
-
-[dir="rtl"] .toolbar-horizontal .toolbar-menu.nav {
-  float: right;
+  float: inline-start;
 }

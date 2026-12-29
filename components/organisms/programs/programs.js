@@ -17,6 +17,23 @@
  * `hero-slider-container`'s `.carousel-item` flattening) is needed here.
  */
 ((Drupal, once) => {
+  // Bootstrap moves forward on ArrowRight, also where the next tab is on the
+  // left. Swap the two keys in right-to-left text.
+  const swapArrows = (event) => {
+    const key = { ArrowLeft: 'ArrowRight', ArrowRight: 'ArrowLeft' }[event.key];
+    if (
+      key &&
+      event.isTrusted &&
+      window.getComputedStyle(event.currentTarget).direction === 'rtl'
+    ) {
+      event.preventDefault();
+      event.stopPropagation();
+      event.target.dispatchEvent(
+        new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }),
+      );
+    }
+  };
+
   function ensureSingleActivePane(panes) {
     const active = panes.filter((pane) => pane.classList.contains('active'));
     if (active.length === 0 && panes.length) {
@@ -59,6 +76,8 @@
       item.appendChild(button);
       nav.appendChild(item);
     });
+
+    nav.addEventListener('keydown', swapArrows, true);
   }
 
   Drupal.behaviors.programs = {
