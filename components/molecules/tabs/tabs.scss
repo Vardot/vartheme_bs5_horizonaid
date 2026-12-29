@@ -1,17 +1,17 @@
 // @file
 // Vartheme BS5 Horizonaid Tabs component.
 //
-// Bootstrap draws the tabs and the pills. This file colors the open tab, keeps
-// the names readable on every background, and shows all panes in the Drupal
-// Canvas editor and without JavaScript.
+// Bootstrap draws the tabs and the pills. This file rounds and spaces them,
+// marks the open tab, keeps the names readable on every background, and shows
+// all panes in the Drupal Canvas editor and without JavaScript.
 
-@import "../../defaults";
+@import '../../defaults';
 
-$tabs-colors: map-merge(
+$tabs-colors: map.merge(
   $theme-colors,
   (
-    "black": $black,
-    "white": $white,
+    'black': $black,
+    'white': $white,
   )
 );
 
@@ -80,20 +80,113 @@ $tabs-colors: map-merge(
 
   > .nav {
     --bs-nav-link-color: var(--tabs-name-color, var(--bs-link-color));
-    --bs-nav-link-hover-color: var(--tabs-name-color, var(--bs-link-hover-color));
+    --bs-nav-link-hover-color: var(
+      --tabs-name-color,
+      var(--bs-link-hover-color)
+    );
     --bs-nav-link-disabled-color: var(--tabs-name-color, var(--bs-body-color));
-    --bs-nav-tabs-border-color: var(--tabs-border-color, var(--bs-border-color));
-    --bs-nav-tabs-link-hover-border-color: var(--bs-secondary-bg) var(--bs-secondary-bg) var(--bs-nav-tabs-border-color);
+    --bs-nav-tabs-border-color: var(
+      --tabs-border-color,
+      var(--bs-border-color)
+    );
+    --bs-nav-tabs-link-hover-border-color: var(--bs-secondary-bg)
+      var(--bs-secondary-bg) var(--bs-nav-tabs-border-color);
     --bs-nav-tabs-link-active-bg: var(--tabs-active-bg, var(--bs-body-bg));
+
     // Body text, because the emphasis color turns white on a dark section.
-    --bs-nav-tabs-link-active-color: var(--tabs-active-color, var(--bs-body-color));
-    --bs-nav-tabs-link-active-border-color: var(--bs-nav-tabs-border-color) var(--bs-nav-tabs-border-color) var(--bs-nav-tabs-link-active-bg);
-    --bs-nav-pills-link-active-bg: var(--tabs-active-bg, var(--tabs-pill-bg, var(--bs-primary)));
-    --bs-nav-pills-link-active-color: var(--tabs-active-color, var(--tabs-pill-color, #{color-contrast($primary)}));
+    --bs-nav-tabs-link-active-color: var(
+      --tabs-active-color,
+      var(--bs-body-color)
+    );
+    --bs-nav-tabs-link-active-border-color: var(--bs-nav-tabs-border-color)
+      var(--bs-nav-tabs-border-color) var(--bs-nav-tabs-link-active-bg);
+    --bs-nav-pills-link-active-bg: var(
+      --tabs-active-bg,
+      var(--tabs-pill-bg, var(--bs-primary-bg-subtle))
+    );
+    --bs-nav-pills-link-active-color: var(
+      --tabs-active-color,
+      var(--tabs-pill-color, var(--bs-body-color))
+    );
+  }
+
+  > .nav {
+    gap: $spacer;
+
+    > .nav-item > .nav-link {
+      --bs-nav-link-padding-x: #{$spacer * 1.5};
+      --bs-nav-link-padding-y: 0.575rem;
+
+      text-transform: capitalize;
+      font-weight: $font-weight-bold;
+      line-height: 1.35;
+
+      @include media-breakpoint-down(md) {
+        font-size: 0.875rem;
+      }
+    }
+  }
+
+  // The names are dark, and the open one is navy with a line in the brand color.
+  > .nav-tabs {
+    --bs-nav-link-color: var(--tabs-name-color, var(--bs-body-color));
+    --bs-nav-link-hover-color: var(--bs-body-color);
+    --bs-nav-tabs-border-radius: #{$border-radius-xxl};
+    --bs-nav-tabs-border-color: var(
+      --tabs-border-color,
+      var(--bs-secondary-bg-subtle)
+    );
+    --bs-nav-tabs-link-hover-border-color: var(--bs-secondary-bg-subtle)
+      var(--bs-secondary-bg-subtle) var(--bs-nav-tabs-border-color);
+    --bs-nav-tabs-link-active-color: var(--tabs-active-color, #{$secondary});
+    --bs-nav-tabs-link-active-border-color: var(--bs-nav-tabs-border-color)
+      var(--bs-nav-tabs-border-color) var(--bs-primary);
+
+    > .nav-item > .nav-link {
+      --bs-nav-link-padding-y: 0.7rem;
+
+      &:not(.active) {
+        border-color: var(--bs-nav-tabs-link-hover-border-color);
+      }
+
+      &:not(.active):hover,
+      &:not(.active):focus {
+        background-color: var(--bs-secondary-bg-subtle);
+      }
+    }
+  }
+
+  // Every pill is filled, and the open one is the light one.
+  > .nav-pills {
+    --bs-nav-link-color: #{color-contrast($primary)};
+    --bs-nav-link-hover-color: #{$white};
+    --bs-nav-link-disabled-color: #{color-contrast($primary)};
+    --bs-nav-pills-border-radius: #{$border-radius-xxl};
+
+    > .nav-item > .nav-link:not(.active) {
+      background-color: $primary;
+
+      &:hover,
+      &:focus {
+        background-color: shade-color($primary-text-emphasis, 10%);
+      }
+    }
+  }
+
+  // The open pill has the color of the closed ones here, so those turn light.
+  &--active-bg-primary
+    > .nav-pills
+    > .nav-item
+    > .nav-link:not(.active, :hover, :focus),
+  &--active-bg-warning
+    > .nav-pills
+    > .nav-item
+    > .nav-link:not(.active, :hover, :focus) {
+    background-color: var(--bs-primary-bg-subtle);
   }
 
   > .nav > .nav-item > .disabled {
-    opacity: $btn-disabled-opacity;
+    opacity: 0.5;
   }
 
   // A second ring, because Bootstrap's blue one cannot be seen on a dark or blue

@@ -58,12 +58,75 @@
   --bs-nav-tabs-link-active-bg: var(--tabs-active-bg, var(--bs-body-bg));
   --bs-nav-tabs-link-active-color: var(--tabs-active-color, var(--bs-body-color));
   --bs-nav-tabs-link-active-border-color: var(--bs-nav-tabs-border-color) var(--bs-nav-tabs-border-color) var(--bs-nav-tabs-link-active-bg);
-  --bs-nav-pills-link-active-bg: var(--tabs-active-bg, var(--tabs-pill-bg, var(--bs-primary)));
-  --bs-nav-pills-link-active-color: var(--tabs-active-color, var(--tabs-pill-color, #000));
+  --bs-nav-pills-link-active-bg: var(--tabs-active-bg, var(--tabs-pill-bg, var(--bs-primary-bg-subtle)));
+  --bs-nav-pills-link-active-color: var(--tabs-active-color, var(--tabs-pill-color, var(--bs-body-color)));
+}
+
+.tabs > .nav {
+  gap: 1rem;
+}
+
+.tabs > .nav > .nav-item > .nav-link {
+  --bs-nav-link-padding-x: 1.5rem;
+  --bs-nav-link-padding-y: 0.575rem;
+
+  text-transform: capitalize;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+@media (max-width: 767.98px) {
+  .tabs > .nav > .nav-item > .nav-link {
+    font-size: 0.875rem;
+  }
+}
+
+.tabs > .nav-tabs {
+  --bs-nav-link-color: var(--tabs-name-color, var(--bs-body-color));
+  --bs-nav-link-hover-color: var(--bs-body-color);
+  --bs-nav-tabs-border-radius: 1.25rem;
+  --bs-nav-tabs-border-color: var(--tabs-border-color, var(--bs-secondary-bg-subtle));
+  --bs-nav-tabs-link-hover-border-color: var(--bs-secondary-bg-subtle) var(--bs-secondary-bg-subtle) var(--bs-nav-tabs-border-color);
+  --bs-nav-tabs-link-active-color: var(--tabs-active-color, #0d2c54);
+  --bs-nav-tabs-link-active-border-color: var(--bs-nav-tabs-border-color) var(--bs-nav-tabs-border-color) var(--bs-primary);
+}
+
+.tabs > .nav-tabs > .nav-item > .nav-link {
+  --bs-nav-link-padding-y: 0.7rem;
+}
+
+.tabs > .nav-tabs > .nav-item > .nav-link:not(.active) {
+  border-color: var(--bs-nav-tabs-link-hover-border-color);
+}
+
+.tabs > .nav-tabs > .nav-item > .nav-link:not(.active):hover,
+.tabs > .nav-tabs > .nav-item > .nav-link:not(.active):focus {
+  background-color: var(--bs-secondary-bg-subtle);
+}
+
+.tabs > .nav-pills {
+  --bs-nav-link-color: #000;
+  --bs-nav-link-hover-color: #fff;
+  --bs-nav-link-disabled-color: #000;
+  --bs-nav-pills-border-radius: 1.25rem;
+}
+
+.tabs > .nav-pills > .nav-item > .nav-link:not(.active) {
+  background-color: #ffc72c;
+}
+
+.tabs > .nav-pills > .nav-item > .nav-link:not(.active):hover,
+.tabs > .nav-pills > .nav-item > .nav-link:not(.active):focus {
+  background-color: rgb(54%, 40.9411764706%, 1.4117647059%);
+}
+
+.tabs--active-bg-primary > .nav-pills > .nav-item > .nav-link:not(.active, :hover, :focus),
+.tabs--active-bg-warning > .nav-pills > .nav-item > .nav-link:not(.active, :hover, :focus) {
+  background-color: var(--bs-primary-bg-subtle);
 }
 
 .tabs > .nav > .nav-item > .disabled {
-  opacity: 0.65;
+  opacity: 0.5;
 }
 
 .tabs > .nav > .nav-item > .nav-link:focus-visible {
