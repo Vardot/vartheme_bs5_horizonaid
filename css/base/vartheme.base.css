@@ -102,6 +102,10 @@ a {
   --bs-emphasis-color-rgb: 0, 0, 0;
 }
 
+:root {
+  --vartheme-heading-color: var(--bs-heading-color);
+}
+
 .bg-secondary,
 .bg-accent,
 .bg-success,
@@ -115,8 +119,12 @@ a {
 
 .bg-white,
 .bg-light,
-[data-bs-theme="light"] {
-  --bs-heading-color: #0d2c54;
+[data-bs-theme="light"]:not(:root) {
+  --bs-heading-color: var(--vartheme-heading-color, currentColor);
+}
+
+.list-group {
+  --bs-list-group-active-color: #000;
 }
 
 .page > header[role="banner"] {
