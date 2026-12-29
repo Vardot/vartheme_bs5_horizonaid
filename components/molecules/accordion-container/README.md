@@ -53,6 +53,7 @@ Use this component when you need a reusable accordion wrapper that can:
     title: 'First item',
     heading_level: 3,
     open_by_default: true,
+    parent_id: 'faq-accordion',
     accordion_content: body
   }, with_context: false) }}
 
@@ -63,6 +64,7 @@ Use this component when you need a reusable accordion wrapper that can:
     title: 'Second item',
     heading_level: 3,
     open_by_default: false,
+    parent_id: 'faq-accordion',
     accordion_content: body
   }, with_context: false) }}
 {% endset %}
@@ -95,7 +97,7 @@ Use this component when you need a reusable accordion wrapper that can:
 
 ## Notes
 
-- The container passes `accordion_parent_id` and `accordion_always_open` to nested accordion items through the Twig context, so child items inherit grouping and multi-open behavior automatically.
+- The items are rendered before the container and do not receive its values. Give each item the container's `id` as `parent_id`, as in the examples. An always-open group needs no `parent_id`.
 - If no `id` is provided, an `accordion-*` ID is generated automatically.
 - Items stack in a flex column with a fixed gap (`accordion-container.scss`); each item keeps its own rounded corners and background — there is no edge-to-edge "flush" mode.
 - Grouping is enforced entirely in `accordion-block.js`: each item's header carries a `data-accordion-parent` attribute pointing at this container's ID, so opening one item collapses its open siblings within the same container (unless `always_open` is enabled, either on the container or on the individual item).

@@ -45,7 +45,7 @@ Use this component when you need a reusable accordion item that can:
 
 ### Binding
 
-- `parent_id`: optional accordion container ID used to group items so only one stays open at a time; usually provided automatically by the Accordion container
+- `parent_id`: optional accordion container ID used to group items so only one stays open at a time
 - `item_id`: optional stable ID suffix for this item, useful for links, testing, or automation
 
 ## Slots
@@ -85,8 +85,7 @@ Use this component when you need a reusable accordion item that can:
 
 ## Notes
 
-- The component reads `accordion_parent_id` and `accordion_always_open` from the Twig context supplied by the Accordion container, so nesting items inside a container wires up parent binding and multi-open behavior automatically.
-- `parent_id` and `item_id` set directly on the item override the container-provided values.
+- An item in the slot of an Accordion container is rendered before the container and does not receive its values: set `parent_id` and `always_open` on the item.
 - When `item_id` is empty, a unique ID is generated so the `heading-*` / `body-*` IDs stay unique on the page.
 - Expand/collapse is handled by `accordion-block.js` toggling an `is-expanded` class — no Bootstrap Collapse plugin is used. The header title switches to the accent color on hover, and the plus icon fades its vertical stroke into a minus on expand, both via `accordion-block.scss`.
 - The body height animates with a CSS `grid-template-rows` transition (0fr → 1fr) rather than a measured pixel height, so it works without JavaScript computing sizes.
