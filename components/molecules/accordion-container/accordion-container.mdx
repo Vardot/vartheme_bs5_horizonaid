@@ -10,6 +10,7 @@ A wrapper that manages a group of collapsible **Accordion block** items, stacked
 
 - `always_open: true` lets multiple items be expanded at the same time
 - Nested items can still override the container's grouping individually with their own `always_open: true`
+- The items are rendered before the container: give each one the container's `id` as `parent_id`, as in the examples
 - Leave `id` empty to have the container generate a unique ID automatically
 - Items always keep their own rounded corners and background — there is no edge-to-edge "flush" mode
 
@@ -40,6 +41,7 @@ A wrapper that manages a group of collapsible **Accordion block** items, stacked
     heading_level: 3,
     open_by_default: true,
     item_id: 'faq-password',
+    parent_id: 'faq-accordion',
     accordion_content: body
   }, with_context: false) }}
 
@@ -51,6 +53,7 @@ A wrapper that manages a group of collapsible **Accordion block** items, stacked
     heading_level: 3,
     open_by_default: false,
     item_id: 'faq-email',
+    parent_id: 'faq-accordion',
     accordion_content: body
   }, with_context: false) }}
 {% endset %}
@@ -101,6 +104,7 @@ A wrapper that manages a group of collapsible **Accordion block** items, stacked
     title: 'Grouped item',
     heading_level: 3,
     open_by_default: true,
+    parent_id: 'mixed-group',
     accordion_content: body
   }, with_context: false) }}
 
@@ -111,6 +115,7 @@ A wrapper that manages a group of collapsible **Accordion block** items, stacked
     title: 'Independent item',
     heading_level: 3,
     open_by_default: true,
+    parent_id: 'mixed-group',
     always_open: true,
     accordion_content: body
   }, with_context: false) }}
