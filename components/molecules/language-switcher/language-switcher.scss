@@ -1,0 +1,38 @@
+// @file
+// Language Switcher: the language links, readable on whatever band holds them.
+
+@import '../../defaults';
+
+.language-switcher__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: inherit;
+  border-radius: var(--bs-border-radius-sm);
+  font-size: 1rem;
+  font-weight: $font-weight-medium;
+
+  // A 24px minimum pointer target.
+  min-block-size: #{$spacer * 1.5};
+  min-inline-size: #{$spacer * 1.5};
+  padding-inline: #{$spacer * 0.25};
+  text-underline-offset: 0.3em;
+
+  &:hover {
+    text-decoration: underline;
+    color: inherit;
+  }
+
+  // The current language is underlined, not only coloured.
+  &.is-active,
+  &[aria-current='page'] {
+    text-decoration: underline;
+    text-decoration-thickness: 0.125em;
+  }
+
+  &:focus-visible {
+    outline: 0.125rem solid currentColor;
+    outline-offset: 0.125rem;
+  }
+}
