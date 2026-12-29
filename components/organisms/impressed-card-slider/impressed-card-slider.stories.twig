@@ -176,46 +176,45 @@
     cta_target: 'default',
   },
 } %}
-{% embed 'vartheme_bs5_horizonaid:impressed-card-slider' with _context only %}
-  {% block cards %}
-    {% embed 'vartheme_bs5_horizonaid:card-impressed' with {
-      media_image: { src: '/components/foundation/images/assets/teaser-1.png', alt: 'Volunteer handing supplies to a person in need', width: 750, height: 440 },
-      background_color: 'bg-transparent',
-    } only %}
-      {% block overlay %}
-        {{ include('vartheme_bs5_horizonaid:badge', { label: 'News', variant: 'text-bg-dark' }, with_context: false) }}
-      {% endblock %}
-      {% block content %}
-        <h3 class="h5 text-white fw-bold">Bridging Medical Gaps in Border Corridors</h3>
-        <p class="text-white-50">Our mobile health units successfully delivered emergency pediatric medicine and preventative care.</p>
-      {% endblock %}
-    {% endembed %}
-    {% embed 'vartheme_bs5_horizonaid:card-impressed' with {
-      media_image: { src: '/components/foundation/images/assets/teaser-2.jpg', alt: 'A farmer walking through a green field at sunrise', width: 750, height: 440 },
-      background_color: 'bg-transparent',
-    } only %}
-      {% block overlay %}
-        {{ include('vartheme_bs5_horizonaid:badge', { label: 'Report', variant: 'text-bg-info' }, with_context: false) }}
-      {% endblock %}
-      {% block content %}
-        <h3 class="h5 text-white fw-bold">Cultivating Independence in Rural Farms</h3>
-        <p class="text-white-50">Discover how local agricultural co-ops are utilizing newly deployed climate-resilient tools.</p>
-      {% endblock %}
-    {% endembed %}
-    {% embed 'vartheme_bs5_horizonaid:card-impressed' with {
-      media_image: { src: '/components/foundation/images/assets/teaser-3.jpg', alt: 'A volunteer wearing a cap, arms crossed', width: 750, height: 440 },
-      background_color: 'bg-transparent',
-    } only %}
-      {% block overlay %}
-        {{ include('vartheme_bs5_horizonaid:badge', { label: 'Policy Brief', variant: 'text-bg-warning' }, with_context: false) }}
-      {% endblock %}
-      {% block content %}
-        <h3 class="h5 text-white fw-bold">2026 Regional Index</h3>
-        <p class="text-white-50">Access our latest report auditing educational access across five conflict-affected regions.</p>
-      {% endblock %}
-    {% endembed %}
-  {% endblock %}
-{% endembed %}
+{% set cards %}
+  {% embed 'vartheme_bs5_horizonaid:card-impressed' with {
+    media_image: { src: '/components/foundation/images/assets/teaser-1.png', alt: 'Volunteer handing supplies to a person in need', width: 750, height: 440 },
+    background_color: 'bg-transparent',
+  } only %}
+    {% block overlay %}
+      {{ include('vartheme_bs5_horizonaid:badge', { label: 'News', variant: 'text-bg-dark' }, with_context: false) }}
+    {% endblock %}
+    {% block content %}
+      <h3 class="h5 text-white fw-bold">Bridging Medical Gaps in Border Corridors</h3>
+      <p class="text-white-50">Our mobile health units successfully delivered emergency pediatric medicine and preventative care.</p>
+    {% endblock %}
+  {% endembed %}
+  {% embed 'vartheme_bs5_horizonaid:card-impressed' with {
+    media_image: { src: '/components/foundation/images/assets/teaser-2.jpg', alt: 'A farmer walking through a green field at sunrise', width: 750, height: 440 },
+    background_color: 'bg-transparent',
+  } only %}
+    {% block overlay %}
+      {{ include('vartheme_bs5_horizonaid:badge', { label: 'Report', variant: 'text-bg-info' }, with_context: false) }}
+    {% endblock %}
+    {% block content %}
+      <h3 class="h5 text-white fw-bold">Cultivating Independence in Rural Farms</h3>
+      <p class="text-white-50">Discover how local agricultural co-ops are utilizing newly deployed climate-resilient tools.</p>
+    {% endblock %}
+  {% endembed %}
+  {% embed 'vartheme_bs5_horizonaid:card-impressed' with {
+    media_image: { src: '/components/foundation/images/assets/teaser-3.jpg', alt: 'A volunteer wearing a cap, arms crossed', width: 750, height: 440 },
+    background_color: 'bg-transparent',
+  } only %}
+    {% block overlay %}
+      {{ include('vartheme_bs5_horizonaid:badge', { label: 'Policy Brief', variant: 'text-bg-warning' }, with_context: false) }}
+    {% endblock %}
+    {% block content %}
+      <h3 class="h5 text-white fw-bold">2026 Regional Index</h3>
+      <p class="text-white-50">Access our latest report auditing educational access across five conflict-affected regions.</p>
+    {% endblock %}
+  {% endembed %}
+{% endset %}
+{{ include('vartheme_bs5_horizonaid:impressed-card-slider', _context, with_context: false) }}
 {% endstory %}
 
 {% story Empty with {

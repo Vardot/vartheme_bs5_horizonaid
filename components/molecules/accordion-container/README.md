@@ -45,52 +45,52 @@ Use this component when you need a reusable accordion wrapper that can:
 ## Example: basic grouped accordion
 
 ```twig
-{% embed 'vartheme_bs5_horizonaid:accordion-container' with {
-  id: 'faq-accordion',
-  always_open: false
-} only %}
-  {% block accordion_content %}
-    {% embed 'vartheme_bs5_horizonaid:accordion-block' with {
-      title: 'First item',
-      heading_level: 3,
-      open_by_default: true,
-    } only %}
-      {% block accordion_content %}
-        <p class="mb-0">First accordion content.</p>
-      {% endblock %}
-    {% endembed %}
+{% set accordion_content %}
+  {% set body %}
+    <p class="mb-0">First accordion content.</p>
+  {% endset %}
+  {{ include('vartheme_bs5_horizonaid:accordion-block', {
+    title: 'First item',
+    heading_level: 3,
+    open_by_default: true,
+    accordion_content: body
+  }, with_context: false) }}
 
-    {% embed 'vartheme_bs5_horizonaid:accordion-block' with {
-      title: 'Second item',
-      heading_level: 3,
-      open_by_default: false,
-    } only %}
-      {% block accordion_content %}
-        <p class="mb-0">Second accordion content.</p>
-      {% endblock %}
-    {% endembed %}
-  {% endblock %}
-{% endembed %}
+  {% set body %}
+    <p class="mb-0">Second accordion content.</p>
+  {% endset %}
+  {{ include('vartheme_bs5_horizonaid:accordion-block', {
+    title: 'Second item',
+    heading_level: 3,
+    open_by_default: false,
+    accordion_content: body
+  }, with_context: false) }}
+{% endset %}
+{{ include('vartheme_bs5_horizonaid:accordion-container', {
+  id: 'faq-accordion',
+  always_open: false,
+  accordion_content: accordion_content
+}, with_context: false) }}
 ```
 
 ## Example: always-open (multiple expanded)
 
 ```twig
-{% embed 'vartheme_bs5_horizonaid:accordion-container' with {
+{% set accordion_content %}
+  {% set body %}
+    <p class="mb-0">This item can stay open alongside other items.</p>
+  {% endset %}
+  {{ include('vartheme_bs5_horizonaid:accordion-block', {
+    title: 'Topic 1',
+    open_by_default: true,
+    accordion_content: body
+  }, with_context: false) }}
+{% endset %}
+{{ include('vartheme_bs5_horizonaid:accordion-container', {
   id: 'support-topics',
-  always_open: true
-} only %}
-  {% block accordion_content %}
-    {% embed 'vartheme_bs5_horizonaid:accordion-block' with {
-      title: 'Topic 1',
-      open_by_default: true,
-    } only %}
-      {% block accordion_content %}
-        <p class="mb-0">This item can stay open alongside other items.</p>
-      {% endblock %}
-    {% endembed %}
-  {% endblock %}
-{% endembed %}
+  always_open: true,
+  accordion_content: accordion_content
+}, with_context: false) }}
 ```
 
 ## Notes
