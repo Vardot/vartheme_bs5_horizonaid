@@ -18,6 +18,9 @@
   Drupal.behaviors.varthemeBS5HorizonaidNewTab = {
     attach(context) {
       const notice = Drupal.t('(opens in a new tab)');
+      const known = [notice, Drupal.t('new tab'), Drupal.t('new window')].map(
+        (words) => words.toLowerCase(),
+      );
       const host = window.location.hostname.replace(/^www\./, '');
 
       once('vartheme-new-tab', 'a[href]', context).forEach((link) => {
@@ -37,14 +40,20 @@
         link.setAttribute('target', '_blank');
         link.relList.add('noopener', 'noreferrer');
 
-        // Skip a link a component, an editor or another module already announced.
+        // Skip a link that a component, an editor or a module announced already.
         const label = link.getAttribute('aria-label');
-        const announced =
-          link.querySelector('[data-new-tab-hint]') ||
-          (label || link.textContent).includes(notice);
-        if (announced) {
+        const name = [
+          label || link.textContent,
+          ...Array.from(link.querySelectorAll('[aria-label]'), (part) =>
+            part.getAttribute('aria-label'),
+          ),
+        ]
+          .join(' ')
+          .toLowerCase();
+        if (known.some((words) => name.includes(words))) {
           return;
         }
+
         if (label) {
           link.setAttribute('aria-label', `${label} ${notice}`);
           return;
