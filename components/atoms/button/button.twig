@@ -62,7 +62,7 @@
 {% set icon = icon|default('none') %}
 {% set alignment = alignment|default('inline') %}
 {% set radius = radius|default('rounded-1') %}
-{% set label_context = label_context|default('')|trim %}
+{% set label_context = label_context|default('') %}
 
 {# Variables: boolean props.
  # SDC validates `type: boolean` props and applies their schema defaults,
@@ -159,7 +159,7 @@
 {% set context_parts = [
   label_context,
   opens_new_tab ? '(opens in a new tab)'|t : '',
-]|filter(v => v is not empty) %}
+]|filter(v => v|trim is not empty) %}
 {% if not context_attributes %}
   {% set context_attributes = create_attribute() %}
 {% endif %}
@@ -183,7 +183,7 @@
   }, with_context = false) }}
 {% endif %}
 
-<span{{ label_attributes }}>{{ label }}{% if context_parts is not empty %}<span{{ context_attributes }}> {{ context_parts|join(' ') }}</span>{% endif %}</span>
+<span{{ label_attributes }}>{{ label }}{% if context_parts is not empty %}<span{{ context_attributes }}>{% for part in context_parts %} {{ part }}{% endfor %}</span>{% endif %}</span>
 
 {% if href_value %}</a>{% else %}</button>{% endif %}
 
