@@ -1,10 +1,13 @@
 .country-slider__track {
   display: flex;
   overflow-x: auto;
+  margin: -0.25rem;
+  padding: 0.25rem;
   gap: 1.5rem;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
+  scroll-padding-inline: 0.25rem;
 }
 
 .country-slider__track::-webkit-scrollbar {

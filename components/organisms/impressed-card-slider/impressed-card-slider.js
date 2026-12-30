@@ -37,6 +37,20 @@
     track.scrollBy({ left, behavior: 'smooth' });
   }
 
+  // Snapping pulls the row back when the browser scrolls only as far as the
+  // focused link needs, so move its whole card. A click must not move the row.
+  function showFocusedCard(track, event) {
+    const card = event.target.closest('.card-impressed');
+    if (!card || !event.target.matches(':focus-visible')) {
+      return;
+    }
+    const frame = track.getBoundingClientRect();
+    const box = card.getBoundingClientRect();
+    if (box.left < frame.left - 1 || box.right > frame.right + 1) {
+      card.scrollIntoView({ block: 'nearest', inline: 'start' });
+    }
+  }
+
   function updateControls(track, prevButton, nextButton) {
     const maxScroll = track.scrollWidth - track.clientWidth;
     const position = Math.abs(track.scrollLeft);
@@ -56,6 +70,7 @@
 
     prevButton.addEventListener('click', () => scrollByCard(track, -1));
     nextButton.addEventListener('click', () => scrollByCard(track, 1));
+    track.addEventListener('focusin', (event) => showFocusedCard(track, event));
 
     updateControls(track, prevButton, nextButton);
     track.addEventListener('scroll', () =>

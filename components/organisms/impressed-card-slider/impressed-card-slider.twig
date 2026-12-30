@@ -145,6 +145,8 @@
   .addClass(track_classes)
   .setAttribute('data-impressed-card-slider-track', true)
   .setAttribute('tabindex', 0)
+  .setAttribute('role', 'group')
+  .setAttribute('aria-label', heading_text ?: 'Cards'|t)
 %}
 
 {% set control_classes = ['impressed-card-slider__control', 'btn', 'bg-transparent', 'border-0', 'text-primary', 'd-inline-flex', 'align-items-center', 'justify-content-center', 'p-0'] %}
