@@ -75,10 +75,10 @@
    * instant background swap. Reuses Bootstrap's own per-variant
    * --bs-btn-hover-bg/--bs-btn-hover-color tokens, so every variant
    * (solid, outline, incl. size/radius combos) gets the effect for free.
-   * Skipped for `.btn-link` (no fill background to animate) and disabled
-   * buttons/links (no hover state).
+   * Skipped for `.btn-link` (no fill background to animate), `.btn-close`
+   * (its cross is the `::before`) and disabled buttons/links (no hover state).
    */
-  &:not(.btn-link, :disabled, [aria-disabled='true']) {
+  &:not(.btn-link, .btn-close, :disabled, [aria-disabled='true']) {
     --btn-fill-duration: 0.35s;
     --btn-fill-easing: #{cubic-bezier(0.22, 1, 0.36, 1)};
 
