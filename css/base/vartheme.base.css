@@ -159,7 +159,7 @@ a {
     padding-inline: 0;
   }
 
-  .page > header[role="banner"] .navbar-toggler:focus {
+  .page > header[role="banner"] .navbar-toggler:focus:not(:focus-visible) {
     box-shadow: none;
   }
 }
@@ -327,6 +327,9 @@ a {
 }
 
 footer.footer {
+  --vartheme-focus-inner-color: var(--bs-dark);
+  --vartheme-focus-outer-color: var(--bs-primary);
+
   padding-block: 3rem 0;
 }
 
@@ -498,11 +501,6 @@ footer.footer .footer-sitemap__link:focus-visible::after {
   footer.footer .footer-sitemap__link::after {
     transition: none;
   }
-}
-
-footer.footer a:focus-visible {
-  outline: 0.125rem solid var(--bs-primary);
-  outline-offset: 0.25rem;
 }
 
 footer.footer .block-system-menu-blockfooter ul.nav {

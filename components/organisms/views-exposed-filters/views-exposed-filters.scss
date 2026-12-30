@@ -49,8 +49,6 @@
   ); // Navy 1px outline, per the design.
 
   --views-exposed-filters-input-radius: #{$spacer}; // 16px, the design's input radius.
-  --views-exposed-filters-input-focus-color: var(--bs-primary);
-  --views-exposed-filters-input-focus-ring: #{rgba($primary, 0.15)};
   --views-exposed-filters-action-height: #{$spacer * 2.8125}; // 45px action line.
 
   display: flex;
@@ -113,10 +111,7 @@
     }
 
     &:focus {
-      border-color: var(--views-exposed-filters-input-focus-color);
-      outline: 0;
-      box-shadow: 0 0 0 #{$spacer * 0.2}
-        var(--views-exposed-filters-input-focus-ring);
+      --views-exposed-filters-input-border: var(--bs-dark);
     }
   }
 
@@ -153,6 +148,10 @@
       color: var(--bs-dark);
       background-color: var(--bs-primary-border-subtle);
     }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
   }
 
   // Reset is secondary to Apply — a ghost action carrying the subtle-text
@@ -177,6 +176,10 @@
       text-decoration: underline;
       color: var(--bs-dark);
       background: transparent;
+    }
+
+    &:focus-visible {
+      @include focus-ring;
     }
   }
 

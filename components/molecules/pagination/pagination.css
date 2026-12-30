@@ -128,8 +128,6 @@
 
 .pagination .page-link:focus-visible {
   color: var(--bs-secondary);
-  outline: 2px solid var(--bs-primary);
-  outline-offset: 1px;
   background-color: transparent;
 }
 
