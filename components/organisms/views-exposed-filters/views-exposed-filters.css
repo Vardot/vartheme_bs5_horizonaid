@@ -11,8 +11,6 @@
   --views-exposed-filters-input-bg: var(--bs-white);
   --views-exposed-filters-input-border: var(--bs-dark);
   --views-exposed-filters-input-radius: 1rem;
-  --views-exposed-filters-input-focus-color: var(--bs-primary);
-  --views-exposed-filters-input-focus-ring: rgba(255, 199, 44, 0.15);
   --views-exposed-filters-action-height: 2.8125rem;
 
   display: flex;
@@ -106,9 +104,7 @@
 .views-exposed-form .form-select:focus,
 .views-exposed-form input[type="text"]:focus,
 .views-exposed-form select:focus {
-  border-color: var(--views-exposed-filters-input-focus-color);
-  outline: 0;
-  box-shadow: 0 0 0 0.2rem var(--views-exposed-filters-input-focus-ring);
+  --views-exposed-filters-input-border: var(--bs-dark);
 }
 
 .views-exposed-filters .views-exposed-form .form-actions,
@@ -147,6 +143,13 @@
   background-color: var(--bs-primary-border-subtle);
 }
 
+.views-exposed-filters .views-exposed-form .form-submit:focus-visible,
+.views-exposed-form .form-submit:focus-visible {
+  outline: 0.125rem solid var(--vartheme-focus-inner-color);
+  outline-offset: 0;
+  box-shadow: 0 0 0 0.25rem var(--vartheme-focus-outer-color);
+}
+
 .views-exposed-filters .views-exposed-form [id*="edit-reset"],
 .views-exposed-filters .views-exposed-form input[name="reset"],
 .views-exposed-form [id*="edit-reset"],
@@ -176,6 +179,15 @@
   text-decoration: underline;
   color: var(--bs-dark);
   background: transparent;
+}
+
+.views-exposed-filters .views-exposed-form [id*="edit-reset"]:focus-visible,
+.views-exposed-filters .views-exposed-form input[name="reset"]:focus-visible,
+.views-exposed-form [id*="edit-reset"]:focus-visible,
+.views-exposed-form input[name="reset"]:focus-visible {
+  outline: 0.125rem solid var(--vartheme-focus-inner-color);
+  outline-offset: 0;
+  box-shadow: 0 0 0 0.25rem var(--vartheme-focus-outer-color);
 }
 
 @media (max-width: 767.98px) {

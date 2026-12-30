@@ -211,7 +211,8 @@ a {
       padding-inline: 0;
       border: 0;
 
-      &:focus {
+      // The focus ring is for the keyboard, not for a mouse click.
+      &:focus:not(:focus-visible) {
         box-shadow: none;
       }
     }
@@ -402,6 +403,10 @@ a {
 // (bg-primary + text-white via page_region YAML). Override --bs-primary-rgb here
 // so the section's `bg-primary` paints in the Vardot dark blue per Figma.
 footer.footer {
+  // Keyboard focus: a gold ring that reads on the navy footer.
+  --vartheme-focus-inner-color: var(--bs-dark);
+  --vartheme-focus-outer-color: var(--bs-primary);
+
   // Footer outer padding: 80px top, 60px bottom (Figma padding/footer).
   padding-block: 3rem 0;
 
@@ -569,12 +574,6 @@ footer.footer {
         transition: none;
       }
     }
-  }
-
-  // Keyboard focus: a gold ring that reads on the navy footer.
-  a:focus-visible {
-    outline: 0.125rem solid var(--bs-primary);
-    outline-offset: 0.25rem;
   }
 
   // Legal links row.

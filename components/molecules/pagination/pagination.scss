@@ -45,11 +45,8 @@ $pagination-active-color: var(--bs-dark-text-emphasis);
       background-color: transparent;
     }
 
-    // Keyboard focus gets its own ring.
     &:focus-visible {
       color: var(--#{$prefix}secondary);
-      outline: $border-width * 2 solid var(--#{$prefix}primary);
-      outline-offset: $border-width;
       background-color: transparent;
     }
   }

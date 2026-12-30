@@ -70,11 +70,6 @@
     &:focus-visible {
       fill: var(--map-country-highlighted-hover-fill);
     }
-
-    &:focus-visible {
-      outline: 2px solid var(--bs-white);
-      outline-offset: -2px;
-    }
   }
 
   // --- Custom zoom / reset controls --------------------------------------

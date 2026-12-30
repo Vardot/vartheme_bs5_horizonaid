@@ -24,8 +24,6 @@
   --icon-toggle-button-bg: transparent;
   --icon-toggle-button-bg-hover: var(--bs-secondary-bg);
   --icon-toggle-button-radius: #{$border-radius-pill};
-  --icon-toggle-focus-ring: #{$focus-ring-width} solid
-    var(--bs-focus-ring-color);
   --icon-toggle-transition: #{$transition-base};
   --icon-toggle-panel-bg: var(--bs-body-bg);
   --icon-toggle-panel-border: var(--bs-border-color);
@@ -90,11 +88,6 @@
     &:hover,
     &:focus {
       background: var(--icon-toggle-button-bg-hover);
-    }
-
-    &:focus-visible {
-      outline: var(--icon-toggle-focus-ring);
-      outline-offset: #{$spacer * 0.125};
     }
   }
 
@@ -234,11 +227,6 @@
     &:hover,
     &:focus {
       background: var(--icon-toggle-button-bg-hover);
-    }
-
-    &:focus-visible {
-      outline: var(--icon-toggle-focus-ring);
-      outline-offset: #{$spacer * 0.125};
     }
   }
 
@@ -532,10 +520,7 @@ $icon-toggle-subtle-text: rgba(#001d38, 0.7);
 // `$gray-200` on hover and focus, which reads as a button the design does not
 // draw, so the fill is dropped and the mark itself carries the state instead.
 //
-// Focus keeps a visible indicator: removing the fill would otherwise leave a
-// keyboard user with nothing, and WCAG 2.4.7 requires one. Bootstrap's focus
-// ring is used, which is already the brand's own colour, so the trigger is flat
-// like the design at rest and on hover, and ringed only when focused.
+// The focus ring of the theme marks it for the keyboard.
 .icon-toggle__button {
   --icon-toggle-button-bg-hover: transparent;
 
@@ -548,12 +533,5 @@ $icon-toggle-subtle-text: rgba(#001d38, 0.7);
   &:hover .bi::before,
   &:hover svg {
     color: var(--bs-secondary, #{$secondary});
-  }
-
-  // Keyboard focus stays obvious. `:focus-visible` so a mouse press does not
-  // paint a ring the design never shows.
-  &:focus-visible {
-    outline: $focus-ring-width solid var(--bs-focus-ring-color);
-    outline-offset: $focus-ring-width * 0.5;
   }
 }
