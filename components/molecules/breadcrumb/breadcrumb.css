@@ -39,6 +39,8 @@
 }
 
 .breadcrumb {
+  position: relative;
+  z-index: 3;
   line-height: 1.35em;
 }
 
