@@ -117,44 +117,79 @@
   margin: 1.22rem !important;
   padding: 0.225rem !important;
   mask-image: var(--bs-btn-close-bg) !important;
+  mask-position: center;
+  mask-size: 0.75rem;
+  mask-repeat: no-repeat;
 }
 
-.alert-primary.alert-dismissible .btn-close {
-  background: #ffc72c;
+.alert-primary {
+  --bs-alert-color: var(--bs-body-color);
+  --bs-alert-link-color: var(--bs-body-color);
 }
 
-.alert-secondary.alert-dismissible .btn-close {
-  background: #0d2c54;
+.alert-secondary {
+  --bs-alert-color: var(--bs-body-color);
+  --bs-alert-link-color: var(--bs-body-color);
 }
 
-.alert-success.alert-dismissible .btn-close {
-  background: #198754;
+.alert-success {
+  --bs-alert-color: var(--bs-body-color);
+  --bs-alert-link-color: var(--bs-body-color);
 }
 
-.alert-info.alert-dismissible .btn-close {
-  background: #0dcaf0;
+.alert-info {
+  --bs-alert-color: var(--bs-body-color);
+  --bs-alert-link-color: var(--bs-body-color);
 }
 
-.alert-warning.alert-dismissible .btn-close {
-  background: rgb(100%, 82.431372549%, 33.8039215686%);
+.alert-warning {
+  --bs-alert-color: var(--bs-body-color);
+  --bs-alert-link-color: var(--bs-body-color);
 }
 
-.alert-danger.alert-dismissible .btn-close {
-  background: rgb(69.0196078431%, 16.6274509804%, 21.6470588235%);
+.alert-danger {
+  --bs-alert-color: var(--bs-body-color);
+  --bs-alert-link-color: var(--bs-body-color);
 }
 
-.alert-light.alert-dismissible .btn-close {
-  background: rgb(77.8039215686%, 78.1176470588%, 78.431372549%);
+.alert-light {
+  --bs-alert-color: var(--bs-body-color);
+  --bs-alert-link-color: var(--bs-body-color);
 }
 
-.alert-dark.alert-dismissible .btn-close {
-  background: rgb(24.0784313725%, 33.8039215686%, 46.3529411765%);
+.alert-dark {
+  --bs-alert-color: var(--bs-body-color);
+  --bs-alert-link-color: var(--bs-body-color);
 }
 
-.alert-tertiary.alert-dismissible .btn-close {
-  background: #f7f9fa;
+.alert-tertiary {
+  --bs-alert-color: var(--bs-body-color);
+  --bs-alert-link-color: var(--bs-body-color);
 }
 
-.alert-accent.alert-dismissible .btn-close {
-  background: #0073e6;
+.alert-accent {
+  --bs-alert-color: var(--bs-body-color);
+  --bs-alert-link-color: var(--bs-body-color);
+}
+
+.alert-secondary {
+  --bs-alert-bg: var(--bs-secondary);
+  --bs-alert-color: var(--bs-white);
+  --bs-alert-link-color: var(--bs-white);
+}
+
+.alert.alert-dismissible .btn-close {
+  background: var(--bs-link-color);
+}
+
+.alert.alert-secondary .btn-close {
+  background: var(--bs-white);
+}
+
+.alert a:not(.btn) {
+  color: var(--bs-alert-link-color);
+}
+
+.alert > p:last-of-type {
+  margin-bottom: 0;
 }
