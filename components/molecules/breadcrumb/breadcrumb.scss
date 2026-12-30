@@ -29,6 +29,10 @@ $breadcrumb-active-color: $breadcrumb-subtle-text;
 // at all) otherwise falls back to Bootstrap's default link-blue + underline
 // instead of matching the design's plain, muted trail.
 .breadcrumb {
+  // The gutter of the first section reaches over it, so its links need to be
+  // on top to be clicked.
+  position: relative;
+  z-index: 3;
   line-height: $breadcrumb-line-height;
 
   .breadcrumb-item {
