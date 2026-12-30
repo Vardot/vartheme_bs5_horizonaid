@@ -10,7 +10,8 @@ $alert-padding-x: 0.9375rem;
 
 // Change default bootstrap alert style.
 
-// Custom style for the alert dismissible close button.
+// Custom style for the alert dismissible close button. The cross is a layer of its
+// own, because a mask on the button would cut off its focus ring.
 .alert-dismissible {
   .btn-close {
     --bs-btn-close-opacity: 1;
@@ -19,11 +20,15 @@ $alert-padding-x: 0.9375rem;
     height: 0.75rem !important;
     margin: 1.22rem !important;
     padding: 0.225rem !important;
-    -webkit-mask-image: var(--bs-btn-close-bg) !important;
-    mask-image: var(--bs-btn-close-bg) !important;
-    mask-position: center;
-    mask-size: 0.75rem;
-    mask-repeat: no-repeat;
+    background: none !important;
+
+    &::before {
+      position: absolute;
+      inset: 0;
+      content: '';
+      background-color: var(--bs-link-color);
+      mask: var(--bs-btn-close-bg) center / 0.75rem no-repeat;
+    }
   }
 }
 
@@ -42,12 +47,8 @@ $alert-padding-x: 0.9375rem;
   --bs-alert-link-color: var(--bs-white);
 }
 
-.alert.alert-dismissible .btn-close {
-  background: var(--bs-link-color);
-}
-
-.alert.alert-secondary .btn-close {
-  background: var(--bs-white);
+.alert-secondary.alert-dismissible .btn-close::before {
+  background-color: var(--bs-white);
 }
 
 // The links and the last paragraph of a message come without classes.
