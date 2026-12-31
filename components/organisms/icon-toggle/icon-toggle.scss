@@ -20,13 +20,13 @@
 
 .icon-toggle {
   --icon-toggle-button-size: #{$spacer * 2.5};
-  --icon-toggle-button-color: var(--bs-body-color);
+  --icon-toggle-button-color: var(--bs-secondary);
   --icon-toggle-button-bg: transparent;
-  --icon-toggle-button-bg-hover: var(--bs-secondary-bg);
   --icon-toggle-button-radius: #{$border-radius-pill};
+  --icon-toggle-icon-size: #{$spacer * 1.09375};
   --icon-toggle-transition: #{$transition-base};
   --icon-toggle-panel-bg: var(--bs-body-bg);
-  --icon-toggle-panel-border: var(--bs-border-color);
+  --icon-toggle-panel-border: #{rgba($secondary, 0.5)};
   --icon-toggle-panel-radius: #{$border-radius};
   --icon-toggle-panel-shadow: #{$box-shadow};
   --icon-toggle-panel-padding: #{$spacer};
@@ -45,22 +45,16 @@
   --icon-toggle-bar-padding-inline: #{$spacer};
   --icon-toggle-bar-gap: #{$spacer * 0.5};
   --icon-toggle-bar-page-padding: #{$spacer};
-
-  // The band overlays a header row whose tallest item (the CTA button) is
-  // taller than the 42px line, so it is padded above and below to cover it.
-  --icon-toggle-bar-cover-padding: #{$spacer * 0.5};
   --icon-toggle-bar-font-size: #{$spacer * 0.875};
-  --icon-toggle-bar-subtle-color: var(--bs-secondary-color);
+  --icon-toggle-bar-icon-size: var(--icon-toggle-icon-size);
+  --icon-toggle-bar-icon-box: #{$spacer * 1.5};
+  --icon-toggle-bar-subtle-color: #{$subtle-text};
 
-  // Sharing the header's icon line below lg: the hamburger's box (Bootstrap
-  // sizes it at 1.5em of the toggler font size), the gap between the two icons,
-  // and half their size difference, to line the glyphs up on one centre.
-  --icon-toggle-header-toggler-size: #{$navbar-toggler-font-size * 1.5};
+  // Sharing the header's icon line below lg: the menu button's box, the gap
+  // between the two icons, and half their size difference.
+  --icon-toggle-header-toggler-size: #{$spacer * 1.5};
   --icon-toggle-header-icon-gap: #{$spacer * 1.5};
-  --icon-toggle-header-icon-offset: #{(
-      $spacer * 2.5 - $navbar-toggler-font-size * 1.5
-    ) *
-    0.5};
+  --icon-toggle-header-icon-offset: #{$spacer * 0.5};
 
   position: relative;
   display: inline-flex;
@@ -84,15 +78,11 @@
     border-radius: var(--icon-toggle-button-radius);
     background: var(--icon-toggle-button-bg);
     appearance: none;
-
-    &:hover,
-    &:focus {
-      background: var(--icon-toggle-button-bg-hover);
-    }
   }
 
   &__icon {
     display: inline-flex;
+    font-size: var(--icon-toggle-icon-size);
     line-height: 1;
   }
 
@@ -159,6 +149,7 @@
           var(--icon-toggle-bar-unmeasured-available)
         ) - var(--icon-toggle-bar-brand-gap)
     );
+    margin: 0;
     padding: 0;
     border: 0;
     border-radius: 0;
@@ -168,12 +159,9 @@
     box-shadow: none;
   }
 
-  // A header row is the only line the bar may sit on. The opaque band is padded
-  // above and below the 42px line so a taller sibling on that row (the CTA
-  // button) cannot show through above or below it.
+  // A header row is the only line the bar may sit on.
   &.is-bar-inline .icon-toggle__panel {
     top: 50%;
-    padding-block: var(--icon-toggle-bar-cover-padding);
     transform: translateY(-50%);
   }
 
@@ -197,15 +185,15 @@
     gap: var(--icon-toggle-bar-gap);
   }
 
-  // The design's 24px icon box, so the text starts where it does.
   .icon-toggle__panel-icon {
-    flex: 0 0 auto;
-    inline-size: $spacer * 1.5;
+    flex: 0 0 var(--icon-toggle-bar-icon-box);
     text-align: center;
     color: var(--icon-toggle-button-color);
+    font-size: var(--icon-toggle-bar-icon-size);
     line-height: 1;
   }
 
+  // The cross, in a box as big as the trigger.
   .icon-toggle__close {
     display: inline-flex;
     flex: 0 0 auto;
@@ -213,21 +201,31 @@
     justify-content: center;
     width: var(--icon-toggle-button-size);
     height: var(--icon-toggle-button-size);
-    margin: 0;
+    margin-inline-end: calc(var(--icon-toggle-header-icon-offset) * -1);
     padding: 0;
-    cursor: pointer;
-    transition: var(--icon-toggle-transition);
-    transition-property: background-color, color;
     color: var(--icon-toggle-button-color);
     border: 0;
-    border-radius: var(--icon-toggle-button-radius);
     background: var(--icon-toggle-button-bg);
-    appearance: none;
+    font-size: $spacer * 0.875;
+  }
 
-    &:hover,
-    &:focus {
-      background: var(--icon-toggle-button-bg-hover);
-    }
+  // The box of the filter rows and its search icon.
+  .icon-toggle__panel-inner .views-exposed-form {
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  .icon-toggle__panel-inner label {
+    @include visually-hidden;
+  }
+
+  // A submit button without `.form-actions`: Enter submits, and focus shows it.
+  .icon-toggle__panel-inner form > [type='submit'] {
+    @include visually-hidden-focusable;
+
+    flex-shrink: 0;
   }
 
   // Flatten the block/form chrome the search block brings so the field sits on
@@ -243,7 +241,9 @@
       margin: 0;
     }
 
-    form {
+    form,
+    .form-item,
+    .js-form-item {
       display: flex;
       align-items: center;
       gap: var(--icon-toggle-bar-gap);
@@ -270,13 +270,6 @@
         box-shadow: none;
       }
 
-      // The bar has its own close button, so drop the browser's search clear button.
-      &::-webkit-search-cancel-button,
-      &::-webkit-search-decoration {
-        display: none;
-        appearance: none;
-      }
-
       // Keep the bar's background when the browser fills the field from its saved entries.
       &:autofill,
       &:-webkit-autofill {
@@ -297,23 +290,14 @@
   }
 }
 
-// From lg up the theme dresses every header dropdown panel as a floating card
-// (`border-radius`, `box-shadow`, vertical padding). The bar is not a card: it
-// is a flat band across the header row, so it clears that chrome again. The
-// component's own `.icon-toggle--panel-bar .icon-toggle__panel` already asks
-// for this, but at (0,2,0) it is outweighed by the theme's
-// `.page > header[role="banner"] .dropdown-menu` at (0,3,1). Restate it here,
-// above both. Scoped to `up(lg)` on purpose: below lg the theme already flattens
-// the panel itself, and the bar's own padding is measured band geometry that
-// must not be zeroed.
+// In a header, the icons end at the edge of the row, not their larger boxes.
 @include media-breakpoint-up(lg) {
-  .page
-    > header[role='banner']
-    .icon-toggle--panel-bar.is-bar-inline
-    .icon-toggle__panel {
-    padding: var(--icon-toggle-bar-cover-padding) 0;
-    border-radius: 0;
-    box-shadow: none;
+  .page > header[role='banner'] .icon-toggle {
+    margin-inline-end: calc(var(--icon-toggle-header-icon-offset) * -1);
+
+    &.icon-toggle--panel-bar .icon-toggle__panel {
+      inset-inline-end: var(--icon-toggle-header-icon-offset);
+    }
   }
 }
 
@@ -327,47 +311,11 @@
   .icon-toggle--panel-bar.is-bar-inline .icon-toggle__panel {
     position: fixed;
     top: var(--icon-toggle-bar-top);
-    left: var(--icon-toggle-bar-left);
-    width: var(--icon-toggle-bar-width);
+    left: 0;
+    width: 100%;
     max-width: none;
     padding: var(--icon-toggle-bar-page-padding);
     transform: none;
-    background: var(--icon-toggle-panel-bg);
-  }
-
-  // The theme reveals collapsed navbar dropdowns inline below lg. This panel is
-  // a real disclosure, so it keeps Bootstrap's show/hide and its own box.
-  .page > header[role='banner'] .icon-toggle .icon-toggle__panel {
-    position: absolute;
-    display: none;
-    margin: 0;
-
-    &.show {
-      display: block;
-    }
-  }
-
-  .page
-    > header[role='banner']
-    .icon-toggle--panel-popover
-    .icon-toggle__panel {
-    padding: var(--bs-dropdown-padding-y, #{$spacer * 0.5}) 0;
-    border: $border-width solid var(--icon-toggle-panel-border);
-    border-radius: var(--icon-toggle-panel-radius);
-    background: var(--icon-toggle-panel-bg);
-    box-shadow: var(--icon-toggle-panel-shadow);
-  }
-
-  // The bar spans the header band using viewport coordinates, so it needs the
-  // `fixed` positioning set above — which the `position: absolute` reset a few
-  // rules up outweighs on specificity. The theme also flattens header dropdown
-  // panels to `background-color: transparent` below lg, which outweighs the
-  // bar's own opaque background. Restate both here, above either.
-  .page
-    > header[role='banner']
-    .icon-toggle--panel-bar.is-bar-inline
-    .icon-toggle__panel {
-    position: fixed;
     background: var(--icon-toggle-panel-bg);
   }
 
@@ -375,9 +323,7 @@
   // brand's line. Join it there instead of taking a row below the logo.
   .page > header[role='banner'] .icon-toggle {
     position: absolute;
-    inset-block-start: calc(
-      var(--bs-gutter-y, 0) - var(--icon-toggle-header-icon-offset)
-    );
+    inset-block-start: calc(var(--icon-toggle-header-icon-offset) * -1);
     inset-inline-end: calc(
       var(--bs-gutter-x, 1.5rem) * 0.5 +
         var(--icon-toggle-header-toggler-size) +
@@ -386,152 +332,5 @@
         )
     );
     z-index: 2;
-  }
-}
-
-// ---------------------------------------------------------------------------
-// Horizon Aid brand.
-//
-// Everything above this line is the Vartheme BS5 component, kept verbatim so it
-// can be re-synced. Only the values the brand actually changes live below, as
-// token overrides on the same `--icon-toggle-*` custom properties.
-//
-// The design draws the bar in the brand navy rather than the neutral border and
-// muted body colours Bootstrap resolves by default, on a hairline rather than a
-// full border, and sizes the glyphs to their own scale.
-// ---------------------------------------------------------------------------
-
-// The design's own `text/subtle-text` (#001d38 at 70%) — neither the theme's
-// $subtle-text gray nor the $secondary navy. Same local token the breadcrumb
-// component declares for the same design value.
-$icon-toggle-subtle-text: rgba(#001d38, 0.7);
-
-.icon-toggle {
-  --icon-toggle-button-color: #{$secondary};
-  --icon-toggle-panel-border: #{rgba($secondary, 0.5)};
-  --icon-toggle-bar-subtle-color: #{$icon-toggle-subtle-text};
-
-  // The design's underline: 1px of the navy at 50%.
-  --icon-toggle-bar-border-width: #{$border-width};
-}
-
-// Glyph sizes are NOT set here. The Twig sizes them with Bootstrap's `fs-*`
-// utilities, which this build emits as `!important`, so a rule here could only
-// win by being `!important` too. The design's 17.5px search mark is off
-// Bootstrap's type scale; the marks take the nearest step instead (fs-5 = 1rem
-// for both search marks, fs-6 = 0.875rem for the close mark, which the design
-// matches exactly). Reaching 17.5px needs a new `$font-sizes` step, which is a
-// global token decision, not a component one.
-
-.icon-toggle--panel-bar {
-  // Horizon Aid skins EVERY `.views-exposed-form` as a tinted rounded card
-  // (views-exposed-filters, attached to every exposed form by a form alter), so
-  // the header bar inherited a 1.25rem inset, a fill and a radius that pushed
-  // the field off the design's 0.5rem gap. The bar is a bare underlined line:
-  // strip the card back off inside it. The component above flattens the block
-  // and form-item chrome for the same reason; this is the same list of
-  // properties, for the values only this theme adds.
-  .icon-toggle__panel-inner .views-exposed-form {
-    margin: 0;
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-    background: none;
-    box-shadow: none;
-  }
-
-  // The same skin paints a magnifier into the search field's own background and
-  // pads the field to clear it. The bar already draws that mark as its leading
-  // icon, so inside it the field would show the design's single mark twice.
-  // Strip the background mark and the inset it reserved.
-  .icon-toggle__panel-inner .views-exposed-form input[type='text'] {
-    padding-inline-start: 0;
-    background-image: none;
-  }
-
-  // Width and colour only — the component above owns the border's side and style.
-  .icon-toggle__panel-inner {
-    border-block-end-width: var(--icon-toggle-bar-border-width);
-    border-block-end-color: var(--icon-toggle-panel-border);
-  }
-
-  // The exposed filter carries a real <label> so the field has an accessible
-  // name; the design shows none, and the bar is a single line with no room for
-  // one. Hide it visually, keep it for assistive technology — the same
-  // treatment the component above gives the submit button.
-  .icon-toggle__panel-inner label {
-    @include visually-hidden;
-  }
-
-  // A bare submit (no `.form-actions`) leaves the line too; Enter submits, and focus shows it.
-  .icon-toggle__panel-inner form > [type='submit'] {
-    @include visually-hidden-focusable;
-
-    flex-shrink: 0;
-
-    // Its label is bare text, so keep the button's focus fill under it.
-    isolation: isolate;
-
-    &::before,
-    &::after {
-      z-index: -1;
-    }
-  }
-}
-
-// Below lg the design draws the bar as a full-width band directly under the
-// header: 375 x 74 at 375px wide, a 42px line inside 1rem of padding.
-//
-// Two things stop the component above from landing that here, both caused by
-// this theme's own header rather than by the component:
-//
-// 1. icon-toggle.js measures the band with `closest()` over a selector list
-//    that ends in `section`. Horizon Aid's header region wraps its contents in
-//    an edge-to-edge Section, so `closest()` stops there instead of at
-//    `header[role="banner"]`, and the Section's breakout box starts half a
-//    gutter outside the viewport. The measured `left`/`width` then pushed the
-//    band 0.469rem off-screen and gave the page a horizontal scrollbar. Pin it
-//    to the viewport instead: on a fixed element `width: 100%` resolves against
-//    the initial containing block, so it tracks the viewport without `100vw`
-//    (which would count the scrollbar). The measured `top` is unaffected -- the
-//    Section's bottom edge and the banner's coincide.
-// 2. The theme dresses every header dropdown panel with its own vertical
-//    padding at (0,3,1), which outweighs the component's own band padding. The
-//    component restates `position` and `background` above that rule but not
-//    padding, so the band collapsed to 0.25rem and the wrapper measured 50px
-//    instead of 74px. Restate padding at the same selector, below it.
-@include media-breakpoint-down(lg) {
-  /* rtl:ignore */
-  .icon-toggle--panel-bar.is-bar-inline .icon-toggle__panel,
-  .page
-    > header[role='banner']
-    .icon-toggle--panel-bar.is-bar-inline
-    .icon-toggle__panel {
-    left: 0;
-    width: 100%;
-    padding: var(--icon-toggle-bar-page-padding);
-  }
-}
-
-// The design draws the trigger as a bare 24px mark: `9641-704` (desktop) and
-// `9640-614` (mobile) both show the closed state as the icon alone, and the
-// token set carries no surface behind it -- there is no fill, radius or hover
-// colour for the trigger anywhere in the design. Base fills a 40px circle with
-// `$gray-200` on hover and focus, which reads as a button the design does not
-// draw, so the fill is dropped and the mark itself carries the state instead.
-//
-// The focus ring of the theme marks it for the keyboard.
-.icon-toggle__button {
-  --icon-toggle-button-bg-hover: transparent;
-
-  &:hover,
-  &:focus {
-    background: transparent;
-  }
-
-  // Hover feedback without a surface: the mark deepens to the brand navy.
-  &:hover .bi::before,
-  &:hover svg {
-    color: var(--bs-secondary, #{$secondary});
   }
 }

@@ -16,6 +16,7 @@
 
   position: relative;
   overflow: hidden;
+  isolation: isolate;
 }
 
 .btn:not(.btn-link, .btn-close, input, :disabled, [aria-disabled="true"]):hover,
@@ -28,6 +29,7 @@
 .btn:not(.btn-link, .btn-close, input, :disabled, [aria-disabled="true"])::before,
 .btn:not(.btn-link, .btn-close, input, :disabled, [aria-disabled="true"])::after {
   position: absolute;
+  z-index: -1;
   width: 50%;
   content: "";
   transition: transform var(--btn-fill-duration) var(--btn-fill-easing);
@@ -59,11 +61,6 @@
 .btn:not(.btn-link, .btn-close, input, :disabled, [aria-disabled="true"]):focus-visible::before,
 .btn:not(.btn-link, .btn-close, input, :disabled, [aria-disabled="true"]):focus-visible::after {
   transform: scaleX(1);
-}
-
-.btn:not(.btn-link, .btn-close, input, :disabled, [aria-disabled="true"]) > * {
-  position: relative;
-  z-index: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {

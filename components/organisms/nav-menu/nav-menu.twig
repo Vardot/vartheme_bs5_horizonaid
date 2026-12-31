@@ -67,7 +67,7 @@
         item.in_active_trail ? 'active',
         is_cta_item ? 'nav-item--cta',
       ] %}
-      {% set nav_link_classes = is_cta_item ? ['nav-link', 'nav-link--cta'] : ['nav-link'] %}
+      {% set nav_link_classes = is_cta_item ? ['btn', 'btn-primary', 'nav-link--cta'] : ['nav-link'] %}
       {% if item.url.options.attributes.class is iterable %}
         {% set nav_link_classes = nav_link_classes|merge(item.url.options.attributes.class) %}
       {% elseif item.url.options.attributes.class %}
