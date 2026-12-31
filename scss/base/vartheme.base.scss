@@ -625,8 +625,30 @@ footer.footer {
   --vartheme-focus-inner-color: var(--bs-dark);
   --vartheme-focus-outer-color: var(--bs-primary);
 
-  // Footer outer padding: 80px top, 60px bottom (Figma padding/footer).
+  // The space between the page and its footer.
   padding-block: 3rem 0;
+
+  // The footer is a box with round upper corners. From md it does not touch the
+  // edges of the window.
+  > div {
+    overflow: hidden;
+    padding-block-end: 0.75rem;
+    border-radius: 1.25rem 1.25rem 0 0;
+    background-color: var(--bs-dark);
+
+    @include media-breakpoint-up(md) {
+      margin-inline: 1.25rem;
+      padding-block-end: 2rem;
+    }
+  }
+
+  .container > .sdc-section__inner > .row:first-child {
+    padding-block-start: 0.75rem;
+
+    @include media-breakpoint-up(md) {
+      padding-block-start: 2rem;
+    }
+  }
 
   // The main-menu template wraps in <nav class="navbar navbar-expand-lg">
   // for the header's hamburger behavior. In the footer we never want a
@@ -803,10 +825,6 @@ footer.footer {
 
   .block-system-menu-blockfooter .nav-link {
     font-size: $font-size-sm;
-
-    @include media-breakpoint-down(md) {
-      font-size: $h6-font-size;
-    }
   }
 
   // Sitemap links: one vertical list, no visible group title.
@@ -857,7 +875,7 @@ footer.footer {
         mask: var(--footer-social-icon) center / contain no-repeat;
       }
 
-      // Hover and focus use the accent variant of the icon set.
+      // Hover and focus have the accent color.
       &:hover,
       &:focus,
       &:active {
@@ -916,10 +934,6 @@ footer.footer {
     opacity: 1;
     border: 0;
     border-top: 0.0625rem solid currentColor;
-  }
-
-  @include media-breakpoint-down(md) {
-    padding-block: 2.5rem 2rem;
   }
 }
 
