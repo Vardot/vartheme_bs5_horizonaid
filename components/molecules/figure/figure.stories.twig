@@ -54,10 +54,11 @@
     number_size: {
       name: 'Number size',
       description: 'Bootstrap display-* utility for the number font size.',
-      defaultValue: 'display-1',
+      defaultValue: 'display-numbers',
       control: 'select',
       options: {
-        "'Display 1 (largest)'": 'display-1',
+        "'Numbers (largest)'": 'display-numbers',
+        "'Display 1'": 'display-1',
         "'Display 2'": 'display-2',
         "'Display 3'": 'display-3',
         "'Display 4'": 'display-4',
@@ -68,7 +69,7 @@
     number_color: {
       name: 'Number color',
       description: 'Bootstrap text color utility for the number.',
-      defaultValue: 'text-black',
+      defaultValue: 'text-secondary',
       control: 'select',
       options: {
         'Body': 'text-body',
@@ -85,7 +86,7 @@
     description_size: {
       name: 'Description size',
       description: 'Bootstrap fs-* utility for the description font size.',
-      defaultValue: 'fs-6',
+      defaultValue: 'fs-5',
       control: 'select',
       options: {
         "'FS 1 (largest)'": 'fs-1',
@@ -99,7 +100,7 @@
     description_color: {
       name: 'Description color',
       description: 'Bootstrap text color utility for the description label.',
-      defaultValue: 'text-black',
+      defaultValue: 'text-body',
       control: 'select',
       options: {
         'Body': 'text-body',
@@ -123,10 +124,10 @@
     description: 'Number description',
     background_color: 'bg-accent-subtle',
     align: 'text-start',
-    number_size: 'display-1',
-    number_color: 'text-black',
-    description_size: 'fs-6',
-    description_color: 'text-black',
+    number_size: 'display-numbers',
+    number_color: 'text-secondary',
+    description_size: 'fs-5',
+    description_color: 'text-body',
   },
 } %}
 {{ include('vartheme_bs5_horizonaid:figure') }}
@@ -139,9 +140,9 @@
     description: 'Number description',
     background_color: 'bg-dark',
     align: 'text-start',
-    number_size: 'display-1',
+    number_size: 'display-numbers',
     number_color: 'text-white',
-    description_size: 'fs-6',
+    description_size: 'fs-5',
     description_color: 'text-white-50',
   },
 } %}
@@ -155,10 +156,10 @@
     description: 'Number description',
     background_color: 'bg-primary',
     align: 'text-start',
-    number_size: 'display-1',
+    number_size: 'display-numbers',
     number_color: 'text-dark',
-    description_size: 'fs-6',
-    description_color: 'text-black-50',
+    description_size: 'fs-5',
+    description_color: 'text-dark',
   },
 } %}
 {{ include('vartheme_bs5_horizonaid:figure') }}

@@ -25,7 +25,7 @@ Use this component when you need to:
 
 ### Content
 
-- `label`: text shown inside the taxonomy badge (required)
+- `label`: text shown inside the taxonomy badge; without it, nothing is printed
 
 ### Link
 

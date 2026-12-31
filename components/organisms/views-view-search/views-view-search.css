@@ -16,7 +16,7 @@
 
 .view-search-results > .view-header {
   margin-bottom: var(--views-view-search-summary-margin-block-end);
-  color: #6c757d;
+  color: rgba(0, 29, 56, 0.7);
 }
 
 .view-search-results > .view-empty--notice {

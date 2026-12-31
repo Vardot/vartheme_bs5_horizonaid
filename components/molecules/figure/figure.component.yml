@@ -80,11 +80,13 @@ props:
         - display-4
         - display-5
         - display-6
-      default: display-1
+        - display-numbers
+      default: display-numbers
       examples:
-        - display-1
+        - display-numbers
       meta:enum:
-        display-1: Display 1 (largest)
+        display-numbers: Numbers (largest)
+        display-1: Display 1
         display-2: Display 2
         display-3: Display 3
         display-4: Display 4
@@ -109,9 +111,9 @@ props:
         - text-white-50
         - text-black
         - text-black-50
-      default: text-black
+      default: text-secondary
       examples:
-        - text-black
+        - text-secondary
       meta:enum:
         text-body: Body
         text-primary: Primary
@@ -138,9 +140,9 @@ props:
         - fs-4
         - fs-5
         - fs-6
-      default: fs-6
+      default: fs-5
       examples:
-        - fs-6
+        - fs-5
       meta:enum:
         fs-1: FS 1 (largest)
         fs-2: FS 2
@@ -167,9 +169,9 @@ props:
         - text-white-50
         - text-black
         - text-black-50
-      default: text-black
+      default: text-body
       examples:
-        - text-black
+        - text-body
       meta:enum:
         text-body: Body
         text-primary: Primary

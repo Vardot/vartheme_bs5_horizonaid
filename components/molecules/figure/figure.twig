@@ -24,17 +24,18 @@
  *          | text-end) Defaults to `text-start`.
  * - number_size: Bootstrap display-* utility for the number.
  *                (display-1 | display-2 | display-3 | display-4
- *                 | display-5 | display-6) Defaults to `display-1`.
+ *                 | display-5 | display-6 | display-numbers)
+ *                Defaults to `display-numbers`.
  * - number_color: Bootstrap text color for the number.
  *                 (text-body | text-primary | text-secondary | text-success
  *                  | text-danger | text-warning | text-info | text-light
  *                  | text-dark | text-muted | text-white | text-white-50
- *                  | text-black | text-black-50) Defaults to `text-black`.
+ *                  | text-black | text-black-50) Defaults to `text-secondary`.
  * - description_size: Bootstrap fs-* utility for the description.
  *                     (fs-1 | fs-2 | fs-3 | fs-4 | fs-5 | fs-6)
- *                     Defaults to `fs-6`.
+ *                     Defaults to `fs-5`.
  * - description_color: Bootstrap text color for the description label.
- *                      Same enum as number_color. Defaults to `text-black`.
+ *                      Same enum as number_color. Defaults to `text-body`.
  *
  * Available attributes:
  * - attributes: HTML attributes for the root element. With the class `p-0`
@@ -55,10 +56,10 @@
 {% set background_color = background_color|default('bg-accent-subtle') %}
 {% set background_color_class = (background_color != 'none') ? background_color : '' %}
 {% set align            = align|default('text-start') %}
-{% set number_size      = number_size|default('display-1') %}
-{% set number_color     = number_color|default('text-black') %}
-{% set description_size = description_size|default('fs-6') %}
-{% set description_color = description_color|default('text-black') %}
+{% set number_size      = number_size|default('display-numbers') %}
+{% set number_color     = number_color|default('text-secondary') %}
+{% set description_size = description_size|default('fs-5') %}
+{% set description_color = description_color|default('text-body') %}
 
 {# Logic: root classes — Bootstrap utilities only, no custom CSS.
  # `align` lives on the root, not on the number/description elements: it's
@@ -71,12 +72,12 @@
   align,
   background_color_class,
 ]|filter(v => v is not empty) %}
-{% if not attributes.hasClass('p-0') %}
+{% if background_color_class and not attributes.hasClass('p-0') %}
   {% set classes = classes|merge(['p-4', 'p-lg-5']) %}
 {% endif %}
 
 {# Logic: number and description class lists. #}
-{% set number_classes = [number_size, number_color, 'lh-1'] %}
+{% set number_classes = [number_size, number_color] %}
 {% set description_classes = [description_size, description_color, 'mb-0', 'mt-2'] %}
 
 {# Print the HTML. #}

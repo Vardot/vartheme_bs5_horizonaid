@@ -35,6 +35,9 @@ $font-size-lg: 1.125rem;
 // Override the default quote font size.
 $blockquote-font-size: 1rem;
 
+// Between phones and desktops, large texts keep more of their size.
+$rfs-factor: 3;
+
 // Override the default headings font sizes.
 $h1-font-size: 3.25rem;
 $h2-font-size: 2.625rem;
@@ -42,6 +45,13 @@ $h3-font-size: 1.5rem;
 $h4-font-size: 1.25rem;
 $h5-font-size: 1rem;
 $h6-font-size: 0.875rem;
+
+// The same headings on phones.
+$h1-font-size-phone: 2.375rem;
+$h2-font-size-phone: 1.875rem;
+$h3-font-size-phone: 1.375rem;
+$h4-font-size-phone: 1.125rem;
+$h6-font-size-phone: 0.75rem;
 
 // Override the default display font sizes.
 $display-font-sizes: (
@@ -51,18 +61,29 @@ $display-font-sizes: (
   4: 1.875rem,
   5: 1.5rem,
   6: 1.125rem,
+  'quote': 3.125rem,
+  'numbers': 4rem,
+);
+$display-font-sizes-phone: (
+  1: 2.75rem,
+  2: 2.25rem,
+  3: 1.875rem,
+  4: 1.5rem,
+  5: 1.25rem,
+  6: 1rem,
 );
 
 // Override the default headings.
 $headings-font-style: normal;
 $headings-font-weight: 700;
-$headings-line-height: 140%;
+$headings-line-height: 1.35;
 
 // Override the default display headings.
 $display-font-weight: 500;
 
 // Override the default lead styling.
-$lead-font-weight: 500;
+$lead-font-size: 1.25rem;
+$lead-font-weight: 400;
 
 // Horizon Aid brand colors — exact values confirmed against the Figma design system.
 
@@ -70,7 +91,7 @@ $lead-font-weight: 500;
 $primary: #ffc72c;
 $primary-text-emphasis: #997404;
 $primary-bg-subtle: #fff8e7;
-$primary-border-subtle: #fff8e7;
+$primary-border-subtle: #ffc72c;
 
 // Secondary — navy.
 $secondary: #0d2c54;
@@ -104,6 +125,10 @@ $accent-bg: $accent;
 // matches the Figma "tertiary emphasis" value above.
 $gray: #212529;
 $gray-900: shade-color($gray, 0%);
+
+// Dark text is this gray, not black.
+$color-contrast-dark: $gray-900;
+$body-emphasis-color: $gray-900;
 $body-tertiary-bg: $gray-900;
 $body-tertiary-color: $gray-900;
 
@@ -144,7 +169,9 @@ $link-hover-color: #084298;
 // Text variables (Figma "Text Variables" section).
 $border-white: #fff;
 $light-text: $primary; // gold text on dark backgrounds (Figma "light").
-$subtle-text: #6c757d; // muted gray body text (Figma "subtle").
+$subtle-text: rgba(#001d38, 0.7); // muted navy text.
+$body-secondary-color: $subtle-text;
+
 // "default" text (#212529) already equals $gray-900 above.
 // "secondary" text (navy, bold) already equals $secondary above.
 

@@ -60,7 +60,7 @@
     --bs-danger-bg-subtle: #f8d7da;
     --bs-light-bg-subtle: rgb(98.6274509804%, 98.8235294118%, 99.0196078431%);
     --bs-dark-bg-subtle: #ced4da;
-    --bs-primary-border-subtle: #fff8e7;
+    --bs-primary-border-subtle: #ffc72c;
     --bs-secondary-border-subtle: rgb(62.0392156863%, 66.9019607843%, 73.1764705882%);
     --bs-success-border-subtle: #a3cfbb;
     --bs-info-border-subtle: #9eeaf9;
@@ -81,10 +81,10 @@
     --bs-body-color-rgb: 33, 37, 41;
     --bs-body-bg: #fff;
     --bs-body-bg-rgb: 255, 255, 255;
-    --bs-emphasis-color: #000;
-    --bs-emphasis-color-rgb: 0, 0, 0;
-    --bs-secondary-color: rgba(33, 37, 41, 0.75);
-    --bs-secondary-color-rgb: 33, 37, 41;
+    --bs-emphasis-color: #212529;
+    --bs-emphasis-color-rgb: 33, 37, 41;
+    --bs-secondary-color: rgba(0, 29, 56, 0.7);
+    --bs-secondary-color-rgb: 0, 29, 56;
     --bs-secondary-bg: #e9ecef;
     --bs-secondary-bg-rgb: 233, 236, 239;
     --bs-tertiary-color: #212529;

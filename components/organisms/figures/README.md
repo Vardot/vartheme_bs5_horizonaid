@@ -21,8 +21,8 @@ A row of figures from two lists: the numbers and their descriptions. It prints o
 - `descriptions`: the description of each figure, in the same order
 - `padded`: adds space around each figure; defaults to `true`
 - `align`: `text-start`, `text-center` or `text-end`; defaults to `text-start`
-- `number_size`: Bootstrap `display-*` utility for the numbers; defaults to `display-1`
-- `number_color`: Bootstrap text color utility for the numbers; defaults to `text-black`
+- `number_size`: Bootstrap `display-*` utility for the numbers; defaults to `display-numbers`
+- `number_color`: Bootstrap text color utility for the numbers; defaults to `text-secondary`
 
 ## Slots
 

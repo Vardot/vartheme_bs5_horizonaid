@@ -77,7 +77,7 @@
   transition:
     border-color 0.15s ease-in-out,
     box-shadow 0.15s ease-in-out;
-  color: #6c757d;
+  color: rgba(0, 29, 56, 0.7);
   border: var(--bs-border-width) solid var(--views-exposed-filters-input-border);
   border-radius: var(--views-exposed-filters-input-radius);
   background-color: var(--views-exposed-filters-input-bg);
@@ -93,7 +93,7 @@
 .views-exposed-form .form-select::placeholder,
 .views-exposed-form input[type="text"]::placeholder,
 .views-exposed-form select::placeholder {
-  color: #6c757d;
+  color: rgba(0, 29, 56, 0.7);
 }
 
 .views-exposed-filters .views-exposed-form .form-text:focus,
@@ -159,7 +159,7 @@
     color 0.15s ease-in-out,
     text-decoration-color 0.15s ease-in-out;
   text-decoration: none;
-  color: #6c757d;
+  color: rgba(0, 29, 56, 0.7);
   border: 0;
   background: transparent;
   box-shadow: none;
