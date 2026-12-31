@@ -156,9 +156,15 @@
             pathEl.classList.add('map__country--highlighted');
             pathEl.setAttribute('tabindex', '0');
             pathEl.setAttribute('role', 'button');
+            // The heading of the card is in the language of the page.
+            const heading = countriesByCode
+              .get(code)
+              .querySelector('.map-info-card__heading');
             pathEl.setAttribute(
               'aria-label',
-              (feature.properties && feature.properties.name) || code,
+              (heading && heading.textContent.trim()) ||
+                (feature.properties && feature.properties.name) ||
+                code,
             );
           }
           group.appendChild(pathEl);
