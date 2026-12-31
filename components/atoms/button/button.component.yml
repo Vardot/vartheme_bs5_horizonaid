@@ -127,6 +127,7 @@ props:
         - arrow-left
         - arrow-right
         - arrow-up-right
+        - box-arrow-up-right
         - arrow-up-left
         - arrow-down-right
         - arrow-down-left
@@ -182,6 +183,7 @@ props:
         arrow-left: Arrow Left
         arrow-right: Arrow Right
         arrow-up-right: Arrow Up Right
+        box-arrow-up-right: Box Arrow Up Right
         arrow-up-left: Arrow Up Left
         arrow-down-right: Arrow Down Right
         arrow-down-left: Arrow Down Left
