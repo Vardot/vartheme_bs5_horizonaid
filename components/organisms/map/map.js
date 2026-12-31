@@ -112,7 +112,7 @@
 
   function initMap(canvas, drupalSettings) {
     const { d3 } = window;
-    if (!d3 || !d3.geoNaturalEarth1 || !d3.geoPath) {
+    if (!d3 || !d3.geoMercator || !d3.geoPath) {
       return;
     }
 
@@ -130,9 +130,11 @@
     fetch(geojsonUrl)
       .then((response) => response.json())
       .then((geojson) => {
+        // The world without Antarctica, over the width of the map.
         const projection = d3
-          .geoNaturalEarth1()
-          .fitSize([VIEWBOX_WIDTH, VIEWBOX_HEIGHT], geojson);
+          .geoMercator()
+          .scale(VIEWBOX_WIDTH * 0.148)
+          .translate([VIEWBOX_WIDTH / 2, VIEWBOX_HEIGHT * 0.64]);
         const pathGenerator = d3.geoPath(projection);
 
         const svgNs = 'http://www.w3.org/2000/svg';
@@ -142,6 +144,9 @@
 
         geojson.features.forEach((feature) => {
           const code = feature.properties && feature.properties.iso_a2;
+          if (code === 'AQ') {
+            return;
+          }
           const highlighted = countriesByCode.has(code);
           const pathEl = document.createElementNS(svgNs, 'path');
           pathEl.setAttribute('d', pathGenerator(feature) || '');

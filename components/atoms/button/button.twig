@@ -179,7 +179,8 @@
 
 {% if has_icon %}
   {{ include('vartheme_bs5_horizonaid:bootstrap-icon', {
-    icon: icon_value
+    icon: icon_value,
+    icon_size: 'fs-5'
   }, with_context = false) }}
 {% endif %}
 
