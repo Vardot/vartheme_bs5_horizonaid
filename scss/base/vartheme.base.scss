@@ -231,6 +231,11 @@ a {
   }
 }
 
+// White or navy, whichever can be read on the color, also with other brand colors.
+@function text-on($color) {
+  @return #{'oklch(from #{$color} clamp(0.2948, (0.65 - l) * 1000, 1) clamp(0, (l - 0.65) * 1000, 0.0813) 256.4)'};
+}
+
 @mixin button-colors($color, $background, $hover-color, $hover-background) {
   --bs-btn-color: #{$color};
   --bs-btn-bg: #{$background};
@@ -240,6 +245,13 @@ a {
   --bs-btn-active-bg: #{$hover-background};
   --bs-btn-disabled-color: #{$color};
   --bs-btn-disabled-bg: #{$background};
+
+  @supports (color: oklch(from red l c h)) {
+    --bs-btn-color: #{text-on($background)};
+    --bs-btn-hover-color: #{text-on($hover-background)};
+    --bs-btn-active-color: #{text-on($hover-background)};
+    --bs-btn-disabled-color: #{text-on($background)};
+  }
 }
 
 .btn.btn-primary {
