@@ -1,0 +1,19 @@
+@import '../../defaults'; // Global component defaults.
+
+.taxonomy {
+  --bs-badge-padding-y: 0.125rem;
+  --bs-badge-padding-x: 0.5rem;
+  --bs-badge-font-size: 0.75rem;
+
+  letter-spacing: 0.08em;
+  line-height: 1.35;
+
+  // Arabic letters are joined: no space between them.
+  [dir='rtl'] & {
+    letter-spacing: normal;
+  }
+}
+
+.taxonomy-sm {
+  --bs-badge-font-size: 0.625rem;
+}

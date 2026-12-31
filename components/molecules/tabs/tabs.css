@@ -105,9 +105,9 @@
 }
 
 .tabs > .nav-pills {
-  --bs-nav-link-color: #000;
+  --bs-nav-link-color: #212529;
   --bs-nav-link-hover-color: #fff;
-  --bs-nav-link-disabled-color: #000;
+  --bs-nav-link-disabled-color: #212529;
   --bs-nav-pills-border-radius: 1.25rem;
 }
 
@@ -158,7 +158,7 @@
 
 .tabs--active-bg-primary {
   --tabs-active-bg: var(--bs-primary);
-  --tabs-active-color: #000;
+  --tabs-active-color: #212529;
 }
 
 .tabs--border-primary {
@@ -185,7 +185,7 @@
 
 .tabs--active-bg-info {
   --tabs-active-bg: var(--bs-info);
-  --tabs-active-color: #000;
+  --tabs-active-color: #212529;
 }
 
 .tabs--border-info {
@@ -194,7 +194,7 @@
 
 .tabs--active-bg-warning {
   --tabs-active-bg: var(--bs-warning);
-  --tabs-active-color: #000;
+  --tabs-active-color: #212529;
 }
 
 .tabs--border-warning {
@@ -212,7 +212,7 @@
 
 .tabs--active-bg-light {
   --tabs-active-bg: var(--bs-light);
-  --tabs-active-color: #000;
+  --tabs-active-color: #212529;
 }
 
 .tabs--border-light {
@@ -230,7 +230,7 @@
 
 .tabs--active-bg-tertiary {
   --tabs-active-bg: var(--bs-tertiary);
-  --tabs-active-color: #000;
+  --tabs-active-color: #212529;
 }
 
 .tabs--border-tertiary {
@@ -257,7 +257,7 @@
 
 .tabs--active-bg-white {
   --tabs-active-bg: var(--bs-white);
-  --tabs-active-color: #000;
+  --tabs-active-color: #212529;
 }
 
 .tabs--border-white {

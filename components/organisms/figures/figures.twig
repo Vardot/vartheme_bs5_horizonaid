@@ -12,9 +12,9 @@
  * - padded: Adds space around each figure. Defaults to `true`.
  * - align: Bootstrap text-* utility for the figures. Defaults to `text-start`.
  * - number_size: Bootstrap display-* utility for the numbers.
- *                Defaults to `display-1`.
+ *                Defaults to `display-numbers`.
  * - number_color: Bootstrap text color for the numbers.
- *                 Defaults to `text-black`.
+ *                 Defaults to `text-secondary`.
  *
  * Available attributes:
  * - attributes: HTML attributes for the row.
@@ -42,7 +42,7 @@
   'row',
   'row-cols-1',
   'row-cols-md-' ~ min(max(count, 1), 3),
-  'g-5',
+  'g-4',
 ]) %}
 
 {# Print the HTML. #}
@@ -55,8 +55,9 @@
           description: descriptions[i]|default(''),
           background_color: 'none',
           align: align|default('text-start'),
-          number_size: number_size|default('display-1'),
-          number_color: number_color|default('text-black'),
+          number_size: number_size|default('display-numbers'),
+          number_color: number_color|default('text-secondary'),
+          description_size: 'fs-5',
           description_color: 'text-body',
           attributes: create_attribute(figure_attributes),
         }, with_context = false) }}

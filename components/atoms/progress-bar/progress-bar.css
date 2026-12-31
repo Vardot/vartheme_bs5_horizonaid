@@ -79,7 +79,7 @@
 }
 
 .progress-bar.bg-primary {
-  color: #000;
+  color: #212529;
 }
 
 .progress-bar.bg-secondary {
@@ -91,11 +91,11 @@
 }
 
 .progress-bar.bg-info {
-  color: #000;
+  color: #212529;
 }
 
 .progress-bar.bg-warning {
-  color: #000;
+  color: #212529;
 }
 
 .progress-bar.bg-danger {
@@ -103,7 +103,7 @@
 }
 
 .progress-bar.bg-light {
-  color: #000;
+  color: #212529;
 }
 
 .progress-bar.bg-dark {
@@ -111,7 +111,7 @@
 }
 
 .progress-bar.bg-tertiary {
-  color: #000;
+  color: #212529;
 }
 
 .progress-bar.bg-accent {

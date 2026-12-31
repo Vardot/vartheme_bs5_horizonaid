@@ -17,6 +17,71 @@ em.placeholder {
   background-color: unset !important;
 }
 
+// Texts and headings are smaller on phones.
+@include media-breakpoint-down(md) {
+  :root {
+    --bs-body-font-size: 1rem;
+  }
+
+  .lead {
+    font-size: 1.125rem;
+  }
+
+  h1,
+  .h1 {
+    font-size: $h1-font-size-phone;
+  }
+
+  h2,
+  .h2 {
+    font-size: $h2-font-size-phone;
+  }
+
+  h3,
+  .h3 {
+    font-size: $h3-font-size-phone;
+  }
+
+  h4,
+  .h4 {
+    font-size: $h4-font-size-phone;
+  }
+
+  h6,
+  .h6 {
+    font-size: $h6-font-size-phone;
+  }
+
+  @each $name, $size in $display-font-sizes-phone {
+    .display-#{$name} {
+      font-size: $size;
+    }
+  }
+}
+
+// The letters of a display text stand closer. On phones it is bold.
+:is(.display-1, .display-2, .display-3, .display-4, .display-5, .display-6) {
+  letter-spacing: -0.02em;
+
+  [dir='rtl'] & {
+    letter-spacing: normal;
+  }
+
+  @include media-breakpoint-down(md) {
+    letter-spacing: normal;
+    font-weight: $font-weight-bold;
+  }
+}
+
+.display-4 {
+  font-weight: $font-weight-bold;
+}
+
+// The dots of a list.
+ul > li::marker {
+  color: #0a58ca;
+}
+
 // Have a margin between field groups in forms.
 .form-group {
   @include margin-bottom(1rem);
@@ -130,9 +195,16 @@ a {
 
 .bg-white,
 .bg-light,
+.bg-body,
+.bg-body-secondary,
+.bg-tertiary,
+.bg-primary,
+.bg-primary-subtle,
+.bg-secondary-subtle,
+.bg-accent-subtle,
 [data-bs-theme='light'] {
-  --bs-emphasis-color: var(--bs-black);
-  --bs-emphasis-color-rgb: #{to-rgb($black)};
+  --bs-emphasis-color: #{$body-emphasis-color};
+  --bs-emphasis-color-rgb: #{to-rgb($body-emphasis-color)};
 }
 
 // Headings are navy, the color of the dark surfaces, so there they take the
@@ -155,6 +227,13 @@ a {
 
 .bg-white,
 .bg-light,
+.bg-body,
+.bg-body-secondary,
+.bg-tertiary,
+.bg-primary,
+.bg-primary-subtle,
+.bg-secondary-subtle,
+.bg-accent-subtle,
 [data-bs-theme='light']:not(:root) {
   --bs-heading-color: var(--vartheme-heading-color, currentColor);
 }

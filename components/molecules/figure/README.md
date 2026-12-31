@@ -38,10 +38,10 @@ Use this component for a stat/metric card that can:
 
 - `background_color`: brand background color — `none`, `bg-body-tertiary`, `bg-tertiary`, `bg-accent`, `bg-accent-subtle`, `bg-primary`, `bg-primary-subtle`, `bg-secondary`, `bg-secondary-subtle`, `bg-dark`; defaults to `bg-accent-subtle`
 - `align`: Bootstrap `text-*` utility for the horizontal alignment of both the number and the description — `text-start` (left), `text-center`, `text-end` (right); defaults to `text-start`
-- `number_size`: Bootstrap `display-*` utility for the number; defaults to `display-1`
-- `number_color`: Bootstrap text color utility for the number; defaults to `text-black`
-- `description_size`: Bootstrap `fs-*` utility for the description; defaults to `fs-6`
-- `description_color`: Bootstrap text color utility for the description; defaults to `text-black`
+- `number_size`: Bootstrap `display-*` utility for the number; defaults to `display-numbers`
+- `number_color`: Bootstrap text color utility for the number; defaults to `text-secondary`
+- `description_size`: Bootstrap `fs-*` utility for the description; defaults to `fs-5`
+- `description_color`: Bootstrap text color utility for the description; defaults to `text-body`
 
 ## Slots
 
@@ -70,16 +70,16 @@ Use this component for a stat/metric card that can:
   description: 'Number description',
   background_color: 'bg-accent-subtle',
   align: 'text-start',
-  number_size: 'display-1',
-  number_color: 'text-black',
-  description_size: 'fs-6',
-  description_color: 'text-black',
+  number_size: 'display-numbers',
+  number_color: 'text-secondary',
+  description_size: 'fs-5',
+  description_color: 'text-body',
 } %}
 {% endembed %}
 ```
 
 ## Notes
 
-- **Mind contrast when changing `background_color`.** The default (`bg-accent-subtle` + `text-black`) is light-on-light-adjacent and reads fine. For a dark background (`bg-dark`, `bg-secondary`) switch `number_color`/`description_color` to `text-white`/`text-white-50`; for `bg-primary` (this theme's bright gold), keep dark text — white fails WCAG contrast on gold.
+- **Mind contrast when changing `background_color`.** The default (`bg-accent-subtle` with a navy number) is light-on-light-adjacent and reads fine. For a dark background (`bg-dark`, `bg-secondary`) switch `number_color`/`description_color` to `text-white`/`text-white-50`; for `bg-primary` (this theme's bright gold), keep dark text — white fails WCAG contrast on gold.
 - The number counts up from 0 on scroll-into-view via `figure.js` (progressive enhancement, respects `prefers-reduced-motion`, and is skipped inside the Drupal Canvas editor's own re-rendering canvas — see the file's docblock). The count-up only animates the numeric core of `number` — any non-numeric prefix/suffix (`48K+`, `$2.9M`, `99%`) is kept static around it, and decimal precision is preserved.
 - Both required props (`number`, `description`) have no default — the component expects them to always be supplied.
