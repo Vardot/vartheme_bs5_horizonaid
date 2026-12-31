@@ -176,6 +176,7 @@
   }
 
   .icon-toggle__panel-inner {
+    position: relative;
     overflow: hidden;
     flex-direction: row;
     align-items: center;
@@ -219,13 +220,6 @@
 
   .icon-toggle__panel-inner label {
     @include visually-hidden;
-  }
-
-  // A submit button without `.form-actions`: Enter submits, and focus shows it.
-  .icon-toggle__panel-inner form > [type='submit'] {
-    @include visually-hidden-focusable;
-
-    flex-shrink: 0;
   }
 
   // Flatten the block/form chrome the search block brings so the field sits on
@@ -278,14 +272,23 @@
       }
     }
 
-    // Enter submits; the button is only removed visually.
-    .form-actions {
+    // The button lies on the search icon, without a look of its own.
+    [type='submit'] {
       position: absolute;
-      overflow: hidden;
-      width: $border-width;
-      height: $border-width;
-      white-space: nowrap;
-      clip-path: inset(50%);
+      inset-block: 0;
+      inset-inline-start: var(--icon-toggle-bar-padding-inline);
+      width: var(--icon-toggle-bar-icon-box);
+      height: var(--icon-toggle-bar-icon-box);
+      margin-block: auto;
+      padding: 0;
+      border: 0;
+      background: none;
+      font-size: 0;
+
+      &::before,
+      &::after {
+        content: none;
+      }
     }
   }
 }

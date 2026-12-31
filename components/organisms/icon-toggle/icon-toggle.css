@@ -117,6 +117,7 @@
 }
 
 .icon-toggle--panel-bar .icon-toggle__panel-inner {
+  position: relative;
   overflow: hidden;
   flex-direction: row;
   align-items: center;
@@ -175,29 +176,6 @@
   overflow: hidden !important;
 }
 
-.icon-toggle--panel-bar .icon-toggle__panel-inner form > [type="submit"]:not(:focus, :focus-within) {
-  overflow: hidden !important;
-  clip: rect(0, 0, 0, 0) !important;
-  width: 1px !important;
-  height: 1px !important;
-  margin: -1px !important;
-  padding: 0 !important;
-  white-space: nowrap !important;
-  border: 0 !important;
-}
-
-.icon-toggle--panel-bar .icon-toggle__panel-inner form > [type="submit"]:not(:focus, :focus-within, caption) {
-  position: absolute !important;
-}
-
-.icon-toggle--panel-bar .icon-toggle__panel-inner form > [type="submit"]:not(:focus, :focus-within) * {
-  overflow: hidden !important;
-}
-
-.icon-toggle--panel-bar .icon-toggle__panel-inner form > [type="submit"] {
-  flex-shrink: 0;
-}
-
 .icon-toggle--panel-bar .icon-toggle__panel-inner .block,
 .icon-toggle--panel-bar .icon-toggle__panel-inner .block__content,
 .icon-toggle--panel-bar .icon-toggle__panel-inner form,
@@ -244,13 +222,22 @@
   -webkit-text-fill-color: var(--bs-body-color);
 }
 
-.icon-toggle--panel-bar .icon-toggle__panel-inner .form-actions {
+.icon-toggle--panel-bar .icon-toggle__panel-inner [type="submit"] {
   position: absolute;
-  overflow: hidden;
-  width: 1px;
-  height: 1px;
-  white-space: nowrap;
-  clip-path: inset(50%);
+  width: var(--icon-toggle-bar-icon-box);
+  height: var(--icon-toggle-bar-icon-box);
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 0;
+  inset-block: 0;
+  inset-inline-start: var(--icon-toggle-bar-padding-inline);
+  margin-block: auto;
+}
+
+.icon-toggle--panel-bar .icon-toggle__panel-inner [type="submit"]::before,
+.icon-toggle--panel-bar .icon-toggle__panel-inner [type="submit"]::after {
+  content: none;
 }
 
 @media (min-width: 992px) {
