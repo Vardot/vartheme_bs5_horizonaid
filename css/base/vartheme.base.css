@@ -162,15 +162,73 @@ body.user-logged-in .btn .hidden-anonymous {
 }
 
 blockquote:not([class]) {
-  padding-inline-start: 1.5rem;
-  border-inline-start: 2px solid var(--bs-secondary);
-  font-size: 1.25em;
+  font-size: calc(1.2916666667rem + 0.1111111111vw);
+}
+
+@media (min-width: 1200px) {
+  blockquote:not([class]) {
+    font-size: 1.375rem;
+  }
+}
+
+blockquote:not([class]) {
+  padding-inline-start: 2.5rem;
+  border-inline-start: 0.125rem solid var(--bs-accent);
   font-weight: 500;
   font-style: italic;
 }
 
 blockquote:not([class]) > :last-child {
   margin-bottom: 0;
+}
+
+.table {
+  font-size: 1rem;
+}
+
+.table > thead {
+  --bs-table-bg: var(--bs-primary-bg-subtle);
+}
+
+.table-primary > thead {
+  --bs-table-bg: inherit;
+}
+
+.table-secondary > thead {
+  --bs-table-bg: inherit;
+}
+
+.table-success > thead {
+  --bs-table-bg: inherit;
+}
+
+.table-info > thead {
+  --bs-table-bg: inherit;
+}
+
+.table-warning > thead {
+  --bs-table-bg: inherit;
+}
+
+.table-danger > thead {
+  --bs-table-bg: inherit;
+}
+
+.table-light > thead {
+  --bs-table-bg: inherit;
+}
+
+.table-dark > thead {
+  --bs-table-bg: inherit;
+}
+
+.table.table-hover {
+  --bs-table-hover-bg: transparent;
+}
+
+.table-hover > tbody > tr > :hover {
+  outline: 1px solid var(--bs-primary);
+  outline-offset: -1px;
 }
 
 a {
@@ -976,7 +1034,7 @@ footer.footer hr {
   content: "";
   background-color: var(--bs-accent);
   inset-inline-start: 0.9375rem;
-  mask: url("data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27 fill=%27%23000%27%3e%3cpath d=%27M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414%27/%3e%3c/svg%3e") center/0.5625rem no-repeat;
+  mask: url("data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27 fill=%27%230073e6%27%3e%3cpath d=%27M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414%27/%3e%3c/svg%3e") center/0.5625rem no-repeat;
 }
 
 .invalid-feedback a,

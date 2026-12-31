@@ -1,6 +1,6 @@
 .webshare {
   --webshare-button-size: 2.25rem;
-  --webshare-icon-size: 1rem;
+  --webshare-icon-size: 0.875rem;
   --webshare-gap: 0.75rem;
   --webshare-heading-gap: 1rem;
   --webshare-button-bg: var(--bs-secondary-bg-subtle);

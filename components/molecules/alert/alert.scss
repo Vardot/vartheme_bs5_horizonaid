@@ -3,8 +3,8 @@
 // Override default bootstrap alert variables.
 $alert-border-width: 0;
 $alert-border-radius: 0.125rem;
-$alert-padding-y: 0.9375rem;
-$alert-padding-x: 0.9375rem;
+$alert-padding-y: 1rem;
+$alert-padding-x: 1rem;
 
 @import '../../../node_modules/bootstrap/scss/alert';
 
@@ -14,20 +14,18 @@ $alert-padding-x: 0.9375rem;
 // own, because a mask on the button would cut off its focus ring.
 .alert-dismissible {
   .btn-close {
-    --bs-btn-close-opacity: 1;
-
-    width: 0.75rem !important;
-    height: 0.75rem !important;
-    margin: 1.22rem !important;
-    padding: 0.225rem !important;
+    width: 1rem !important;
+    height: 1rem !important;
+    margin: 1rem 0.75rem !important;
+    padding: 0.25rem !important;
     background: none !important;
 
     &::before {
       position: absolute;
       inset: 0;
       content: '';
-      background-color: var(--bs-link-color);
-      mask: var(--bs-btn-close-bg) center / 0.75rem no-repeat;
+      background-color: var(--bs-accent);
+      mask: var(--bs-btn-close-bg) center / 0.5833rem no-repeat;
     }
   }
 }
@@ -53,6 +51,8 @@ $alert-padding-x: 0.9375rem;
 
 // The links and the last paragraph of a message come without classes.
 .alert {
+  font-size: 1rem;
+
   a:not(.btn) {
     color: var(--bs-alert-link-color);
   }

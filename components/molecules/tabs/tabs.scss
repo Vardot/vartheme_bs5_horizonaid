@@ -34,11 +34,7 @@ $tabs-colors: map.merge(
 // box in a dark section, and the other way round.
 .card,
 .bg-body,
-.bg-white {
-  @include tabs-on-background;
-}
-
-// The link color is too light here.
+.bg-white,
 .bg-body-secondary,
 .bg-tertiary,
 .bg-info,
@@ -51,13 +47,13 @@ $tabs-colors: map.merge(
 .bg-info-subtle,
 .bg-light-subtle,
 .bg-dark-subtle {
-  @include tabs-on-background(var(--bs-link-hover-color));
+  @include tabs-on-background;
 }
 
 // Yellow like the primary color, so the open pill is dark here.
 .bg-primary,
 .bg-warning {
-  @include tabs-on-background(var(--bs-link-hover-color), $secondary, $white);
+  @include tabs-on-background($body-color, $secondary, $white);
 }
 
 // The dark backgrounds of the Section component.
@@ -117,7 +113,6 @@ $tabs-colors: map.merge(
       --bs-nav-link-padding-x: #{$spacer * 1.5};
       --bs-nav-link-padding-y: 0.575rem;
 
-      text-transform: capitalize;
       font-weight: $font-weight-bold;
       line-height: 1.35;
 

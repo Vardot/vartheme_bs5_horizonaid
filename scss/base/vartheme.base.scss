@@ -178,15 +178,41 @@ body.user-logged-in {
 
 // A quote written in the editor looks like the Blockquote component.
 blockquote:not([class]) {
-  padding-inline-start: $spacer * 1.5;
-  border-inline-start: 2px solid var(--bs-secondary);
-  font-size: 1.25em;
+  @include font-size($blockquote-font-size);
+
+  padding-inline-start: $spacer * 2.5;
+  border-inline-start: ($spacer * 0.125) solid var(--bs-accent);
   font-weight: 500;
   font-style: italic;
 
   > :last-child {
     margin-bottom: 0;
   }
+}
+
+// Tables: smaller text, a background for the header, and a line around the cell
+// under the pointer.
+.table {
+  font-size: 1rem;
+
+  > thead {
+    --bs-table-bg: var(--bs-primary-bg-subtle);
+  }
+}
+
+@each $variant, $value in $table-variants {
+  .table-#{$variant} > thead {
+    --bs-table-bg: inherit;
+  }
+}
+
+.table.table-hover {
+  --bs-table-hover-bg: transparent;
+}
+
+.table-hover > tbody > tr > :hover {
+  outline: $border-width solid var(--bs-primary);
+  outline-offset: -$border-width;
 }
 
 // Change Underline offset for inline links.

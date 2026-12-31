@@ -25,7 +25,7 @@ $pagination-active-color: var(--bs-dark-text-emphasis);
   gap: var(--#{$prefix}pagination-item-gap);
 
   .page-link {
-    display: inline-flex;
+    display: flex;
     align-items: center;
     justify-content: center;
     width: var(--#{$prefix}pagination-item-size);
@@ -36,6 +36,7 @@ $pagination-active-color: var(--bs-dark-text-emphasis);
     // Reserve the hover outline's width, so hovering cannot resize the box.
     border: $border-width solid transparent;
     border-radius: $btn-border-radius;
+    line-height: 1.35;
 
     // Hover outlines, never fills: a filled hover would look like a second
     // current page.
@@ -86,6 +87,11 @@ $pagination-active-color: var(--bs-dark-text-emphasis);
     transform: none;
   }
 
+  // The arrows have no circle.
+  .page-link:has(svg):hover {
+    border-color: transparent;
+  }
+
   .pager__icon-bar {
     transition: fill 0.2s ease;
   }
@@ -118,14 +124,8 @@ $pagination-active-color: var(--bs-dark-text-emphasis);
     }
   }
 
-  .pager__item--ellipsis {
-    a,
-    .page-link {
-      color: var(--bs-link-color);
-      &:hover {
-        color: var(--bs-link-hover-color);
-      }
-    }
+  .pager__item--ellipsis.disabled .page-link {
+    opacity: 1;
   }
 }
 
