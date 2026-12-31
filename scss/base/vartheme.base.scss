@@ -412,6 +412,10 @@ a {
 .bg-dark,
 .bg-black,
 .bg-body-tertiary,
+.text-bg-secondary,
+.text-bg-success,
+.text-bg-danger,
+.text-bg-dark,
 [data-bs-theme='dark'] {
   --bs-heading-color: currentColor;
   --bs-link-color: var(--bs-white);
@@ -1187,6 +1191,10 @@ footer.footer {
 .iti__selected-dial-code {
   order: 1;
   font-size: $input-font-size;
+}
+
+.iti__country-list .iti__dial-code {
+  color: var(--bs-secondary-color);
 }
 
 .iti__arrow {
