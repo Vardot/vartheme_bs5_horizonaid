@@ -33,6 +33,14 @@ bootstrap-scripts:
     - vartheme_bs5_horizonaid/bs-tooltip-script
     - content_moderation/content_moderation
 
+# Reset of a filter row waits for a filter.
+filter-reset:
+  js:
+    js/filter-reset.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+
 # Popperjs core.
 popper-script:
   js:

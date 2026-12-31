@@ -253,6 +253,45 @@ $form-invalid-border-color: var(--bs-danger-border-subtle);
 
 // The tertiary background is dark, and so is the text on these.
 $input-group-addon-bg: var(--bs-light);
+
+// Fields have a navy line, yellow on focus.
+$input-padding-y: 0.6875rem;
+$input-padding-x: 0.6875rem;
+$input-font-size: 0.875rem;
+$input-border-color: var(--bs-secondary);
+$input-border-radius: $border-radius-xl;
+$input-focus-border-color: var(--bs-primary);
+$input-focus-box-shadow: none;
+$input-placeholder-color: $subtle-text;
+$input-disabled-bg: var(--bs-primary-bg-subtle);
+
+// The icon of a right or wrong field, and its distance from the end.
+$input-height-inner-half: 0.9375rem;
+$input-height-inner-quarter: 1rem;
+$form-feedback-icon-valid: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='#{$success}' d='M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16m2.97-11.03-.02.022-3.473 4.425-2.093-2.094a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-1.071-1.05'/></svg>");
+$form-label-color: var(--bs-secondary);
+$form-label-font-size: 1rem;
+$form-feedback-font-size: 0.875rem;
+$form-text-margin-top: 0.5rem;
+$form-text-font-size: 0.75rem;
+$form-text-color: $subtle-text;
+$form-check-input-width: 1rem;
+$form-check-min-height: 1.3125rem;
+$form-check-padding-start: 1.5rem;
+$form-check-input-border: var(--bs-border-width) solid var(--bs-secondary);
+$form-check-input-border-radius: $border-radius-sm;
+$form-check-input-checked-color: $secondary;
+$form-check-input-indeterminate-color: $secondary;
+$form-check-input-focus-border: var(--bs-primary);
+$form-check-input-focus-box-shadow: none;
+$form-switch-color: $secondary;
+$form-switch-focus-color: $secondary;
+$form-switch-checked-color: $secondary;
+$form-switch-padding-start: 2.5rem;
+$form-select-bg-position: right 0.9375rem center;
+$form-select-bg-size: 1rem 0.75rem;
+$form-select-indicator-color: $secondary;
+$form-select-indicator: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='none' stroke='#{$form-select-indicator-color}' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m2 5 6 6 6-6'/></svg>");
 $form-file-button-bg: var(--bs-light);
 $dropdown-link-hover-bg: var(--bs-light);
 $list-group-hover-bg: var(--bs-light);

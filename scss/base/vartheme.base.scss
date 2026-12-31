@@ -84,7 +84,35 @@ ul > li::marker {
 
 // Have a margin between field groups in forms.
 .form-group {
-  @include margin-bottom(1rem);
+  margin-bottom: $spacer * 1.5;
+}
+
+.form-check-input {
+  margin-top: 0.15625rem;
+}
+
+.form-check-label {
+  font-size: 0.875rem;
+}
+
+// Drupal core gives text fields the class of a note.
+.form-control.form-text {
+  margin-top: 0;
+}
+
+textarea.form-control {
+  min-height: 8.375rem;
+}
+
+// A select without a choice looks like an empty field.
+.form-select:has(
+  > option:is([value=''], [value='All'], [value='_none']):checked
+) {
+  color: $input-placeholder-color;
+
+  > option {
+    color: var(--bs-body-color);
+  }
 }
 
 // Required-field marker. Use a plain text asterisk coloured with the ready
@@ -95,9 +123,11 @@ ul > li::marker {
 .form-required {
   &::after {
     content: '*';
-    margin-inline: 0.25em;
+    vertical-align: 0.25em;
     color: var(--bs-danger);
+    font-weight: 700;
     line-height: 1;
+    margin-inline: 0.25em;
   }
 }
 
@@ -963,7 +993,7 @@ footer.footer {
     width: 1rem;
     height: 1.5em;
     content: '';
-    background-color: currentColor;
+    background-color: var(--bs-accent);
     inset-inline-start: 0.9375rem;
     mask: #{escape-svg($btn-close-bg)} center / 0.5625rem no-repeat;
   }
@@ -976,7 +1006,7 @@ footer.footer {
 .form-item--error-message {
   display: block;
   margin-top: 0.25rem;
-  font-size: 0.875em;
+  font-size: $form-feedback-font-size;
   font-weight: $font-weight-normal;
 }
 
@@ -1013,6 +1043,60 @@ footer.footer {
   outline: 0;
 }
 
+// Fields of a webform beside each other.
+@include media-breakpoint-up(md) {
+  .webform-flexbox {
+    margin: 0 ($spacer * -0.5) ($spacer * 1.5);
+  }
+
+  .webform-flex--container {
+    margin-inline: $spacer * 0.5;
+  }
+}
+
+// The submit button of a webform is a bit higher.
+.webform-button--submit {
+  --bs-btn-padding-y: 0.75rem;
+
+  border-radius: var(--bs-btn-border-radius) !important;
+}
+
+// The counter of a webform field is a note.
+.text-count-wrapper {
+  margin-top: $form-text-margin-top;
+  color: $form-text-color;
+  font-size: $form-text-font-size;
+}
+
+// The phone field: flag, chevron, number.
+.iti--separate-dial-code .iti__selected-flag {
+  background-color: transparent;
+}
+
+.iti__selected-dial-code {
+  order: 1;
+  font-size: $input-font-size;
+}
+
+.iti__arrow {
+  width: auto;
+  height: auto;
+  margin-inline-start: $spacer * 0.5;
+  color: var(--bs-secondary);
+  border: 0;
+
+  &::before {
+    @include chevron;
+
+    display: block;
+    content: '\F282';
+  }
+
+  &--up::before {
+    content: '\F286';
+  }
+}
+
 // The text of a checkbox or radio button stands beside its box, also when it
 // takes more than one line.
 .webform-type-checkbox,
@@ -1022,10 +1106,15 @@ footer.footer {
 
   > label {
     flex: 1;
+    font-size: 1rem;
+  }
+
+  > input {
+    margin-top: 0.25rem;
   }
 
   > input + label {
-    margin-inline-start: 0.5rem;
+    margin-inline-start: 0.75rem;
   }
 
   > .description,
@@ -1037,7 +1126,13 @@ footer.footer {
 // The number of results stands above the first result of a listing, not on it.
 .vb-result-summary {
   display: block;
-  margin-block-end: $spacer * 1.5;
+  margin-block-end: $spacer * 2.5;
+  color: var(--bs-secondary);
+  font-size: 1rem;
+
+  strong {
+    font-weight: inherit;
+  }
 }
 
 // The cards on a tag page do not touch each other.
