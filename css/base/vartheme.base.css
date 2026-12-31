@@ -99,6 +99,10 @@ ul > li::marker {
   font-size: 0.875rem;
 }
 
+.form-checkboxes .form-check {
+  margin-bottom: 0.8125rem;
+}
+
 .form-control.form-text {
   margin-top: 0;
 }

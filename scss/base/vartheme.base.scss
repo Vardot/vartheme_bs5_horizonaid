@@ -95,6 +95,10 @@ ul > li::marker {
   font-size: 0.875rem;
 }
 
+.form-checkboxes .form-check {
+  margin-bottom: 0.8125rem;
+}
+
 // Drupal core gives text fields the class of a note.
 .form-control.form-text {
   margin-top: 0;
