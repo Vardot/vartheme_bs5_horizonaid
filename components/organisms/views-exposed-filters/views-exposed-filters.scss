@@ -162,6 +162,15 @@
 .facets-widget-checkbox > ul {
   padding-inline-start: 0;
   list-style: none;
+  font-size: 0.875rem;
+}
+
+.facets-soft-limit-link {
+  font-size: 0.875rem;
+}
+
+.facet-item__count {
+  color: $subtle-text;
 }
 
 // A long word in a facet label breaks, so it stays inside the rail.
@@ -197,15 +206,15 @@
 
   .js-form-type-radio {
     display: flex;
-    gap: 0.5em;
+    gap: 0.5rem;
     align-items: flex-start;
     margin-bottom: $spacer * 0.125;
+    font-size: 0.875rem;
   }
 
   .js-form-type-radio label {
     margin-bottom: 0;
     color: inherit;
-    font-size: inherit;
     line-height: inherit;
   }
 }
