@@ -31,6 +31,7 @@
 {% set link_target_raw = link_target|default('default') %}
 {% set link_target = (link_target_raw == 'default') ? '_self' : link_target_raw %}
 {% set icon_alignment = icon_alignment|default('start') %}
+{% set content_vertical_alignment = content_vertical_alignment|default('top') %}
 
 {# Variables: boolean props.
  # SDC validates `type: boolean` props and applies their schema defaults,
@@ -78,6 +79,8 @@
   'card-body',
   (padded ? '' : 'p-0'),
   ((not has_content_slot) and (not padded) ? 'py-4' : ''),
+  (content_vertical_alignment == 'middle' ? 'flex-grow-0' : ''),
+  (content_vertical_alignment == 'middle' ? 'my-auto' : ''),
 ]|filter(v => v is not empty)) %}
 
 {% set icon_wrap_attributes = create_attribute().addClass([

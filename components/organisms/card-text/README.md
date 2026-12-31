@@ -42,6 +42,7 @@ Use this component when you need a plain text card that can:
 - `box_shadow`: `shadow-none`, `shadow-sm`, `shadow`, `shadow-lg`; defaults to `shadow-none`
 - `padded`: adds `p-4` to the content area; defaults to `false`
 - `equal_height`: adds `h-100` to the card wrapper; defaults to `false`
+- `content_vertical_alignment`: where the content stands when the card is higher than its content, `top` or `middle`; defaults to `top`
 
 ### Link
 

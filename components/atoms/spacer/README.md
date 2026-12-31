@@ -27,7 +27,7 @@ Use this component when you need to:
 
 ### Spacing
 
-- `size`: Bootstrap vertical spacing utility class applied directly to the spacer; one of `py-0`, `py-1`, `py-2`, `py-3`, `py-4`, `py-5`; defaults to `py-3`
+- `size`: Bootstrap vertical spacing utility class applied directly to the spacer; one of `py-0`, `py-1`, `py-2`, `py-3`, `py-4`, `py-5`, `pt-4`; defaults to `py-3`
 
 ## Size values
 
@@ -39,6 +39,7 @@ Use this component when you need to:
 | `py-3` | Medium |
 | `py-4` | Large |
 | `py-5` | Extra large |
+| `pt-4` | Between a text and its button (1.5rem) |
 
 ## Available attributes
 

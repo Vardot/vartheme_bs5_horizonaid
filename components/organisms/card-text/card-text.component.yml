@@ -94,6 +94,19 @@ props:
       default: false
       examples:
         - false
+    content_vertical_alignment:
+      type: string
+      title: Vertical alignment
+      description: Where the content stands when the card is higher than its content.
+      default: top
+      examples:
+        - top
+      enum:
+        - top
+        - middle
+      meta:enum:
+        top: Top
+        middle: Middle
     stretched_link:
       type: boolean
       title: Stretched link

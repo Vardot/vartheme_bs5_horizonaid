@@ -87,6 +87,18 @@
       defaultValue: false,
       control: 'boolean',
     },
+    content_vertical_alignment: {
+      name: 'Vertical alignment',
+      description: 'Where the content stands when the card is higher than its content.',
+      defaultValue: 'top',
+      control: {
+        type: 'select',
+      },
+      options: {
+        Top: 'top',
+        Middle: 'middle',
+      },
+    },
     stretched_link: {
       name: 'Stretched link',
       description: 'Make entire card clickable.',
