@@ -67,6 +67,11 @@
     color: var(--bs-accent);
   }
 
+  // Cards with one, two and three lines of text have the same height.
+  @include media-breakpoint-up(lg) {
+    min-height: 18.5rem;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     &__content :is(h1, h2, h3, h4, h5, h6) {
       transition: none;

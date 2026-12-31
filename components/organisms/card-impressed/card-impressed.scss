@@ -19,6 +19,14 @@
     margin-bottom: 0;
   }
 
+  // A card that leads to its page shows two lines of its text.
+  &--linked .card-body > :is(.rich-text, p) {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
   // --- Media: zoom on hover -----------------------------------------------
   // Bootstrap has no image-zoom-on-hover utility, so this is a genuine
   // special case. The card root always carries overflow-hidden (see

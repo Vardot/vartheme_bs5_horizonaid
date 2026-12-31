@@ -45,6 +45,12 @@
   color: var(--bs-accent);
 }
 
+@media (min-width: 992px) {
+  .card-icon-text {
+    min-height: 18.5rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .card-icon-text__content :is(h1, h2, h3, h4, h5, h6) {
     transition: none;

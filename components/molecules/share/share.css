@@ -188,6 +188,10 @@
   fill: transparent;
 }
 
+.webshare__item svg:has(rect) {
+  transform: scale(1.4);
+}
+
 .webshare__item svg path {
   fill: var(--webshare-icon-color);
 }
@@ -284,6 +288,10 @@
     float: inline-end;
     margin-block-end: 1rem;
     margin-inline-start: var(--webshare-rail-gap);
+  }
+
+  .webshare--rail-end.webshare--vertical .webshare__list {
+    align-items: center;
   }
 }
 
