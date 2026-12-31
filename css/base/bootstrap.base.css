@@ -2344,13 +2344,13 @@ progress {
 
 .table-light {
   --bs-table-color: #212529;
-  --bs-table-bg: #f8f9fa;
-  --bs-table-border-color: rgb(80.3921568627%, 81.0196078431%, 81.6470588235%);
-  --bs-table-striped-bg: rgb(93.0392156863%, 93.4901960784%, 93.9411764706%);
+  --bs-table-bg: #f7f9fa;
+  --bs-table-border-color: rgb(80.0784313725%, 81.0196078431%, 81.6470588235%);
+  --bs-table-striped-bg: rgb(92.6666666667%, 93.4901960784%, 93.9411764706%);
   --bs-table-striped-color: #212529;
-  --bs-table-active-bg: rgb(88.8235294118%, 89.3333333333%, 89.8431372549%);
+  --bs-table-active-bg: rgb(88.4705882353%, 89.3333333333%, 89.8431372549%);
   --bs-table-active-color: #212529;
-  --bs-table-hover-bg: rgb(90.931372549%, 91.4117647059%, 91.8921568627%);
+  --bs-table-hover-bg: rgb(90.568627451%, 91.4117647059%, 91.8921568627%);
   --bs-table-hover-color: #212529;
 
   color: var(--bs-table-color);
@@ -3671,19 +3671,19 @@ fieldset:disabled .btn {
 
 .btn-light {
   --bs-btn-color: #212529;
-  --bs-btn-bg: #f8f9fa;
-  --bs-btn-border-color: #f8f9fa;
+  --bs-btn-bg: #f7f9fa;
+  --bs-btn-border-color: #f7f9fa;
   --bs-btn-hover-color: #212529;
-  --bs-btn-hover-bg: rgb(82.6666666667%, 83%, 83.3333333333%);
-  --bs-btn-hover-border-color: rgb(77.8039215686%, 78.1176470588%, 78.431372549%);
-  --bs-btn-focus-shadow-rgb: 216, 217, 219;
+  --bs-btn-hover-bg: rgb(82.3333333333%, 83%, 83.3333333333%);
+  --bs-btn-hover-border-color: rgb(77.4901960784%, 78.1176470588%, 78.431372549%);
+  --bs-btn-focus-shadow-rgb: 215, 217, 219;
   --bs-btn-active-color: #212529;
-  --bs-btn-active-bg: rgb(77.8039215686%, 78.1176470588%, 78.431372549%);
-  --bs-btn-active-border-color: rgb(72.9411764706%, 73.2352941176%, 73.5294117647%);
+  --bs-btn-active-bg: rgb(77.4901960784%, 78.1176470588%, 78.431372549%);
+  --bs-btn-active-border-color: rgb(72.6470588235%, 73.2352941176%, 73.5294117647%);
   --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
   --bs-btn-disabled-color: #212529;
-  --bs-btn-disabled-bg: #f8f9fa;
-  --bs-btn-disabled-border-color: #f8f9fa;
+  --bs-btn-disabled-bg: #f7f9fa;
+  --bs-btn-disabled-border-color: #f7f9fa;
 }
 
 .btn-dark {
@@ -3840,19 +3840,19 @@ fieldset:disabled .btn {
 }
 
 .btn-outline-light {
-  --bs-btn-color: #f8f9fa;
-  --bs-btn-border-color: #f8f9fa;
+  --bs-btn-color: #f7f9fa;
+  --bs-btn-border-color: #f7f9fa;
   --bs-btn-hover-color: #212529;
-  --bs-btn-hover-bg: #f8f9fa;
-  --bs-btn-hover-border-color: #f8f9fa;
-  --bs-btn-focus-shadow-rgb: 248, 249, 250;
+  --bs-btn-hover-bg: #f7f9fa;
+  --bs-btn-hover-border-color: #f7f9fa;
+  --bs-btn-focus-shadow-rgb: 247, 249, 250;
   --bs-btn-active-color: #212529;
-  --bs-btn-active-bg: #f8f9fa;
-  --bs-btn-active-border-color: #f8f9fa;
+  --bs-btn-active-bg: #f7f9fa;
+  --bs-btn-active-border-color: #f7f9fa;
   --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
-  --bs-btn-disabled-color: #f8f9fa;
+  --bs-btn-disabled-color: #f7f9fa;
   --bs-btn-disabled-bg: transparent;
-  --bs-btn-disabled-border-color: #f8f9fa;
+  --bs-btn-disabled-border-color: #f7f9fa;
   --bs-gradient: none;
 }
 
@@ -14637,7 +14637,7 @@ body .border-top-danger {
 }
 
 body .border-top-light {
-  border-top-color: #f8f9fa !important;
+  border-top-color: #f7f9fa !important;
 }
 
 body .border-top-dark {
@@ -14677,7 +14677,7 @@ body .border-bottom-danger {
 }
 
 body .border-bottom-light {
-  border-bottom-color: #f8f9fa !important;
+  border-bottom-color: #f7f9fa !important;
 }
 
 body .border-bottom-dark {
@@ -14724,7 +14724,7 @@ body .border-left-danger {
 
 body .border-start-light,
 body .border-left-light {
-  border-inline-start-color: #f8f9fa !important;
+  border-inline-start-color: #f7f9fa !important;
 }
 
 body .border-start-dark,
@@ -14774,7 +14774,7 @@ body .border-right-danger {
 
 body .border-end-light,
 body .border-right-light {
-  border-inline-end-color: #f8f9fa !important;
+  border-inline-end-color: #f7f9fa !important;
 }
 
 body .border-end-dark,

@@ -112,6 +112,9 @@ $headings-color: $secondary;
 $navy: #0d2c54;
 $dark: $navy;
 
+// Light surfaces have one color.
+$light: $secondary-bg-subtle;
+
 // Tertiary (Figma "Tertiary") — blue. Modeled as the theme's custom "accent"
 // Bootstrap color (see $theme-colors map in _vartheme-variables.scss).
 $accent: #0073e6;

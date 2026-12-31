@@ -256,6 +256,15 @@ a {
   --bs-btn-disabled-bg: var(--bs-primary);
 }
 
+@supports (color: oklch(from red l c h)) {
+  .btn.btn-primary {
+    --bs-btn-color: oklch(from var(--bs-primary) clamp(0.2948, (0.65 - l) * 1000, 1) clamp(0, (l - 0.65) * 1000, 0.0813) 256.4);
+    --bs-btn-hover-color: oklch(from var(--bs-accent) clamp(0.2948, (0.65 - l) * 1000, 1) clamp(0, (l - 0.65) * 1000, 0.0813) 256.4);
+    --bs-btn-active-color: oklch(from var(--bs-accent) clamp(0.2948, (0.65 - l) * 1000, 1) clamp(0, (l - 0.65) * 1000, 0.0813) 256.4);
+    --bs-btn-disabled-color: oklch(from var(--bs-primary) clamp(0.2948, (0.65 - l) * 1000, 1) clamp(0, (l - 0.65) * 1000, 0.0813) 256.4);
+  }
+}
+
 .btn.btn-secondary,
 .btn.btn-accent {
   --bs-btn-color: var(--bs-white);
@@ -266,6 +275,16 @@ a {
   --bs-btn-active-bg: var(--bs-secondary-bg-subtle);
   --bs-btn-disabled-color: var(--bs-white);
   --bs-btn-disabled-bg: var(--bs-accent);
+}
+
+@supports (color: oklch(from red l c h)) {
+  .btn.btn-secondary,
+  .btn.btn-accent {
+    --bs-btn-color: oklch(from var(--bs-accent) clamp(0.2948, (0.65 - l) * 1000, 1) clamp(0, (l - 0.65) * 1000, 0.0813) 256.4);
+    --bs-btn-hover-color: oklch(from var(--bs-secondary-bg-subtle) clamp(0.2948, (0.65 - l) * 1000, 1) clamp(0, (l - 0.65) * 1000, 0.0813) 256.4);
+    --bs-btn-active-color: oklch(from var(--bs-secondary-bg-subtle) clamp(0.2948, (0.65 - l) * 1000, 1) clamp(0, (l - 0.65) * 1000, 0.0813) 256.4);
+    --bs-btn-disabled-color: oklch(from var(--bs-accent) clamp(0.2948, (0.65 - l) * 1000, 1) clamp(0, (l - 0.65) * 1000, 0.0813) 256.4);
+  }
 }
 
 .btn-link {
