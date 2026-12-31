@@ -139,6 +139,15 @@
 .facets-widget-checkbox > ul {
   padding-inline-start: 0;
   list-style: none;
+  font-size: 0.875rem;
+}
+
+.facets-soft-limit-link {
+  font-size: 0.875rem;
+}
+
+.facet-item__count {
+  color: rgba(0, 29, 56, 0.7);
 }
 
 .facets-widget-checkbox .form-check-label {
@@ -172,13 +181,13 @@
   display: flex;
   align-items: flex-start;
   margin-bottom: 0.125rem;
-  gap: 0.5em;
+  font-size: 0.875rem;
+  gap: 0.5rem;
 }
 
 .block-views[class*="search-date-block"] .js-form-type-radio label {
   margin-bottom: 0;
   color: inherit;
-  font-size: inherit;
   line-height: inherit;
 }
 
