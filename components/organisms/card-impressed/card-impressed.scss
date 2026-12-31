@@ -11,6 +11,14 @@
     z-index: 99;
   }
 
+  &__overlay {
+    margin: 0.625rem;
+  }
+
+  .card-body > :is(h2, h3, h4, h5, h6) {
+    margin-bottom: 0;
+  }
+
   // --- Media: zoom on hover -----------------------------------------------
   // Bootstrap has no image-zoom-on-hover utility, so this is a genuine
   // special case. The card root always carries overflow-hidden (see

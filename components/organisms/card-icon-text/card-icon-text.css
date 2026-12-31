@@ -33,6 +33,14 @@
   color: var(--bs-secondary);
 }
 
+.card-icon-text__content .rich-text {
+  font-size: 1rem;
+}
+
+.card-icon-text__content .rich-text > :last-child {
+  margin-bottom: 0;
+}
+
 .card-icon-text:hover .card-icon-text__content :is(h1, h2, h3, h4, h5, h6) {
   color: var(--bs-accent);
 }

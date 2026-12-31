@@ -3,7 +3,7 @@
 .map {
   --map-height-sm: 20rem;
   --map-height-md: 28rem;
-  --map-height-lg: 36rem;
+  --map-height-lg: 28rem;
   --map-control-bg: var(--bs-primary);
   --map-control-icon: var(--bs-accent);
   --map-control-hover-bg: var(--bs-accent);
@@ -79,6 +79,12 @@
     z-index: 1;
     bottom: $spacer;
     left: $spacer;
+    gap: 0.625rem;
+
+    @include media-breakpoint-up(lg) {
+      bottom: $spacer * 2.5;
+      left: $spacer * 2.5;
+    }
   }
 
   &__control {
@@ -133,5 +139,9 @@
 
   &__popup--positioned {
     position: absolute;
+  }
+
+  @include media-breakpoint-up(lg) {
+    --map-height-lg: 40.5rem;
   }
 }

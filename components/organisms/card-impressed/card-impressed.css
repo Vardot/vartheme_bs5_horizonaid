@@ -9,6 +9,14 @@
   z-index: 99;
 }
 
+.card-impressed__overlay {
+  margin: 0.625rem;
+}
+
+.card-impressed .card-body > :is(h2, h3, h4, h5, h6) {
+  margin-bottom: 0;
+}
+
 .card-impressed .card-img img {
   transition: transform var(--card-impressed-img-duration) var(--card-impressed-easing);
   transform: scale(1);

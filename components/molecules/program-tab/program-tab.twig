@@ -82,7 +82,7 @@
   .setAttribute('data-programs-active', active ? '1' : '0')
 %}
 
-{% set nav_button_classes = ['nav-link', 'program-tab__nav-link', 'rounded-pill', 'px-3', 'py-2', 'fw-semibold', 'text-dark']|merge(active ? ['active'] : []) %}
+{% set nav_button_classes = ['nav-link', 'program-tab__nav-link', 'rounded-pill', 'fw-bold', 'text-dark']|merge(active ? ['active'] : []) %}
 {% set nav_button_attributes = create_attribute()
   .addClass(nav_button_classes)
   .setAttribute('data-programs-nav-button', true)
@@ -109,7 +109,7 @@
 <div{{ attributes }}>
   <button{{ nav_button_attributes }}>{{ title }}</button>
 
-  <div class="program-tab__panel position-relative rounded-4 overflow-hidden shadow-sm">
+  <div class="program-tab__panel position-relative rounded-5 overflow-hidden">
     <div{{ media_attributes }}>
       {% if has_image %}
         {{ include('vartheme_bs5_horizonaid:image', {
@@ -123,14 +123,13 @@
       {% endif %}
     </div>
 
-    <div class="program-tab__card bg-white p-4 p-lg-5 d-flex flex-column justify-content-center">
-      <h3 class="fs-3 fw-bold text-dark mb-3">{{ card_title }}</h3>
-      <p class="text-body-secondary mb-4">{{ card_text }}</p>
+    <div class="program-tab__card bg-secondary-subtle p-4 p-lg-block">
+      <h3 class="text-secondary mb-3">{{ card_title }}</h3>
+      <p class="fs-5 mb-block">{{ card_text }}</p>
       {% if has_link %}
         {{ include('vartheme_bs5_horizonaid:link', {
           url: link_url,
-          color: 'dark',
-          link_utility_classes: ['fw-bold'],
+          link_utility_classes: ['btn', 'btn-link', 'p-0'],
           attributes: create_attribute().setAttribute('target', link_target),
           content: link_content,
         }, with_context = false) }}

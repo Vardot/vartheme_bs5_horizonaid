@@ -56,9 +56,9 @@
 {% set attributes = attributes.addClass([
   'map-info-card',
   'bg-primary-subtle',
-  'rounded-3',
+  'rounded-5',
   'shadow-sm',
-  'p-3',
+  'p-4',
 ]) %}
 {% if has_country_code %}
   {% set attributes = attributes.setAttribute('data-country-code', country_code) %}
@@ -73,28 +73,28 @@
 
 {# Print the HTML. #}
 <div{{ attributes }}>
-  <div class="d-flex align-items-start justify-content-between gap-2 mb-2">
-    <h3 class="map-info-card__heading h6 fw-bold mb-0">{{ heading }}</h3>
+  <div class="d-flex align-items-center justify-content-between gap-3 mb-4">
+    <h3 class="map-info-card__heading text-secondary mb-0">{{ heading }}</h3>
     {{ include('vartheme_bs5_horizonaid:close-button', {
       size: 'btn-sm',
       close_button_utility_classes: ['map-info-card__close', 'flex-shrink-0'],
     }, with_context = false) }}
   </div>
 
-  <p class="map-info-card__description small mb-3">{{ description }}</p>
+  <p class="map-info-card__description fs-5 text-secondary {{ has_stat_1 or has_stat_2 or has_link ? 'mb-4' : 'mb-0' }}">{{ description }}</p>
 
   {% if has_stat_1 or has_stat_2 %}
-    <div class="map-info-card__stats d-flex flex-column gap-2 mb-3">
+    <div class="map-info-card__stats bg-primary rounded-5 d-flex flex-column p-3{{ has_link ? ' mb-4' }}">
       {% if has_stat_1 %}
-        <div class="map-info-card__stat bg-primary rounded-2 d-flex align-items-center gap-3 p-2">
-          <span class="map-info-card__stat-value fw-bold">{{ stat_1_value }}</span>
-          <span class="map-info-card__stat-label small">{{ stat_1_label }}</span>
+        <div class="map-info-card__stat d-flex align-items-center gap-2">
+          <span class="map-info-card__stat-value fs-4 fw-bold text-secondary">{{ stat_1_value }}</span>
+          <span class="map-info-card__stat-label fs-5 text-body">{{ stat_1_label }}</span>
         </div>
       {% endif %}
       {% if has_stat_2 %}
-        <div class="map-info-card__stat bg-primary rounded-2 d-flex align-items-center gap-3 p-2">
-          <span class="map-info-card__stat-value fw-bold">{{ stat_2_value }}</span>
-          <span class="map-info-card__stat-label small">{{ stat_2_label }}</span>
+        <div class="map-info-card__stat d-flex align-items-center gap-2">
+          <span class="map-info-card__stat-value fs-4 fw-bold text-secondary">{{ stat_2_value }}</span>
+          <span class="map-info-card__stat-label fs-5 text-body">{{ stat_2_label }}</span>
         </div>
       {% endif %}
     </div>
@@ -103,7 +103,7 @@
   {% if has_link %}
     {{ include('vartheme_bs5_horizonaid:link', {
       url: link_url,
-      link_utility_classes: ['map-info-card__link', 'fw-bold', 'text-decoration-none'],
+      link_utility_classes: ['map-info-card__link', 'btn', 'btn-link', 'p-0'],
       content: link_content,
     }, with_context = false) }}
   {% endif %}

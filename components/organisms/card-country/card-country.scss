@@ -18,16 +18,10 @@
   // Bootstrap spacing) because they size a specific reveal animation, not a
   // themeable gap.
   --card-country-height: 26.25rem;
-  --card-country-footer-collapsed-h: 5rem;
+  --card-country-footer-collapsed-h: 5.5rem;
 
-  // Sized to the component's actual typical content — title (already
-  // counted in the collapsed height) + a short 2-3 line description + the
-  // link — not a generous guess. p-4 top/bottom padding (1.5rem × 2) +
-  // description (mt-2 + ~3 lines) + link-wrap (mt-3 + one line + mb-4) fits
-  // comfortably within this budget, so the reveal only covers as much of
-  // the photo as the content actually needs, leaving most of the photo
-  // visible even at full expansion.
-  --card-country-footer-expanded-h: 15rem;
+  // Fits the title, four lines of text and the link.
+  --card-country-footer-expanded-h: 15.5rem;
   --card-country-duration-panel: 0.6s;
   --card-country-duration-content: 0.5s;
   --card-country-reveal-offset: 1.25rem;
@@ -84,7 +78,11 @@
   // --- transitions here — the sole animated property in the whole reveal -
 
   &__footer {
+    --bs-card-spacer-y: 1.5rem;
+    --bs-card-spacer-x: 1.5rem;
+
     height: var(--card-country-footer-collapsed-h);
+    padding-block-end: 2rem;
     transition: height var(--card-country-duration-panel)
       var(--card-country-easing);
   }
@@ -100,18 +98,14 @@
     height: var(--card-country-footer-expanded-h);
   }
 
-  // The description (the content slot's 2nd child, typically the dropped
-  // Text) has to fit inside --card-country-footer-expanded-h alongside the
-  // title and link, and real editorial copy runs longer than the design's
-  // sample text — measured overflow of ~106px on a typical description
-  // without this. Clamping to 2 lines is the guaranteed-fit budget: title
-  // (~2rem) + gap + 2 description lines + the link's own margin/height all
-  // stay inside the fixed 15rem footer with no clipped text.
+  // The text after the title is cut after four lines, so it fits.
   &__content > :nth-child(2) {
     display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
     overflow: hidden;
+    margin-block-start: 1rem;
+    font-size: 1rem;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
   }
 
   // The content slot's first child (typically the dropped Heading) is the
@@ -138,8 +132,15 @@
     opacity: 1;
   }
 
-  &__link {
-    width: fit-content;
+  &__content > :is(h2, h3, h4, h5, h6):first-child {
+    margin-bottom: 0;
+  }
+
+  // The link has its line as soon as it shows.
+  &:hover &__link::before,
+  &:focus-within &__link::before {
+    transform: scaleX(1);
+    transform-origin: left;
   }
 
   @media (prefers-reduced-motion: reduce) {

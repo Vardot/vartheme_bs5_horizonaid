@@ -25,6 +25,22 @@
   min-width: 0;
 }
 
+.card-profile__content > :is(h2, h3, h4, h5, h6) {
+  margin-bottom: 0.25rem;
+}
+
+.card-profile__content > .rich-text {
+  font-size: 1rem;
+}
+
+.card-profile__content > .rich-text > :last-child {
+  margin-bottom: 0;
+}
+
+.card-profile__social {
+  margin-block-start: 0.5rem;
+}
+
 .card-profile__social-link {
   display: inline-flex;
   text-decoration: none;

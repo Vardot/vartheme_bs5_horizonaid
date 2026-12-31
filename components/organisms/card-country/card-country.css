@@ -1,7 +1,7 @@
 .card-country {
   --card-country-height: 26.25rem;
-  --card-country-footer-collapsed-h: 5rem;
-  --card-country-footer-expanded-h: 15rem;
+  --card-country-footer-collapsed-h: 5.5rem;
+  --card-country-footer-expanded-h: 15.5rem;
   --card-country-duration-panel: 0.6s;
   --card-country-duration-content: 0.5s;
   --card-country-reveal-offset: 1.25rem;
@@ -35,7 +35,11 @@
 }
 
 .card-country__footer {
+  --bs-card-spacer-y: 1.5rem;
+  --bs-card-spacer-x: 1.5rem;
+
   height: var(--card-country-footer-collapsed-h);
+  padding-block-end: 2rem;
   transition: height var(--card-country-duration-panel) var(--card-country-easing);
 }
 
@@ -48,8 +52,10 @@
 .card-country__content > :nth-child(2) {
   display: -webkit-box;
   overflow: hidden;
+  margin-block-start: 1rem;
+  font-size: 1rem;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 4;
 }
 
 .card-country__content > :not(:first-child),
@@ -72,8 +78,19 @@
   opacity: 1;
 }
 
-.card-country__link {
-  width: fit-content;
+.card-country__content > :is(h2, h3, h4, h5, h6):first-child {
+  margin-bottom: 0;
+}
+
+.card-country:hover .card-country__link::before,
+.card-country:focus-within .card-country__link::before {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+:where([dir="rtl"]) .card-country:hover .card-country__link::before,
+:where([dir="rtl"]) .card-country:focus-within .card-country__link::before {
+  transform-origin: right;
 }
 
 @media (prefers-reduced-motion: reduce) {

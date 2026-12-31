@@ -1,7 +1,7 @@
 .map {
   --map-height-sm: 20rem;
   --map-height-md: 28rem;
-  --map-height-lg: 36rem;
+  --map-height-lg: 28rem;
   --map-control-bg: var(--bs-primary);
   --map-control-icon: var(--bs-accent);
   --map-control-hover-bg: var(--bs-accent);
@@ -61,6 +61,14 @@
   z-index: 1;
   bottom: 1rem;
   inset-inline-start: 1rem;
+  gap: 0.625rem;
+}
+
+@media (min-width: 992px) {
+  .map__controls {
+    bottom: 2.5rem;
+    inset-inline-start: 2.5rem;
+  }
 }
 
 .map__control {
@@ -103,4 +111,10 @@
 
 .map__popup--positioned {
   position: absolute;
+}
+
+@media (min-width: 992px) {
+  .map {
+    --map-height-lg: 40.5rem;
+  }
 }

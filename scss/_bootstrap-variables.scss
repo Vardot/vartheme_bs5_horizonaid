@@ -184,6 +184,12 @@ $border-radius-xl: 1rem; // rounded-4
 // scale steps 16px -> 24px, so the top step is set to that value.
 $border-radius-xxl: 1.25rem; // rounded-5
 
+// Override the default badge variables.
+$badge-font-size: 0.75rem;
+$badge-padding-y: 0.25rem;
+$badge-padding-x: 0.5rem;
+$badge-border-radius: $border-radius-sm;
+
 // Override the default table variables.
 $table-color: var(--bs-body-color);
 $table-border-color: var(--bs-secondary-bg-subtle);
