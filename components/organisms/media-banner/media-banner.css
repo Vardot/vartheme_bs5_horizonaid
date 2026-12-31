@@ -26,6 +26,10 @@
   margin-block-start: -0.5rem;
 }
 
+.media-banner__content:has(> .btn:last-child) {
+  padding-block-end: 0.25rem;
+}
+
 .media-banner__content > .rich-text:last-child > :last-child {
   margin-bottom: 0;
 }
@@ -59,5 +63,9 @@
 
   .media-banner__content > .btn {
     margin-block-start: 0.5rem;
+  }
+
+  .media-banner__content:has(> .btn:last-child) {
+    padding-block-end: 1.5rem;
   }
 }

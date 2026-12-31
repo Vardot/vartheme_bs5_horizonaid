@@ -249,6 +249,7 @@ $gutters: (
   5: 3rem,
   block: 2.5rem,
   grid: 2rem,
+  section: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem),
 );
 
 // Buttons are pills with a bold text.

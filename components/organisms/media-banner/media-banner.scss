@@ -33,6 +33,11 @@
       margin-block-start: -0.5rem;
     }
 
+    // The button has a margin of its own.
+    &:has(> .btn:last-child) {
+      padding-block-end: 0.25rem;
+    }
+
     > .rich-text:last-child > :last-child {
       margin-bottom: 0;
     }
@@ -66,6 +71,10 @@
 
       > .btn {
         margin-block-start: 0.5rem;
+      }
+
+      &:has(> .btn:last-child) {
+        padding-block-end: 1.5rem;
       }
     }
   }

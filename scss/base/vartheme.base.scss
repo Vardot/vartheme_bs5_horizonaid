@@ -325,6 +325,23 @@ a {
   }
 }
 
+// On phones, a wide gutter is not wider than the padding of the container.
+.gx-5,
+.gx-grid,
+.gx-section {
+  @include media-breakpoint-down(sm) {
+    --#{$prefix}gutter-x: #{$grid-gutter-width};
+  }
+}
+
+// In a row of equal heights, a picture is as high as the text beside it.
+.sdc-section__inner > .row.align-items-stretch > * > figure:only-child {
+  &,
+  > .ratio {
+    height: 100%;
+  }
+}
+
 // The last title or text of a column has no space below it.
 .sdc-section__inner > .row > * {
   > :is(h1, h2, h3, h4, h5, h6):last-child,
@@ -664,6 +681,15 @@ a {
 // Footer styling - layout + colors are driven by canvas section/group components
 // (bg-primary + text-white via page_region YAML). Override --bs-primary-rgb here
 // so the section's `bg-primary` paints in the Vardot dark blue per Figma.
+// The last section of a page can have its own space to the footer.
+main:has(.mb-section:last-child) {
+  margin-bottom: 0 !important;
+
+  + footer.footer {
+    padding-top: 0;
+  }
+}
+
 footer.footer {
   // Keyboard focus: a gold ring that reads on the navy footer.
   --vartheme-focus-inner-color: var(--bs-dark);
@@ -691,6 +717,15 @@ footer.footer {
 
     @include media-breakpoint-up(md) {
       padding-block-start: 2rem;
+    }
+  }
+
+  // More space above the last row, with the legal links.
+  section + section .container > .sdc-section__inner > .row:first-child {
+    padding-block-start: 0;
+
+    @include media-breakpoint-up(md) {
+      padding-block-start: 3.25rem;
     }
   }
 
@@ -1188,10 +1223,6 @@ footer.footer {
   margin-block-end: $spacer * 2.5;
   color: var(--bs-secondary);
   font-size: 1rem;
-
-  strong {
-    font-weight: inherit;
-  }
 }
 
 // The cards on a tag page do not touch each other.
