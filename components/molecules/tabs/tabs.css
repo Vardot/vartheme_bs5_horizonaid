@@ -1,11 +1,6 @@
 .card,
 .bg-body,
-.bg-white {
-  --tabs-name-color: initial;
-  --tabs-pill-bg: initial;
-  --tabs-pill-color: initial;
-}
-
+.bg-white,
 .bg-body-secondary,
 .bg-tertiary,
 .bg-info,
@@ -18,14 +13,14 @@
 .bg-info-subtle,
 .bg-light-subtle,
 .bg-dark-subtle {
-  --tabs-name-color: var(--bs-link-hover-color);
+  --tabs-name-color: initial;
   --tabs-pill-bg: initial;
   --tabs-pill-color: initial;
 }
 
 .bg-primary,
 .bg-warning {
-  --tabs-name-color: var(--bs-link-hover-color);
+  --tabs-name-color: #212529;
   --tabs-pill-bg: #0d2c54;
   --tabs-pill-color: #fff;
 }
@@ -70,7 +65,6 @@
   --bs-nav-link-padding-x: 1.5rem;
   --bs-nav-link-padding-y: 0.575rem;
 
-  text-transform: capitalize;
   font-weight: 700;
   line-height: 1.35;
 }

@@ -109,7 +109,7 @@
 }
 
 .pagination .page-link {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
   width: var(--bs-pagination-item-size);
@@ -118,6 +118,7 @@
   color: var(--bs-secondary);
   border: 1px solid transparent;
   border-radius: 1.25rem;
+  line-height: 1.35;
 }
 
 .pagination .page-link:hover {
@@ -165,6 +166,10 @@
   transform: none;
 }
 
+.pagination .page-link:has(svg):hover {
+  border-color: transparent;
+}
+
 .pagination .pager__icon-bar {
   transition: fill 0.2s ease;
 }
@@ -193,14 +198,8 @@
   background-color: transparent;
 }
 
-.pagination .pager__item--ellipsis a,
-.pagination .pager__item--ellipsis .page-link {
-  color: var(--bs-link-color);
-}
-
-.pagination .pager__item--ellipsis a:hover,
-.pagination .pager__item--ellipsis .page-link:hover {
-  color: var(--bs-link-hover-color);
+.pagination .pager__item--ellipsis.disabled .page-link {
+  opacity: 1;
 }
 
 [data-bs-theme="dark"] .pagination .pager__item--previous a,

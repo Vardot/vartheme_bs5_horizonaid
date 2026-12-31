@@ -130,6 +130,32 @@
     }
   }
 
+  @include media-breakpoint-down(md) {
+    transition-property: background-color, padding;
+    padding-block: 0;
+
+    &.is-expanded {
+      padding-block: $spacer * 0.5;
+    }
+
+    &__header {
+      padding-block: $spacer * 0.75;
+    }
+
+    &__title {
+      font-size: $h5-font-size;
+    }
+
+    &__icon {
+      padding: $spacer * 0.125;
+    }
+
+    &__body {
+      font-size: $font-size-sm;
+      padding-inline: $spacer * 1.5;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     &,
     &__title,

@@ -113,6 +113,34 @@
   padding-inline: 2rem;
 }
 
+@media (max-width: 767.98px) {
+  .accordion-block {
+    transition-property: background-color, padding;
+    padding-block: 0;
+  }
+
+  .accordion-block.is-expanded {
+    padding-block: 0.5rem;
+  }
+
+  .accordion-block__header {
+    padding-block: 0.75rem;
+  }
+
+  .accordion-block__title {
+    font-size: 1rem;
+  }
+
+  .accordion-block__icon {
+    padding: 0.125rem;
+  }
+
+  .accordion-block__body {
+    font-size: 1rem;
+    padding-inline: 1.5rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .accordion-block,
   .accordion-block__title,

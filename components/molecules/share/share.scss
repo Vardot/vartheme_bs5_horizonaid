@@ -55,7 +55,7 @@
 .webshare {
   // ── Sizing tokens (all derived from Bootstrap's $spacer = 1rem) ──
   --webshare-button-size: #{$spacer * 2.25}; // 36 px — 16 px icon + 10 px padding
-  --webshare-icon-size: #{$spacer}; // 16 px — Figma node 12961:5288 share rail
+  --webshare-icon-size: #{$spacer * 0.875}; // 14 px
   --webshare-gap: #{$spacer * 0.75}; // 12 px — Figma size/sm/size-3
   --webshare-heading-gap: #{$spacer}; // 16 px
 
