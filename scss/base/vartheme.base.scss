@@ -196,7 +196,8 @@ blockquote:not([class]) {
 
 // Tables: smaller text, a background for the header, and a line around the cell
 // under the pointer.
-.table {
+.table,
+table:not([class]) {
   font-size: 1rem;
 
   > thead {
