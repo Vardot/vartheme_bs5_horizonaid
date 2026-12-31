@@ -8,9 +8,6 @@
   --views-exposed-filters-search-basis: 16rem;
   --views-exposed-filters-search-min-width: 12rem;
   --views-exposed-filters-select-basis: 16.4375rem;
-  --views-exposed-filters-input-bg: var(--bs-white);
-  --views-exposed-filters-input-border: var(--bs-dark);
-  --views-exposed-filters-input-radius: 1rem;
   --views-exposed-filters-action-height: 2.8125rem;
 
   display: flex;
@@ -36,75 +33,9 @@
   min-width: var(--views-exposed-filters-search-min-width);
 }
 
-.views-exposed-filters .views-exposed-form > [class*="form-item-search"] input[type="text"],
-.views-exposed-form > [class*="form-item-search"] input[type="text"] {
-  padding-inline-start: 2.25rem;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2714%27 height=%2714%27 viewBox=%270 0 14 14%27 fill=%27none%27%3E%3Cpath d=%27M6.125 11.375a5.25 5.25 0 1 0 0-10.5 5.25 5.25 0 0 0 0 10.5ZM13.125 13.125 9.84 9.84%27 stroke=%27%230D2C54%27 stroke-width=%271.3%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: left 1rem center;
-  background-size: 0.875rem;
-}
-
-:where([dir="rtl"]) .views-exposed-filters .views-exposed-form > [class*="form-item-search"] input[type="text"],
-:where([dir="rtl"]) .views-exposed-form > [class*="form-item-search"] input[type="text"] {
-  background-position: right 1rem center;
-}
-
 .views-exposed-filters .views-exposed-form > .js-form-type-select,
 .views-exposed-form > .js-form-type-select {
   flex: 0 0 var(--views-exposed-filters-select-basis);
-}
-
-.views-exposed-filters .views-exposed-form label,
-.views-exposed-form label {
-  margin-bottom: 0.5rem;
-  color: var(--bs-dark);
-  font-size: 1rem;
-  font-weight: 400;
-  line-height: 1.5;
-}
-
-.views-exposed-filters .views-exposed-form .form-text,
-.views-exposed-filters .views-exposed-form .form-select,
-.views-exposed-filters .views-exposed-form input[type="text"],
-.views-exposed-filters .views-exposed-form select,
-.views-exposed-form .form-text,
-.views-exposed-form .form-select,
-.views-exposed-form input[type="text"],
-.views-exposed-form select {
-  width: 100%;
-  padding: 0.75rem 1rem;
-  transition:
-    border-color 0.15s ease-in-out,
-    box-shadow 0.15s ease-in-out;
-  color: rgba(0, 29, 56, 0.7);
-  border: var(--bs-border-width) solid var(--views-exposed-filters-input-border);
-  border-radius: var(--views-exposed-filters-input-radius);
-  background-color: var(--views-exposed-filters-input-bg);
-  font-size: 0.875rem;
-  line-height: 1.5;
-}
-
-.views-exposed-filters .views-exposed-form .form-text::placeholder,
-.views-exposed-filters .views-exposed-form .form-select::placeholder,
-.views-exposed-filters .views-exposed-form input[type="text"]::placeholder,
-.views-exposed-filters .views-exposed-form select::placeholder,
-.views-exposed-form .form-text::placeholder,
-.views-exposed-form .form-select::placeholder,
-.views-exposed-form input[type="text"]::placeholder,
-.views-exposed-form select::placeholder {
-  color: rgba(0, 29, 56, 0.7);
-}
-
-.views-exposed-filters .views-exposed-form .form-text:focus,
-.views-exposed-filters .views-exposed-form .form-select:focus,
-.views-exposed-filters .views-exposed-form input[type="text"]:focus,
-.views-exposed-filters .views-exposed-form select:focus,
-.views-exposed-form .form-text:focus,
-.views-exposed-form .form-select:focus,
-.views-exposed-form input[type="text"]:focus,
-.views-exposed-form select:focus {
-  --views-exposed-filters-input-border: var(--bs-dark);
 }
 
 .views-exposed-filters .views-exposed-form .form-actions,
@@ -117,77 +48,19 @@
   gap: 1.5rem;
 }
 
-.views-exposed-filters .views-exposed-form .form-submit,
-.views-exposed-form .form-submit {
-  padding: 0.625rem 1.5rem;
-  transition:
-    background-color 0.15s ease-in-out,
-    color 0.15s ease-in-out;
-  text-decoration: none;
-  color: var(--bs-dark);
-  border: 0;
-  border-radius: 1.25rem;
-  background-color: var(--bs-primary);
-  box-shadow: none;
-  font-size: 1rem;
-  font-weight: 700;
-  line-height: 1.35;
-}
-
-.views-exposed-filters .views-exposed-form .form-submit:hover,
-.views-exposed-filters .views-exposed-form .form-submit:focus,
-.views-exposed-form .form-submit:hover,
-.views-exposed-form .form-submit:focus {
-  text-decoration: underline;
-  color: var(--bs-dark);
-  background-color: var(--bs-primary-border-subtle);
-}
-
-.views-exposed-filters .views-exposed-form .form-submit:focus-visible,
-.views-exposed-form .form-submit:focus-visible {
-  outline: 0.125rem solid var(--vartheme-focus-inner-color);
-  outline-offset: 0;
-  box-shadow: 0 0 0 0.25rem var(--vartheme-focus-outer-color);
-}
-
-.views-exposed-filters .views-exposed-form [id*="edit-reset"],
-.views-exposed-filters .views-exposed-form input[name="reset"],
-.views-exposed-form [id*="edit-reset"],
-.views-exposed-form input[name="reset"] {
-  padding: 0;
-  transition:
-    color 0.15s ease-in-out,
-    text-decoration-color 0.15s ease-in-out;
-  text-decoration: none;
-  color: rgba(0, 29, 56, 0.7);
-  border: 0;
-  background: transparent;
-  box-shadow: none;
-  font-size: 1rem;
-  font-weight: 700;
-  line-height: 1.35;
-}
-
-.views-exposed-filters .views-exposed-form [id*="edit-reset"]:hover,
-.views-exposed-filters .views-exposed-form [id*="edit-reset"]:focus,
-.views-exposed-filters .views-exposed-form input[name="reset"]:hover,
-.views-exposed-filters .views-exposed-form input[name="reset"]:focus,
-.views-exposed-form [id*="edit-reset"]:hover,
-.views-exposed-form [id*="edit-reset"]:focus,
-.views-exposed-form input[name="reset"]:hover,
-.views-exposed-form input[name="reset"]:focus {
-  text-decoration: underline;
-  color: var(--bs-dark);
-  background: transparent;
-}
-
-.views-exposed-filters .views-exposed-form [id*="edit-reset"]:focus-visible,
-.views-exposed-filters .views-exposed-form input[name="reset"]:focus-visible,
-.views-exposed-form [id*="edit-reset"]:focus-visible,
-.views-exposed-form input[name="reset"]:focus-visible {
-  outline: 0.125rem solid var(--vartheme-focus-inner-color);
-  outline-offset: 0;
-  box-shadow: 0 0 0 0.25rem var(--vartheme-focus-outer-color);
+.views-exposed-filters .views-exposed-form [id^="edit-reset"],
+.views-exposed-form [id^="edit-reset"] {
+  --bs-btn-padding-x: 0;
+  --bs-btn-padding-y: 0;
+  --bs-btn-color: rgba(0, 29, 56, 0.7);
+  --bs-btn-bg: transparent;
+  --bs-btn-hover-color: var(--bs-secondary);
+  --bs-btn-hover-bg: transparent;
+  --bs-btn-active-color: var(--bs-secondary);
+  --bs-btn-active-bg: transparent;
+  --bs-btn-disabled-color: rgba(0, 29, 56, 0.7);
+  --bs-btn-disabled-bg: transparent;
+  --bs-btn-disabled-opacity: 0.5;
 }
 
 @media (max-width: 767.98px) {
@@ -203,6 +76,24 @@
   }
 }
 
+.card-body .views-exposed-form {
+  margin-bottom: 0;
+  padding: 0;
+  background-color: transparent;
+}
+
+.views-exposed-form[id^="views-exposed-form-blog"] > [class*="form-item-search"] input {
+  padding-inline-end: 2.5rem;
+  background-image: url("data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3e%3cpath fill=%27%230073e6%27 d=%27M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0%27/%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 0.9375rem center;
+  background-size: 1rem;
+}
+
+:where([dir="rtl"]) .views-exposed-form[id^="views-exposed-form-blog"] > [class*="form-item-search"] input {
+  background-position: left 0.9375rem center;
+}
+
 .views-exposed-form--search {
   align-items: center;
   margin-bottom: 0;
@@ -215,15 +106,15 @@
 }
 
 .views-exposed-form--search > .js-form-item input[type="text"] {
-  padding-inline-start: 2.25rem;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2714%27 height=%2714%27 viewBox=%270 0 14 14%27 fill=%27none%27%3E%3Cpath d=%27M6.125 11.375a5.25 5.25 0 1 0 0-10.5 5.25 5.25 0 0 0 0 10.5ZM13.125 13.125 9.84 9.84%27 stroke=%27%230D2C54%27 stroke-width=%271.3%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E");
+  padding-inline-end: 2.5rem;
+  background-image: url("data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3e%3cpath fill=%27%230073e6%27 d=%27M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0%27/%3e%3c/svg%3e");
   background-repeat: no-repeat;
-  background-position: left 1rem center;
-  background-size: 0.875rem;
+  background-position: right 0.9375rem center;
+  background-size: 1rem;
 }
 
 :where([dir="rtl"]) .views-exposed-form--search > .js-form-item input[type="text"] {
-  background-position: right 1rem center;
+  background-position: left 0.9375rem center;
 }
 
 .views-exposed-form--search .form-actions {

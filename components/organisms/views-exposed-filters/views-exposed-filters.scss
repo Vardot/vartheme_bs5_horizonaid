@@ -16,14 +16,15 @@
 
 @import '../../defaults'; // Global component defaults.
 
-// The magnifier sits in the field's background because an inline SVG cannot
-// take a CSS custom property for its stroke.
+// The magnifier stands at the end of the field.
 @mixin views-exposed-filters-search-icon {
-  padding-left: #{$spacer * 2.25}; // room for the search icon
-  background-image: url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2714%27 height=%2714%27 viewBox=%270 0 14 14%27 fill=%27none%27%3E%3Cpath d=%27M6.125 11.375a5.25 5.25 0 1 0 0-10.5 5.25 5.25 0 0 0 0 10.5ZM13.125 13.125 9.84 9.84%27 stroke=%27%230D2C54%27 stroke-width=%271.3%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E');
+  padding-right: $spacer * 2.5;
+  background-image: escape-svg(
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='#{$accent}' d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0'/></svg>")
+  );
   background-repeat: no-repeat;
-  background-position: left #{$spacer} center;
-  background-size: #{$spacer * 0.875};
+  background-position: right 0.9375rem center;
+  background-size: 1rem;
 }
 
 .views-exposed-filters .views-exposed-form,
@@ -40,15 +41,6 @@
   --views-exposed-filters-search-basis: #{$spacer * 16};
   --views-exposed-filters-search-min-width: #{$spacer * 12};
   --views-exposed-filters-select-basis: #{$spacer * 16.4375};
-  --views-exposed-filters-input-bg: var(
-    --bs-white
-  ); // White field surface against the tinted card.
-
-  --views-exposed-filters-input-border: var(
-    --bs-dark
-  ); // Navy 1px outline, per the design.
-
-  --views-exposed-filters-input-radius: #{$spacer}; // 16px, the design's input radius.
   --views-exposed-filters-action-height: #{$spacer * 2.8125}; // 45px action line.
 
   display: flex;
@@ -70,49 +62,11 @@
     min-width: var(--views-exposed-filters-search-min-width);
   }
 
-  > [class*='form-item-search'] input[type='text'] {
-    @include views-exposed-filters-search-icon;
-  }
-
   // Each listing names its filters after its own fields (Type is
   // field_event_categories on events, field_country on countries), so match
   // the widget, not the field name.
   > .js-form-type-select {
     flex: 0 0 var(--views-exposed-filters-select-basis);
-  }
-
-  label {
-    margin-bottom: #{$spacer * 0.5};
-    color: var(--bs-dark);
-    font-size: 1rem;
-    font-weight: 400;
-    line-height: 1.5;
-  }
-
-  .form-text,
-  .form-select,
-  input[type='text'],
-  select {
-    width: 100%;
-    padding: #{$spacer * 0.75} #{$spacer};
-    transition:
-      border-color 0.15s ease-in-out,
-      box-shadow 0.15s ease-in-out;
-    color: $subtle-text;
-    border: var(--bs-border-width) solid
-      var(--views-exposed-filters-input-border);
-    border-radius: var(--views-exposed-filters-input-radius);
-    background-color: var(--views-exposed-filters-input-bg);
-    font-size: #{$spacer * 0.875}; // 14px.
-    line-height: 1.5;
-
-    &::placeholder {
-      color: $subtle-text; // Same subtle-text token as the input text.
-    }
-
-    &:focus {
-      --views-exposed-filters-input-border: var(--bs-dark);
-    }
   }
 
   // The actions always break onto their own line under the filter row.
@@ -125,62 +79,19 @@
     gap: #{$spacer * 1.5};
   }
 
-  // Apply Filters is the design's filled primary pill: navy label on the brand
-  // yellow (AA ~9.9:1), never an opacity-only fade on hover.
-  .form-submit {
-    padding: #{$spacer * 0.625} #{$spacer * 1.5};
-    transition:
-      background-color 0.15s ease-in-out,
-      color 0.15s ease-in-out;
-    text-decoration: none;
-    color: var(--bs-dark);
-    border: 0;
-    border-radius: #{$spacer * 1.25}; // 20px, matches --border-radius/button.
-    background-color: var(--bs-primary);
-    box-shadow: none;
-    font-size: 1rem;
-    font-weight: 700;
-    line-height: 1.35;
-
-    &:hover,
-    &:focus {
-      text-decoration: underline; // Visible AA hover/focus cue.
-      color: var(--bs-dark);
-      background-color: var(--bs-primary-border-subtle);
-    }
-
-    &:focus-visible {
-      @include focus-ring;
-    }
-  }
-
-  // Reset is secondary to Apply — a ghost action carrying the subtle-text
-  // token, lifting to navy with the same underline cue on hover/focus.
-  [id*='edit-reset'],
-  input[name='reset'] {
-    padding: 0;
-    transition:
-      color 0.15s ease-in-out,
-      text-decoration-color 0.15s ease-in-out;
-    text-decoration: none;
-    color: $subtle-text;
-    border: 0;
-    background: transparent;
-    box-shadow: none;
-    font-size: 1rem;
-    font-weight: 700;
-    line-height: 1.35;
-
-    &:hover,
-    &:focus {
-      text-decoration: underline;
-      color: var(--bs-dark);
-      background: transparent;
-    }
-
-    &:focus-visible {
-      @include focus-ring;
-    }
+  // Reset has no box, and is pale until a filter is chosen.
+  [id^='edit-reset'] {
+    --bs-btn-padding-x: 0;
+    --bs-btn-padding-y: 0;
+    --bs-btn-color: #{$subtle-text};
+    --bs-btn-bg: transparent;
+    --bs-btn-hover-color: var(--bs-secondary);
+    --bs-btn-hover-bg: transparent;
+    --bs-btn-active-color: var(--bs-secondary);
+    --bs-btn-active-bg: transparent;
+    --bs-btn-disabled-color: #{$subtle-text};
+    --bs-btn-disabled-bg: transparent;
+    --bs-btn-disabled-opacity: 0.5;
   }
 
   @include media-breakpoint-down(md) {
@@ -191,6 +102,20 @@
       flex: 1 1 100%;
     }
   }
+}
+
+// In a card, the card is the box around the filters.
+.card-body .views-exposed-form {
+  margin-bottom: 0;
+  padding: 0;
+  background-color: transparent;
+}
+
+// The keyword field of the resources has the magnifier.
+.views-exposed-form[id^='views-exposed-form-blog']
+  > [class*='form-item-search']
+  input {
+  @include views-exposed-filters-search-icon;
 }
 
 // Search modifier: one keyword field and a Search button, on one line. The

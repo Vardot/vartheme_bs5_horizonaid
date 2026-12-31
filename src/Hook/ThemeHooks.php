@@ -362,6 +362,7 @@ class ThemeHooks {
     // otherwise show unstyled filters.
     if ($form_id === 'views_exposed_form') {
       $form['#attached']['library'][] = 'core/components.vartheme_bs5_horizonaid--views-exposed-filters';
+      $form['#attached']['library'][] = 'vartheme_bs5_horizonaid/filter-reset';
     }
 
     // Search exposed filter row. Matched on the form-ID prefix so the header

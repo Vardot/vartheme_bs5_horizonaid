@@ -88,12 +88,38 @@ ul > li::marker {
 }
 
 .form-group {
-  margin-bottom: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.form-check-input {
+  margin-top: 0.15625rem;
+}
+
+.form-check-label {
+  font-size: 0.875rem;
+}
+
+.form-control.form-text {
+  margin-top: 0;
+}
+
+textarea.form-control {
+  min-height: 8.375rem;
+}
+
+.form-select:has(> option:is([value=""], [value="All"], [value="_none"]):checked) {
+  color: rgba(0, 29, 56, 0.7);
+}
+
+.form-select:has(> option:is([value=""], [value="All"], [value="_none"]):checked) > option {
+  color: var(--bs-body-color);
 }
 
 .form-required::after {
   content: "*";
+  vertical-align: 0.25em;
   color: var(--bs-danger);
+  font-weight: 700;
   line-height: 1;
   margin-inline: 0.25em;
 }
@@ -911,7 +937,7 @@ footer.footer hr {
   width: 1rem;
   height: 1.5em;
   content: "";
-  background-color: currentColor;
+  background-color: var(--bs-accent);
   inset-inline-start: 0.9375rem;
   mask: url("data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27 fill=%27%23000%27%3e%3cpath d=%27M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414%27/%3e%3c/svg%3e") center/0.5625rem no-repeat;
 }
@@ -924,7 +950,7 @@ footer.footer hr {
 .form-item--error-message {
   display: block;
   margin-top: 0.25rem;
-  font-size: 0.875em;
+  font-size: 0.875rem;
   font-weight: 400;
 }
 
@@ -934,16 +960,16 @@ footer.footer hr {
 }
 
 .form-control.error:not(.is-invalid, .form-select) {
-  padding-inline-end: calc(1.5em + 0.75rem);
+  padding-inline-end: calc(1.5em + 1.375rem);
   border-color: var(--bs-form-invalid-border-color);
   background-image: url("data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 12 12%27 width=%2712%27 height=%2712%27 fill=%27none%27 stroke=%27%23dc3545%27%3e%3ccircle cx=%276%27 cy=%276%27 r=%274.5%27/%3e%3cpath stroke-linejoin=%27round%27 d=%27M5.8 3.6h.4L6 6.5z%27/%3e%3ccircle cx=%276%27 cy=%278.2%27 r=%27.6%27 fill=%27%23dc3545%27 stroke=%27none%27/%3e%3c/svg%3e");
   background-repeat: no-repeat;
-  background-position: right calc(0.375em + 0.1875rem) center;
-  background-size: calc(0.75em + 0.375rem) calc(0.75em + 0.375rem);
+  background-position: right 1rem center;
+  background-size: 0.9375rem 0.9375rem;
 }
 
 :where([dir="rtl"]) .form-control.error:not(.is-invalid, .form-select) {
-  background-position: left calc(0.375em + 0.1875rem) center;
+  background-position: left 1rem center;
 }
 
 .is-invalid.h-100 {
@@ -959,6 +985,60 @@ footer.footer hr {
   outline: 0;
 }
 
+@media (min-width: 768px) {
+  .webform-flexbox {
+    margin: 0 -0.5rem 1.5rem;
+  }
+
+  .webform-flex--container {
+    margin-inline: 0.5rem;
+  }
+}
+
+.webform-button--submit {
+  --bs-btn-padding-y: 0.75rem;
+
+  border-radius: var(--bs-btn-border-radius) !important;
+}
+
+.text-count-wrapper {
+  margin-top: 0.5rem;
+  color: rgba(0, 29, 56, 0.7);
+  font-size: 0.75rem;
+}
+
+.iti--separate-dial-code .iti__selected-flag {
+  background-color: transparent;
+}
+
+.iti__selected-dial-code {
+  order: 1;
+  font-size: 0.875rem;
+}
+
+.iti__arrow {
+  width: auto;
+  height: auto;
+  margin-inline-start: 0.5rem;
+  color: var(--bs-secondary);
+  border: 0;
+}
+
+.iti__arrow::before {
+  display: block;
+  content: "\f282";
+  text-align: center;
+  font-family: bootstrap-icons;
+  font-size: 0.5625rem;
+  font-weight: 400;
+  line-height: 1;
+  -webkit-text-stroke: 0.05em;
+}
+
+.iti__arrow--up::before {
+  content: "\f286";
+}
+
 .webform-type-checkbox,
 .webform-type-radio {
   display: flex;
@@ -968,11 +1048,17 @@ footer.footer hr {
 .webform-type-checkbox > label,
 .webform-type-radio > label {
   flex: 1;
+  font-size: 1rem;
+}
+
+.webform-type-checkbox > input,
+.webform-type-radio > input {
+  margin-top: 0.25rem;
 }
 
 .webform-type-checkbox > input + label,
 .webform-type-radio > input + label {
-  margin-inline-start: 0.5rem;
+  margin-inline-start: 0.75rem;
 }
 
 .webform-type-checkbox > .description,
@@ -984,7 +1070,13 @@ footer.footer hr {
 
 .vb-result-summary {
   display: block;
-  margin-block-end: 1.5rem;
+  margin-block-end: 2.5rem;
+  color: var(--bs-secondary);
+  font-size: 1rem;
+}
+
+.vb-result-summary strong {
+  font-weight: inherit;
 }
 
 .view-taxonomy-term .views-row + .views-row {
