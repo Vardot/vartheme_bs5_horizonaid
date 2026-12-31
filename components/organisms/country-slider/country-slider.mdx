@@ -11,7 +11,7 @@ A heading + description above a horizontally-scrolling row of "Country Card" com
 - **No Bootstrap component fits a multi-item-visible slider** — only the single-slide-at-a-time [Carousel](https://getbootstrap.com/docs/5.3/components/carousel/). The scrolling track instead uses [CSS Scroll Snap](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll_snap), this theme's first use of the technique
 - **`cards` is a Canvas slot, not an array prop** — Canvas has no field/widget mapping for an array of freeform objects, so an `items`-style array prop would silently never appear in the component picker
 - **Shows 4 cards at a time on desktop** (2 on small/medium screens, ~1 with a peek of the next on mobile), advanced with prev/next buttons that disable at each scroll boundary
-- **The prev/next icons are custom SVG artwork** (pill outline + arrow baked into one graphic, colored via `currentColor`) — on hover/focus, only the arrow nudges a little further in the direction it points, not the pill outline
+- **The prev/next buttons are pills with an arrow** in the color of their text: on hover and focus only the arrow moves a little in its direction
 
 > ### Bootstrap / other references
 > - [Buttons](https://getbootstrap.com/docs/5.3/components/buttons/)

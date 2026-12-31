@@ -37,23 +37,19 @@
   }
 
   // --- Content: heading hover color ---------------------------------------
-  // The content slot is free-form (any dropped components), so headings are
-  // targeted generically by tag rather than a fixed class. The hover hue
-  // depends on whether the card sits on a dark or light background so it
-  // stays legible against either pairing (see is_dark_background in the
-  // twig template). Set via --bs-* custom properties, not .text-* utilities,
-  // because Bootstrap's color utilities ship `!important`, which :hover
-  // could never override.
+  // Accent on light backgrounds, gold on dark ones. The colors of the title are
+  // utilities with `!important`, so the hover color needs it too.
   .card-body :is(h1, h2, h3, h4, h5, h6) {
     transition: color var(--card-impressed-color-duration) ease;
   }
 
   &--on-light-bg:hover .card-body :is(h1, h2, h3, h4, h5, h6) {
-    color: var(--bs-accent);
+    color: var(--bs-accent) !important;
   }
 
-  &--on-dark-bg:hover .card-body :is(h1, h2, h3, h4, h5, h6) {
-    color: var(--bs-primary);
+  &--on-dark-bg:hover .card-body :is(h1, h2, h3, h4, h5, h6),
+  &:hover .card-body :is(h1, h2, h3, h4, h5, h6).text-white {
+    color: var(--bs-primary) !important;
   }
 
   @media (prefers-reduced-motion: reduce) {

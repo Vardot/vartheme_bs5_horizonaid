@@ -4,7 +4,7 @@
 .bg-edge2edge.me-0,
 [dir="rtl"] .bg-edge2edge.ms-0,
 [dir="rtl"] .bg-edge2edge.me-0 {
-  --e2e-band: calc(100vw - var(--drupal-displace-offset-left, 0px) - var(--drupal-displace-offset-right, 0px));
+  --e2e-band: calc(100vw - var(--drupal-displace-offset-left, 0px) - var(--drupal-displace-offset-right, 0px) - var(--e2e-margin, 0rem));
 
   position: relative;
   flex: 0 0 var(--e2e-band);
@@ -25,6 +25,24 @@
 
 .bg-edge2edge::after {
   clear: both;
+}
+
+.bg-edge2edge.rounded-5 {
+  --e2e-margin: 1.5rem;
+}
+
+.bg-edge2edge.rounded-5 > .position-relative > .container {
+  padding: 1.25rem;
+}
+
+@media (min-width: 992px) {
+  .bg-edge2edge.rounded-5 {
+    --e2e-margin: 2.5rem;
+  }
+
+  .bg-edge2edge.rounded-5 > .position-relative > .container {
+    padding: 3.75rem 0.75rem;
+  }
 }
 
 html,

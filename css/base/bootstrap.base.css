@@ -45,7 +45,7 @@ h2,
 h1,
 .h1 {
   margin-top: 0;
-  margin-bottom: 0.5rem;
+  margin-bottom: 1rem;
   color: var(--bs-heading-color);
   font-weight: 700;
   font-style: normal;
@@ -8671,11 +8671,15 @@ fieldset:disabled .btn {
 }
 
 .m-5 {
-  margin: 3rem !important;
+  margin: 3.125rem !important;
 }
 
 .m-block {
   margin: 2.5rem !important;
+}
+
+.m-section {
+  margin: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
 }
 
 .m-auto {
@@ -8708,13 +8712,18 @@ fieldset:disabled .btn {
 }
 
 .mx-5 {
-  margin-right: 3rem !important;
-  margin-left: 3rem !important;
+  margin-right: 3.125rem !important;
+  margin-left: 3.125rem !important;
 }
 
 .mx-block {
   margin-right: 2.5rem !important;
   margin-left: 2.5rem !important;
+}
+
+.mx-section {
+  margin-right: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
+  margin-left: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
 }
 
 .mx-auto {
@@ -8748,13 +8757,18 @@ fieldset:disabled .btn {
 }
 
 .my-5 {
-  margin-top: 3rem !important;
-  margin-bottom: 3rem !important;
+  margin-top: 3.125rem !important;
+  margin-bottom: 3.125rem !important;
 }
 
 .my-block {
   margin-top: 2.5rem !important;
   margin-bottom: 2.5rem !important;
+}
+
+.my-section {
+  margin-top: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
+  margin-bottom: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
 }
 
 .my-auto {
@@ -8783,11 +8797,15 @@ fieldset:disabled .btn {
 }
 
 .mt-5 {
-  margin-top: 3rem !important;
+  margin-top: 3.125rem !important;
 }
 
 .mt-block {
   margin-top: 2.5rem !important;
+}
+
+.mt-section {
+  margin-top: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
 }
 
 .mt-auto {
@@ -8815,11 +8833,15 @@ fieldset:disabled .btn {
 }
 
 .me-5 {
-  margin-inline-end: 3rem !important;
+  margin-inline-end: 3.125rem !important;
 }
 
 .me-block {
   margin-inline-end: 2.5rem !important;
+}
+
+.me-section {
+  margin-inline-end: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
 }
 
 .me-auto {
@@ -8847,11 +8869,15 @@ fieldset:disabled .btn {
 }
 
 .mb-5 {
-  margin-bottom: 3rem !important;
+  margin-bottom: 3.125rem !important;
 }
 
 .mb-block {
   margin-bottom: 2.5rem !important;
+}
+
+.mb-section {
+  margin-bottom: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
 }
 
 .mb-auto {
@@ -8879,11 +8905,15 @@ fieldset:disabled .btn {
 }
 
 .ms-5 {
-  margin-inline-start: 3rem !important;
+  margin-inline-start: 3.125rem !important;
 }
 
 .ms-block {
   margin-inline-start: 2.5rem !important;
+}
+
+.ms-section {
+  margin-inline-start: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
 }
 
 .ms-auto {
@@ -8911,11 +8941,15 @@ fieldset:disabled .btn {
 }
 
 .p-5 {
-  padding: 3rem !important;
+  padding: 3.125rem !important;
 }
 
 .p-block {
   padding: 2.5rem !important;
+}
+
+.p-section {
+  padding: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
 }
 
 .px-0 {
@@ -8944,13 +8978,18 @@ fieldset:disabled .btn {
 }
 
 .px-5 {
-  padding-right: 3rem !important;
-  padding-left: 3rem !important;
+  padding-right: 3.125rem !important;
+  padding-left: 3.125rem !important;
 }
 
 .px-block {
   padding-right: 2.5rem !important;
   padding-left: 2.5rem !important;
+}
+
+.px-section {
+  padding-right: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
+  padding-left: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
 }
 
 .py-0 {
@@ -8979,13 +9018,18 @@ fieldset:disabled .btn {
 }
 
 .py-5 {
-  padding-top: 3rem !important;
-  padding-bottom: 3rem !important;
+  padding-top: 3.125rem !important;
+  padding-bottom: 3.125rem !important;
 }
 
 .py-block {
   padding-top: 2.5rem !important;
   padding-bottom: 2.5rem !important;
+}
+
+.py-section {
+  padding-top: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
+  padding-bottom: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
 }
 
 .pt-0 {
@@ -9009,11 +9053,15 @@ fieldset:disabled .btn {
 }
 
 .pt-5 {
-  padding-top: 3rem !important;
+  padding-top: 3.125rem !important;
 }
 
 .pt-block {
   padding-top: 2.5rem !important;
+}
+
+.pt-section {
+  padding-top: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
 }
 
 .pe-0 {
@@ -9037,11 +9085,15 @@ fieldset:disabled .btn {
 }
 
 .pe-5 {
-  padding-inline-end: 3rem !important;
+  padding-inline-end: 3.125rem !important;
 }
 
 .pe-block {
   padding-inline-end: 2.5rem !important;
+}
+
+.pe-section {
+  padding-inline-end: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
 }
 
 .pb-0 {
@@ -9065,11 +9117,15 @@ fieldset:disabled .btn {
 }
 
 .pb-5 {
-  padding-bottom: 3rem !important;
+  padding-bottom: 3.125rem !important;
 }
 
 .pb-block {
   padding-bottom: 2.5rem !important;
+}
+
+.pb-section {
+  padding-bottom: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
 }
 
 .ps-0 {
@@ -9093,11 +9149,15 @@ fieldset:disabled .btn {
 }
 
 .ps-5 {
-  padding-inline-start: 3rem !important;
+  padding-inline-start: 3.125rem !important;
 }
 
 .ps-block {
   padding-inline-start: 2.5rem !important;
+}
+
+.ps-section {
+  padding-inline-start: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
 }
 
 .gap-0 {
@@ -9121,11 +9181,15 @@ fieldset:disabled .btn {
 }
 
 .gap-5 {
-  gap: 3rem !important;
+  gap: 3.125rem !important;
 }
 
 .gap-block {
   gap: 2.5rem !important;
+}
+
+.gap-section {
+  gap: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
 }
 
 .row-gap-0 {
@@ -9149,11 +9213,15 @@ fieldset:disabled .btn {
 }
 
 .row-gap-5 {
-  row-gap: 3rem !important;
+  row-gap: 3.125rem !important;
 }
 
 .row-gap-block {
   row-gap: 2.5rem !important;
+}
+
+.row-gap-section {
+  row-gap: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
 }
 
 .column-gap-0 {
@@ -9177,11 +9245,15 @@ fieldset:disabled .btn {
 }
 
 .column-gap-5 {
-  column-gap: 3rem !important;
+  column-gap: 3.125rem !important;
 }
 
 .column-gap-block {
   column-gap: 2.5rem !important;
+}
+
+.column-gap-section {
+  column-gap: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
 }
 
 .font-monospace {
@@ -10350,11 +10422,15 @@ fieldset:disabled .btn {
   }
 
   .m-sm-5 {
-    margin: 3rem !important;
+    margin: 3.125rem !important;
   }
 
   .m-sm-block {
     margin: 2.5rem !important;
+  }
+
+  .m-sm-section {
+    margin: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .m-sm-auto {
@@ -10387,13 +10463,18 @@ fieldset:disabled .btn {
   }
 
   .mx-sm-5 {
-    margin-right: 3rem !important;
-    margin-left: 3rem !important;
+    margin-right: 3.125rem !important;
+    margin-left: 3.125rem !important;
   }
 
   .mx-sm-block {
     margin-right: 2.5rem !important;
     margin-left: 2.5rem !important;
+  }
+
+  .mx-sm-section {
+    margin-right: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
+    margin-left: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .mx-sm-auto {
@@ -10427,13 +10508,18 @@ fieldset:disabled .btn {
   }
 
   .my-sm-5 {
-    margin-top: 3rem !important;
-    margin-bottom: 3rem !important;
+    margin-top: 3.125rem !important;
+    margin-bottom: 3.125rem !important;
   }
 
   .my-sm-block {
     margin-top: 2.5rem !important;
     margin-bottom: 2.5rem !important;
+  }
+
+  .my-sm-section {
+    margin-top: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
+    margin-bottom: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .my-sm-auto {
@@ -10462,11 +10548,15 @@ fieldset:disabled .btn {
   }
 
   .mt-sm-5 {
-    margin-top: 3rem !important;
+    margin-top: 3.125rem !important;
   }
 
   .mt-sm-block {
     margin-top: 2.5rem !important;
+  }
+
+  .mt-sm-section {
+    margin-top: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .mt-sm-auto {
@@ -10494,11 +10584,15 @@ fieldset:disabled .btn {
   }
 
   .me-sm-5 {
-    margin-inline-end: 3rem !important;
+    margin-inline-end: 3.125rem !important;
   }
 
   .me-sm-block {
     margin-inline-end: 2.5rem !important;
+  }
+
+  .me-sm-section {
+    margin-inline-end: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .me-sm-auto {
@@ -10526,11 +10620,15 @@ fieldset:disabled .btn {
   }
 
   .mb-sm-5 {
-    margin-bottom: 3rem !important;
+    margin-bottom: 3.125rem !important;
   }
 
   .mb-sm-block {
     margin-bottom: 2.5rem !important;
+  }
+
+  .mb-sm-section {
+    margin-bottom: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .mb-sm-auto {
@@ -10558,11 +10656,15 @@ fieldset:disabled .btn {
   }
 
   .ms-sm-5 {
-    margin-inline-start: 3rem !important;
+    margin-inline-start: 3.125rem !important;
   }
 
   .ms-sm-block {
     margin-inline-start: 2.5rem !important;
+  }
+
+  .ms-sm-section {
+    margin-inline-start: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .ms-sm-auto {
@@ -10590,11 +10692,15 @@ fieldset:disabled .btn {
   }
 
   .p-sm-5 {
-    padding: 3rem !important;
+    padding: 3.125rem !important;
   }
 
   .p-sm-block {
     padding: 2.5rem !important;
+  }
+
+  .p-sm-section {
+    padding: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .px-sm-0 {
@@ -10623,13 +10729,18 @@ fieldset:disabled .btn {
   }
 
   .px-sm-5 {
-    padding-right: 3rem !important;
-    padding-left: 3rem !important;
+    padding-right: 3.125rem !important;
+    padding-left: 3.125rem !important;
   }
 
   .px-sm-block {
     padding-right: 2.5rem !important;
     padding-left: 2.5rem !important;
+  }
+
+  .px-sm-section {
+    padding-right: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
+    padding-left: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .py-sm-0 {
@@ -10658,13 +10769,18 @@ fieldset:disabled .btn {
   }
 
   .py-sm-5 {
-    padding-top: 3rem !important;
-    padding-bottom: 3rem !important;
+    padding-top: 3.125rem !important;
+    padding-bottom: 3.125rem !important;
   }
 
   .py-sm-block {
     padding-top: 2.5rem !important;
     padding-bottom: 2.5rem !important;
+  }
+
+  .py-sm-section {
+    padding-top: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
+    padding-bottom: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .pt-sm-0 {
@@ -10688,11 +10804,15 @@ fieldset:disabled .btn {
   }
 
   .pt-sm-5 {
-    padding-top: 3rem !important;
+    padding-top: 3.125rem !important;
   }
 
   .pt-sm-block {
     padding-top: 2.5rem !important;
+  }
+
+  .pt-sm-section {
+    padding-top: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .pe-sm-0 {
@@ -10716,11 +10836,15 @@ fieldset:disabled .btn {
   }
 
   .pe-sm-5 {
-    padding-inline-end: 3rem !important;
+    padding-inline-end: 3.125rem !important;
   }
 
   .pe-sm-block {
     padding-inline-end: 2.5rem !important;
+  }
+
+  .pe-sm-section {
+    padding-inline-end: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .pb-sm-0 {
@@ -10744,11 +10868,15 @@ fieldset:disabled .btn {
   }
 
   .pb-sm-5 {
-    padding-bottom: 3rem !important;
+    padding-bottom: 3.125rem !important;
   }
 
   .pb-sm-block {
     padding-bottom: 2.5rem !important;
+  }
+
+  .pb-sm-section {
+    padding-bottom: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .ps-sm-0 {
@@ -10772,11 +10900,15 @@ fieldset:disabled .btn {
   }
 
   .ps-sm-5 {
-    padding-inline-start: 3rem !important;
+    padding-inline-start: 3.125rem !important;
   }
 
   .ps-sm-block {
     padding-inline-start: 2.5rem !important;
+  }
+
+  .ps-sm-section {
+    padding-inline-start: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .gap-sm-0 {
@@ -10800,11 +10932,15 @@ fieldset:disabled .btn {
   }
 
   .gap-sm-5 {
-    gap: 3rem !important;
+    gap: 3.125rem !important;
   }
 
   .gap-sm-block {
     gap: 2.5rem !important;
+  }
+
+  .gap-sm-section {
+    gap: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .row-gap-sm-0 {
@@ -10828,11 +10964,15 @@ fieldset:disabled .btn {
   }
 
   .row-gap-sm-5 {
-    row-gap: 3rem !important;
+    row-gap: 3.125rem !important;
   }
 
   .row-gap-sm-block {
     row-gap: 2.5rem !important;
+  }
+
+  .row-gap-sm-section {
+    row-gap: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .column-gap-sm-0 {
@@ -10856,11 +10996,15 @@ fieldset:disabled .btn {
   }
 
   .column-gap-sm-5 {
-    column-gap: 3rem !important;
+    column-gap: 3.125rem !important;
   }
 
   .column-gap-sm-block {
     column-gap: 2.5rem !important;
+  }
+
+  .column-gap-sm-section {
+    column-gap: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .text-sm-start {
@@ -11146,11 +11290,15 @@ fieldset:disabled .btn {
   }
 
   .m-md-5 {
-    margin: 3rem !important;
+    margin: 3.125rem !important;
   }
 
   .m-md-block {
     margin: 2.5rem !important;
+  }
+
+  .m-md-section {
+    margin: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .m-md-auto {
@@ -11183,13 +11331,18 @@ fieldset:disabled .btn {
   }
 
   .mx-md-5 {
-    margin-right: 3rem !important;
-    margin-left: 3rem !important;
+    margin-right: 3.125rem !important;
+    margin-left: 3.125rem !important;
   }
 
   .mx-md-block {
     margin-right: 2.5rem !important;
     margin-left: 2.5rem !important;
+  }
+
+  .mx-md-section {
+    margin-right: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
+    margin-left: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .mx-md-auto {
@@ -11223,13 +11376,18 @@ fieldset:disabled .btn {
   }
 
   .my-md-5 {
-    margin-top: 3rem !important;
-    margin-bottom: 3rem !important;
+    margin-top: 3.125rem !important;
+    margin-bottom: 3.125rem !important;
   }
 
   .my-md-block {
     margin-top: 2.5rem !important;
     margin-bottom: 2.5rem !important;
+  }
+
+  .my-md-section {
+    margin-top: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
+    margin-bottom: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .my-md-auto {
@@ -11258,11 +11416,15 @@ fieldset:disabled .btn {
   }
 
   .mt-md-5 {
-    margin-top: 3rem !important;
+    margin-top: 3.125rem !important;
   }
 
   .mt-md-block {
     margin-top: 2.5rem !important;
+  }
+
+  .mt-md-section {
+    margin-top: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .mt-md-auto {
@@ -11290,11 +11452,15 @@ fieldset:disabled .btn {
   }
 
   .me-md-5 {
-    margin-inline-end: 3rem !important;
+    margin-inline-end: 3.125rem !important;
   }
 
   .me-md-block {
     margin-inline-end: 2.5rem !important;
+  }
+
+  .me-md-section {
+    margin-inline-end: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .me-md-auto {
@@ -11322,11 +11488,15 @@ fieldset:disabled .btn {
   }
 
   .mb-md-5 {
-    margin-bottom: 3rem !important;
+    margin-bottom: 3.125rem !important;
   }
 
   .mb-md-block {
     margin-bottom: 2.5rem !important;
+  }
+
+  .mb-md-section {
+    margin-bottom: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .mb-md-auto {
@@ -11354,11 +11524,15 @@ fieldset:disabled .btn {
   }
 
   .ms-md-5 {
-    margin-inline-start: 3rem !important;
+    margin-inline-start: 3.125rem !important;
   }
 
   .ms-md-block {
     margin-inline-start: 2.5rem !important;
+  }
+
+  .ms-md-section {
+    margin-inline-start: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .ms-md-auto {
@@ -11386,11 +11560,15 @@ fieldset:disabled .btn {
   }
 
   .p-md-5 {
-    padding: 3rem !important;
+    padding: 3.125rem !important;
   }
 
   .p-md-block {
     padding: 2.5rem !important;
+  }
+
+  .p-md-section {
+    padding: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .px-md-0 {
@@ -11419,13 +11597,18 @@ fieldset:disabled .btn {
   }
 
   .px-md-5 {
-    padding-right: 3rem !important;
-    padding-left: 3rem !important;
+    padding-right: 3.125rem !important;
+    padding-left: 3.125rem !important;
   }
 
   .px-md-block {
     padding-right: 2.5rem !important;
     padding-left: 2.5rem !important;
+  }
+
+  .px-md-section {
+    padding-right: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
+    padding-left: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .py-md-0 {
@@ -11454,13 +11637,18 @@ fieldset:disabled .btn {
   }
 
   .py-md-5 {
-    padding-top: 3rem !important;
-    padding-bottom: 3rem !important;
+    padding-top: 3.125rem !important;
+    padding-bottom: 3.125rem !important;
   }
 
   .py-md-block {
     padding-top: 2.5rem !important;
     padding-bottom: 2.5rem !important;
+  }
+
+  .py-md-section {
+    padding-top: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
+    padding-bottom: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .pt-md-0 {
@@ -11484,11 +11672,15 @@ fieldset:disabled .btn {
   }
 
   .pt-md-5 {
-    padding-top: 3rem !important;
+    padding-top: 3.125rem !important;
   }
 
   .pt-md-block {
     padding-top: 2.5rem !important;
+  }
+
+  .pt-md-section {
+    padding-top: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .pe-md-0 {
@@ -11512,11 +11704,15 @@ fieldset:disabled .btn {
   }
 
   .pe-md-5 {
-    padding-inline-end: 3rem !important;
+    padding-inline-end: 3.125rem !important;
   }
 
   .pe-md-block {
     padding-inline-end: 2.5rem !important;
+  }
+
+  .pe-md-section {
+    padding-inline-end: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .pb-md-0 {
@@ -11540,11 +11736,15 @@ fieldset:disabled .btn {
   }
 
   .pb-md-5 {
-    padding-bottom: 3rem !important;
+    padding-bottom: 3.125rem !important;
   }
 
   .pb-md-block {
     padding-bottom: 2.5rem !important;
+  }
+
+  .pb-md-section {
+    padding-bottom: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .ps-md-0 {
@@ -11568,11 +11768,15 @@ fieldset:disabled .btn {
   }
 
   .ps-md-5 {
-    padding-inline-start: 3rem !important;
+    padding-inline-start: 3.125rem !important;
   }
 
   .ps-md-block {
     padding-inline-start: 2.5rem !important;
+  }
+
+  .ps-md-section {
+    padding-inline-start: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .gap-md-0 {
@@ -11596,11 +11800,15 @@ fieldset:disabled .btn {
   }
 
   .gap-md-5 {
-    gap: 3rem !important;
+    gap: 3.125rem !important;
   }
 
   .gap-md-block {
     gap: 2.5rem !important;
+  }
+
+  .gap-md-section {
+    gap: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .row-gap-md-0 {
@@ -11624,11 +11832,15 @@ fieldset:disabled .btn {
   }
 
   .row-gap-md-5 {
-    row-gap: 3rem !important;
+    row-gap: 3.125rem !important;
   }
 
   .row-gap-md-block {
     row-gap: 2.5rem !important;
+  }
+
+  .row-gap-md-section {
+    row-gap: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .column-gap-md-0 {
@@ -11652,11 +11864,15 @@ fieldset:disabled .btn {
   }
 
   .column-gap-md-5 {
-    column-gap: 3rem !important;
+    column-gap: 3.125rem !important;
   }
 
   .column-gap-md-block {
     column-gap: 2.5rem !important;
+  }
+
+  .column-gap-md-section {
+    column-gap: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .text-md-start {
@@ -11942,11 +12158,15 @@ fieldset:disabled .btn {
   }
 
   .m-lg-5 {
-    margin: 3rem !important;
+    margin: 3.125rem !important;
   }
 
   .m-lg-block {
     margin: 2.5rem !important;
+  }
+
+  .m-lg-section {
+    margin: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .m-lg-auto {
@@ -11979,13 +12199,18 @@ fieldset:disabled .btn {
   }
 
   .mx-lg-5 {
-    margin-right: 3rem !important;
-    margin-left: 3rem !important;
+    margin-right: 3.125rem !important;
+    margin-left: 3.125rem !important;
   }
 
   .mx-lg-block {
     margin-right: 2.5rem !important;
     margin-left: 2.5rem !important;
+  }
+
+  .mx-lg-section {
+    margin-right: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
+    margin-left: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .mx-lg-auto {
@@ -12019,13 +12244,18 @@ fieldset:disabled .btn {
   }
 
   .my-lg-5 {
-    margin-top: 3rem !important;
-    margin-bottom: 3rem !important;
+    margin-top: 3.125rem !important;
+    margin-bottom: 3.125rem !important;
   }
 
   .my-lg-block {
     margin-top: 2.5rem !important;
     margin-bottom: 2.5rem !important;
+  }
+
+  .my-lg-section {
+    margin-top: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
+    margin-bottom: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .my-lg-auto {
@@ -12054,11 +12284,15 @@ fieldset:disabled .btn {
   }
 
   .mt-lg-5 {
-    margin-top: 3rem !important;
+    margin-top: 3.125rem !important;
   }
 
   .mt-lg-block {
     margin-top: 2.5rem !important;
+  }
+
+  .mt-lg-section {
+    margin-top: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .mt-lg-auto {
@@ -12086,11 +12320,15 @@ fieldset:disabled .btn {
   }
 
   .me-lg-5 {
-    margin-inline-end: 3rem !important;
+    margin-inline-end: 3.125rem !important;
   }
 
   .me-lg-block {
     margin-inline-end: 2.5rem !important;
+  }
+
+  .me-lg-section {
+    margin-inline-end: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .me-lg-auto {
@@ -12118,11 +12356,15 @@ fieldset:disabled .btn {
   }
 
   .mb-lg-5 {
-    margin-bottom: 3rem !important;
+    margin-bottom: 3.125rem !important;
   }
 
   .mb-lg-block {
     margin-bottom: 2.5rem !important;
+  }
+
+  .mb-lg-section {
+    margin-bottom: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .mb-lg-auto {
@@ -12150,11 +12392,15 @@ fieldset:disabled .btn {
   }
 
   .ms-lg-5 {
-    margin-inline-start: 3rem !important;
+    margin-inline-start: 3.125rem !important;
   }
 
   .ms-lg-block {
     margin-inline-start: 2.5rem !important;
+  }
+
+  .ms-lg-section {
+    margin-inline-start: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .ms-lg-auto {
@@ -12182,11 +12428,15 @@ fieldset:disabled .btn {
   }
 
   .p-lg-5 {
-    padding: 3rem !important;
+    padding: 3.125rem !important;
   }
 
   .p-lg-block {
     padding: 2.5rem !important;
+  }
+
+  .p-lg-section {
+    padding: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .px-lg-0 {
@@ -12215,13 +12465,18 @@ fieldset:disabled .btn {
   }
 
   .px-lg-5 {
-    padding-right: 3rem !important;
-    padding-left: 3rem !important;
+    padding-right: 3.125rem !important;
+    padding-left: 3.125rem !important;
   }
 
   .px-lg-block {
     padding-right: 2.5rem !important;
     padding-left: 2.5rem !important;
+  }
+
+  .px-lg-section {
+    padding-right: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
+    padding-left: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .py-lg-0 {
@@ -12250,13 +12505,18 @@ fieldset:disabled .btn {
   }
 
   .py-lg-5 {
-    padding-top: 3rem !important;
-    padding-bottom: 3rem !important;
+    padding-top: 3.125rem !important;
+    padding-bottom: 3.125rem !important;
   }
 
   .py-lg-block {
     padding-top: 2.5rem !important;
     padding-bottom: 2.5rem !important;
+  }
+
+  .py-lg-section {
+    padding-top: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
+    padding-bottom: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .pt-lg-0 {
@@ -12280,11 +12540,15 @@ fieldset:disabled .btn {
   }
 
   .pt-lg-5 {
-    padding-top: 3rem !important;
+    padding-top: 3.125rem !important;
   }
 
   .pt-lg-block {
     padding-top: 2.5rem !important;
+  }
+
+  .pt-lg-section {
+    padding-top: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .pe-lg-0 {
@@ -12308,11 +12572,15 @@ fieldset:disabled .btn {
   }
 
   .pe-lg-5 {
-    padding-inline-end: 3rem !important;
+    padding-inline-end: 3.125rem !important;
   }
 
   .pe-lg-block {
     padding-inline-end: 2.5rem !important;
+  }
+
+  .pe-lg-section {
+    padding-inline-end: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .pb-lg-0 {
@@ -12336,11 +12604,15 @@ fieldset:disabled .btn {
   }
 
   .pb-lg-5 {
-    padding-bottom: 3rem !important;
+    padding-bottom: 3.125rem !important;
   }
 
   .pb-lg-block {
     padding-bottom: 2.5rem !important;
+  }
+
+  .pb-lg-section {
+    padding-bottom: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .ps-lg-0 {
@@ -12364,11 +12636,15 @@ fieldset:disabled .btn {
   }
 
   .ps-lg-5 {
-    padding-inline-start: 3rem !important;
+    padding-inline-start: 3.125rem !important;
   }
 
   .ps-lg-block {
     padding-inline-start: 2.5rem !important;
+  }
+
+  .ps-lg-section {
+    padding-inline-start: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .gap-lg-0 {
@@ -12392,11 +12668,15 @@ fieldset:disabled .btn {
   }
 
   .gap-lg-5 {
-    gap: 3rem !important;
+    gap: 3.125rem !important;
   }
 
   .gap-lg-block {
     gap: 2.5rem !important;
+  }
+
+  .gap-lg-section {
+    gap: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .row-gap-lg-0 {
@@ -12420,11 +12700,15 @@ fieldset:disabled .btn {
   }
 
   .row-gap-lg-5 {
-    row-gap: 3rem !important;
+    row-gap: 3.125rem !important;
   }
 
   .row-gap-lg-block {
     row-gap: 2.5rem !important;
+  }
+
+  .row-gap-lg-section {
+    row-gap: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .column-gap-lg-0 {
@@ -12448,11 +12732,15 @@ fieldset:disabled .btn {
   }
 
   .column-gap-lg-5 {
-    column-gap: 3rem !important;
+    column-gap: 3.125rem !important;
   }
 
   .column-gap-lg-block {
     column-gap: 2.5rem !important;
+  }
+
+  .column-gap-lg-section {
+    column-gap: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .text-lg-start {
@@ -12738,11 +13026,15 @@ fieldset:disabled .btn {
   }
 
   .m-xl-5 {
-    margin: 3rem !important;
+    margin: 3.125rem !important;
   }
 
   .m-xl-block {
     margin: 2.5rem !important;
+  }
+
+  .m-xl-section {
+    margin: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .m-xl-auto {
@@ -12775,13 +13067,18 @@ fieldset:disabled .btn {
   }
 
   .mx-xl-5 {
-    margin-right: 3rem !important;
-    margin-left: 3rem !important;
+    margin-right: 3.125rem !important;
+    margin-left: 3.125rem !important;
   }
 
   .mx-xl-block {
     margin-right: 2.5rem !important;
     margin-left: 2.5rem !important;
+  }
+
+  .mx-xl-section {
+    margin-right: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
+    margin-left: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .mx-xl-auto {
@@ -12815,13 +13112,18 @@ fieldset:disabled .btn {
   }
 
   .my-xl-5 {
-    margin-top: 3rem !important;
-    margin-bottom: 3rem !important;
+    margin-top: 3.125rem !important;
+    margin-bottom: 3.125rem !important;
   }
 
   .my-xl-block {
     margin-top: 2.5rem !important;
     margin-bottom: 2.5rem !important;
+  }
+
+  .my-xl-section {
+    margin-top: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
+    margin-bottom: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .my-xl-auto {
@@ -12850,11 +13152,15 @@ fieldset:disabled .btn {
   }
 
   .mt-xl-5 {
-    margin-top: 3rem !important;
+    margin-top: 3.125rem !important;
   }
 
   .mt-xl-block {
     margin-top: 2.5rem !important;
+  }
+
+  .mt-xl-section {
+    margin-top: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .mt-xl-auto {
@@ -12882,11 +13188,15 @@ fieldset:disabled .btn {
   }
 
   .me-xl-5 {
-    margin-inline-end: 3rem !important;
+    margin-inline-end: 3.125rem !important;
   }
 
   .me-xl-block {
     margin-inline-end: 2.5rem !important;
+  }
+
+  .me-xl-section {
+    margin-inline-end: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .me-xl-auto {
@@ -12914,11 +13224,15 @@ fieldset:disabled .btn {
   }
 
   .mb-xl-5 {
-    margin-bottom: 3rem !important;
+    margin-bottom: 3.125rem !important;
   }
 
   .mb-xl-block {
     margin-bottom: 2.5rem !important;
+  }
+
+  .mb-xl-section {
+    margin-bottom: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .mb-xl-auto {
@@ -12946,11 +13260,15 @@ fieldset:disabled .btn {
   }
 
   .ms-xl-5 {
-    margin-inline-start: 3rem !important;
+    margin-inline-start: 3.125rem !important;
   }
 
   .ms-xl-block {
     margin-inline-start: 2.5rem !important;
+  }
+
+  .ms-xl-section {
+    margin-inline-start: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .ms-xl-auto {
@@ -12978,11 +13296,15 @@ fieldset:disabled .btn {
   }
 
   .p-xl-5 {
-    padding: 3rem !important;
+    padding: 3.125rem !important;
   }
 
   .p-xl-block {
     padding: 2.5rem !important;
+  }
+
+  .p-xl-section {
+    padding: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .px-xl-0 {
@@ -13011,13 +13333,18 @@ fieldset:disabled .btn {
   }
 
   .px-xl-5 {
-    padding-right: 3rem !important;
-    padding-left: 3rem !important;
+    padding-right: 3.125rem !important;
+    padding-left: 3.125rem !important;
   }
 
   .px-xl-block {
     padding-right: 2.5rem !important;
     padding-left: 2.5rem !important;
+  }
+
+  .px-xl-section {
+    padding-right: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
+    padding-left: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .py-xl-0 {
@@ -13046,13 +13373,18 @@ fieldset:disabled .btn {
   }
 
   .py-xl-5 {
-    padding-top: 3rem !important;
-    padding-bottom: 3rem !important;
+    padding-top: 3.125rem !important;
+    padding-bottom: 3.125rem !important;
   }
 
   .py-xl-block {
     padding-top: 2.5rem !important;
     padding-bottom: 2.5rem !important;
+  }
+
+  .py-xl-section {
+    padding-top: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
+    padding-bottom: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .pt-xl-0 {
@@ -13076,11 +13408,15 @@ fieldset:disabled .btn {
   }
 
   .pt-xl-5 {
-    padding-top: 3rem !important;
+    padding-top: 3.125rem !important;
   }
 
   .pt-xl-block {
     padding-top: 2.5rem !important;
+  }
+
+  .pt-xl-section {
+    padding-top: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .pe-xl-0 {
@@ -13104,11 +13440,15 @@ fieldset:disabled .btn {
   }
 
   .pe-xl-5 {
-    padding-inline-end: 3rem !important;
+    padding-inline-end: 3.125rem !important;
   }
 
   .pe-xl-block {
     padding-inline-end: 2.5rem !important;
+  }
+
+  .pe-xl-section {
+    padding-inline-end: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .pb-xl-0 {
@@ -13132,11 +13472,15 @@ fieldset:disabled .btn {
   }
 
   .pb-xl-5 {
-    padding-bottom: 3rem !important;
+    padding-bottom: 3.125rem !important;
   }
 
   .pb-xl-block {
     padding-bottom: 2.5rem !important;
+  }
+
+  .pb-xl-section {
+    padding-bottom: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .ps-xl-0 {
@@ -13160,11 +13504,15 @@ fieldset:disabled .btn {
   }
 
   .ps-xl-5 {
-    padding-inline-start: 3rem !important;
+    padding-inline-start: 3.125rem !important;
   }
 
   .ps-xl-block {
     padding-inline-start: 2.5rem !important;
+  }
+
+  .ps-xl-section {
+    padding-inline-start: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .gap-xl-0 {
@@ -13188,11 +13536,15 @@ fieldset:disabled .btn {
   }
 
   .gap-xl-5 {
-    gap: 3rem !important;
+    gap: 3.125rem !important;
   }
 
   .gap-xl-block {
     gap: 2.5rem !important;
+  }
+
+  .gap-xl-section {
+    gap: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .row-gap-xl-0 {
@@ -13216,11 +13568,15 @@ fieldset:disabled .btn {
   }
 
   .row-gap-xl-5 {
-    row-gap: 3rem !important;
+    row-gap: 3.125rem !important;
   }
 
   .row-gap-xl-block {
     row-gap: 2.5rem !important;
+  }
+
+  .row-gap-xl-section {
+    row-gap: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .column-gap-xl-0 {
@@ -13244,11 +13600,15 @@ fieldset:disabled .btn {
   }
 
   .column-gap-xl-5 {
-    column-gap: 3rem !important;
+    column-gap: 3.125rem !important;
   }
 
   .column-gap-xl-block {
     column-gap: 2.5rem !important;
+  }
+
+  .column-gap-xl-section {
+    column-gap: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .text-xl-start {
@@ -13534,11 +13894,15 @@ fieldset:disabled .btn {
   }
 
   .m-xxl-5 {
-    margin: 3rem !important;
+    margin: 3.125rem !important;
   }
 
   .m-xxl-block {
     margin: 2.5rem !important;
+  }
+
+  .m-xxl-section {
+    margin: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .m-xxl-auto {
@@ -13571,13 +13935,18 @@ fieldset:disabled .btn {
   }
 
   .mx-xxl-5 {
-    margin-right: 3rem !important;
-    margin-left: 3rem !important;
+    margin-right: 3.125rem !important;
+    margin-left: 3.125rem !important;
   }
 
   .mx-xxl-block {
     margin-right: 2.5rem !important;
     margin-left: 2.5rem !important;
+  }
+
+  .mx-xxl-section {
+    margin-right: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
+    margin-left: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .mx-xxl-auto {
@@ -13611,13 +13980,18 @@ fieldset:disabled .btn {
   }
 
   .my-xxl-5 {
-    margin-top: 3rem !important;
-    margin-bottom: 3rem !important;
+    margin-top: 3.125rem !important;
+    margin-bottom: 3.125rem !important;
   }
 
   .my-xxl-block {
     margin-top: 2.5rem !important;
     margin-bottom: 2.5rem !important;
+  }
+
+  .my-xxl-section {
+    margin-top: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
+    margin-bottom: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .my-xxl-auto {
@@ -13646,11 +14020,15 @@ fieldset:disabled .btn {
   }
 
   .mt-xxl-5 {
-    margin-top: 3rem !important;
+    margin-top: 3.125rem !important;
   }
 
   .mt-xxl-block {
     margin-top: 2.5rem !important;
+  }
+
+  .mt-xxl-section {
+    margin-top: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .mt-xxl-auto {
@@ -13678,11 +14056,15 @@ fieldset:disabled .btn {
   }
 
   .me-xxl-5 {
-    margin-inline-end: 3rem !important;
+    margin-inline-end: 3.125rem !important;
   }
 
   .me-xxl-block {
     margin-inline-end: 2.5rem !important;
+  }
+
+  .me-xxl-section {
+    margin-inline-end: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .me-xxl-auto {
@@ -13710,11 +14092,15 @@ fieldset:disabled .btn {
   }
 
   .mb-xxl-5 {
-    margin-bottom: 3rem !important;
+    margin-bottom: 3.125rem !important;
   }
 
   .mb-xxl-block {
     margin-bottom: 2.5rem !important;
+  }
+
+  .mb-xxl-section {
+    margin-bottom: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .mb-xxl-auto {
@@ -13742,11 +14128,15 @@ fieldset:disabled .btn {
   }
 
   .ms-xxl-5 {
-    margin-inline-start: 3rem !important;
+    margin-inline-start: 3.125rem !important;
   }
 
   .ms-xxl-block {
     margin-inline-start: 2.5rem !important;
+  }
+
+  .ms-xxl-section {
+    margin-inline-start: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .ms-xxl-auto {
@@ -13774,11 +14164,15 @@ fieldset:disabled .btn {
   }
 
   .p-xxl-5 {
-    padding: 3rem !important;
+    padding: 3.125rem !important;
   }
 
   .p-xxl-block {
     padding: 2.5rem !important;
+  }
+
+  .p-xxl-section {
+    padding: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .px-xxl-0 {
@@ -13807,13 +14201,18 @@ fieldset:disabled .btn {
   }
 
   .px-xxl-5 {
-    padding-right: 3rem !important;
-    padding-left: 3rem !important;
+    padding-right: 3.125rem !important;
+    padding-left: 3.125rem !important;
   }
 
   .px-xxl-block {
     padding-right: 2.5rem !important;
     padding-left: 2.5rem !important;
+  }
+
+  .px-xxl-section {
+    padding-right: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
+    padding-left: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .py-xxl-0 {
@@ -13842,13 +14241,18 @@ fieldset:disabled .btn {
   }
 
   .py-xxl-5 {
-    padding-top: 3rem !important;
-    padding-bottom: 3rem !important;
+    padding-top: 3.125rem !important;
+    padding-bottom: 3.125rem !important;
   }
 
   .py-xxl-block {
     padding-top: 2.5rem !important;
     padding-bottom: 2.5rem !important;
+  }
+
+  .py-xxl-section {
+    padding-top: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
+    padding-bottom: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .pt-xxl-0 {
@@ -13872,11 +14276,15 @@ fieldset:disabled .btn {
   }
 
   .pt-xxl-5 {
-    padding-top: 3rem !important;
+    padding-top: 3.125rem !important;
   }
 
   .pt-xxl-block {
     padding-top: 2.5rem !important;
+  }
+
+  .pt-xxl-section {
+    padding-top: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .pe-xxl-0 {
@@ -13900,11 +14308,15 @@ fieldset:disabled .btn {
   }
 
   .pe-xxl-5 {
-    padding-inline-end: 3rem !important;
+    padding-inline-end: 3.125rem !important;
   }
 
   .pe-xxl-block {
     padding-inline-end: 2.5rem !important;
+  }
+
+  .pe-xxl-section {
+    padding-inline-end: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .pb-xxl-0 {
@@ -13928,11 +14340,15 @@ fieldset:disabled .btn {
   }
 
   .pb-xxl-5 {
-    padding-bottom: 3rem !important;
+    padding-bottom: 3.125rem !important;
   }
 
   .pb-xxl-block {
     padding-bottom: 2.5rem !important;
+  }
+
+  .pb-xxl-section {
+    padding-bottom: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .ps-xxl-0 {
@@ -13956,11 +14372,15 @@ fieldset:disabled .btn {
   }
 
   .ps-xxl-5 {
-    padding-inline-start: 3rem !important;
+    padding-inline-start: 3.125rem !important;
   }
 
   .ps-xxl-block {
     padding-inline-start: 2.5rem !important;
+  }
+
+  .ps-xxl-section {
+    padding-inline-start: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .gap-xxl-0 {
@@ -13984,11 +14404,15 @@ fieldset:disabled .btn {
   }
 
   .gap-xxl-5 {
-    gap: 3rem !important;
+    gap: 3.125rem !important;
   }
 
   .gap-xxl-block {
     gap: 2.5rem !important;
+  }
+
+  .gap-xxl-section {
+    gap: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .row-gap-xxl-0 {
@@ -14012,11 +14436,15 @@ fieldset:disabled .btn {
   }
 
   .row-gap-xxl-5 {
-    row-gap: 3rem !important;
+    row-gap: 3.125rem !important;
   }
 
   .row-gap-xxl-block {
     row-gap: 2.5rem !important;
+  }
+
+  .row-gap-xxl-section {
+    row-gap: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .column-gap-xxl-0 {
@@ -14040,11 +14468,15 @@ fieldset:disabled .btn {
   }
 
   .column-gap-xxl-5 {
-    column-gap: 3rem !important;
+    column-gap: 3.125rem !important;
   }
 
   .column-gap-xxl-block {
     column-gap: 2.5rem !important;
+  }
+
+  .column-gap-xxl-section {
+    column-gap: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem) !important;
   }
 
   .text-xxl-start {

@@ -25,7 +25,7 @@
  *
  * Available properties:
  * - map_height: Height of the map canvas. (sm | md | lg) Defaults to `md`.
- * - corner_style: Bootstrap rounded utility for the map area. Defaults to `rounded-4`.
+ * - corner_style: Bootstrap rounded utility for the map area. Defaults to `rounded-5`.
  * - box_shadow: Bootstrap shadow utility. Defaults to `shadow-none`.
  * - background_color: Bootstrap background utility for the map area. (none
  *                      | bg-body-tertiary | bg-tertiary | bg-accent
@@ -55,7 +55,7 @@
 
 {# Variables: scalar props with schema defaults. #}
 {% set map_height = map_height|default('md') %}
-{% set corner_style = corner_style|default('rounded-4') %}
+{% set corner_style = corner_style|default('rounded-5') %}
 {% set box_shadow = box_shadow|default('shadow-none') %}
 {% set background_color = background_color|default('bg-body-tertiary') %}
 {% set background_color_class = (background_color != 'none') ? background_color : '' %}

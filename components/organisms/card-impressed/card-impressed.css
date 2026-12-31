@@ -33,11 +33,12 @@
 }
 
 .card-impressed--on-light-bg:hover .card-body :is(h1, h2, h3, h4, h5, h6) {
-  color: var(--bs-accent);
+  color: var(--bs-accent) !important;
 }
 
-.card-impressed--on-dark-bg:hover .card-body :is(h1, h2, h3, h4, h5, h6) {
-  color: var(--bs-primary);
+.card-impressed--on-dark-bg:hover .card-body :is(h1, h2, h3, h4, h5, h6),
+.card-impressed:hover .card-body :is(h1, h2, h3, h4, h5, h6).text-white {
+  color: var(--bs-primary) !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

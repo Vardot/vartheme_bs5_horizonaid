@@ -38,7 +38,7 @@
 {% set icon_path = base_path|default('/') ~ 'themes/contrib/vartheme_bs5_horizonaid/components/foundation/images/assets/icon-' %}
 
 {% set count = max(titles|length, texts|length) %}
-{% set attributes = attributes.addClass(['icon-cards', 'row', 'row-cols-1', 'row-cols-md-2', 'g-4']) %}
+{% set attributes = attributes.addClass(['icon-cards', 'row', 'row-cols-1', 'row-cols-md-2', 'gx-grid', 'gy-grid']) %}
 
 {# Print the HTML. #}
 {% if count %}
@@ -51,15 +51,16 @@
           padded: true,
           equal_height: true,
           icon_url: icon_path ~ look.icon ~ '.svg',
-          icon_classes: ['d-inline-flex', 'align-self-start', 'p-3', 'rounded-3', 'bg-' ~ look.color],
+          icon_classes: ['d-inline-flex', 'align-self-start', 'p-3', 'rounded-5', 'bg-' ~ look.color],
           title: titles[i]|default(''),
           text: texts[i]|default(''),
         } only %}
+          {% block icon %}
+            <span class="{{ icon_classes|join(' ') }}"><img src="{{ icon_url }}" alt="" width="32" height="24"></span>
+          {% endblock %}
           {% block content %}
-            <span class="{{ icon_classes|join(' ') }}"><img src="{{ icon_url }}" alt="" width="28" height="28"></span>
-            {{ include('vartheme_bs5_horizonaid:spacer', { size: 'py-5' }, with_context = false) }}
             {% if title %}
-              {{ include('vartheme_bs5_horizonaid:heading', { heading_text: title, level: 3, text_size: 'h4', attributes: create_attribute({ class: ['mb-2'] }) }, with_context = false) }}
+              {{ include('vartheme_bs5_horizonaid:heading', { heading_text: title, level: 3 }, with_context = false) }}
             {% endif %}
             {% if text %}
               {{ include('vartheme_bs5_horizonaid:text', { text: text }, with_context = false) }}

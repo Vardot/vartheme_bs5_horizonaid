@@ -44,23 +44,31 @@
       }
 
       @include media-breakpoint-up(lg) {
-        width: calc((100% - #{$spacer * 1.5 * 3}) / 4);
+        width: calc((100% - #{$spacer * 2 * 3}) / 4);
       }
+    }
+
+    @include media-breakpoint-up(lg) {
+      gap: $spacer * 2;
     }
   }
 
-  &__control {
-    // Matches the control icon artwork's own native 56x38 proportions
-    // (the pill outline is part of the SVG, not a CSS border).
-    --country-slider-control-width: #{$spacer * 3.5};
-    --country-slider-control-height: #{$spacer * 2.375};
-    --country-slider-arrow-nudge: #{$spacer * 0.1875};
+  &__description > :last-child {
+    margin-bottom: 0;
+  }
 
-    width: var(--country-slider-control-width);
-    height: var(--country-slider-control-height);
+  &__controls {
+    gap: 0.75rem;
+  }
+
+  &__control {
+    width: 3.5rem;
+    height: 2.375rem;
+    transition: width 0.15s ease;
 
     &:disabled {
-      opacity: 0.4;
+      width: 2.875rem;
+      opacity: 0.8;
     }
   }
 
@@ -83,16 +91,17 @@
   &__control[data-country-slider-prev]:not(:disabled):hover &__control-arrow,
   &__control[data-country-slider-prev]:not(:disabled):focus-visible
     &__control-arrow {
-    translate: calc(-1 * var(--country-slider-arrow-nudge));
+    translate: calc(-1 * 0.1875rem);
   }
 
   &__control[data-country-slider-next]:not(:disabled):hover &__control-arrow,
   &__control[data-country-slider-next]:not(:disabled):focus-visible
     &__control-arrow {
-    translate: var(--country-slider-arrow-nudge);
+    translate: 0.1875rem;
   }
 
   @media (prefers-reduced-motion: reduce) {
+    &__control,
     &__control-arrow {
       transition: none;
     }

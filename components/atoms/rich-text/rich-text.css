@@ -1,7 +1,3 @@
-[data-component-id$=":rich-text"] :is(h2, h3, h4) {
-  margin-bottom: 1rem;
-}
-
 [data-component-id$=":rich-text"] h2 {
   font-size: calc(1.3333333333rem + 0.2222222222vw);
 }

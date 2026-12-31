@@ -134,12 +134,14 @@ props:
       description: Shows ONLY the selected number of columns.
       enum:
         - '100'
+        - '83'
         - 50-50
         - 33-33-33
         - 75-25
         - 25-75
         - 67-33
         - 33-67
+        - 83-17
         - 60-40
         - 40-60
         - 50-25-25
@@ -152,12 +154,14 @@ props:
         - 50-50
       meta:enum:
         '100': 1 column (100%)
+        '83': 1 column (83%, centered)
         50-50: 2 columns (50% / 50%)
         33-33-33: 3 columns (33% / 33% / 33%)
         75-25: 2 columns (75% / 25%)
         25-75: 2 columns (25% / 75%)
         67-33: 2 columns (67% / 33%)
         33-67: 2 columns (33% / 67%)
+        83-17: 2 columns (83% / 17%)
         60-40: 2 columns (60% / 40%)
         40-60: 2 columns (40% / 60%)
         50-25-25: 3 columns (50% / 25% / 25%)
@@ -175,6 +179,7 @@ props:
         - gx-2 gy-2
         - gx-3 gy-3
         - gx-4 gy-4
+        - gx-grid gy-grid
         - gx-5 gy-5
       default: gx-3 gy-3
       examples:
@@ -185,6 +190,7 @@ props:
         gx-2 gy-2: Medium
         gx-3 gy-3: Large (recommended)
         gx-4 gy-4: Extra large
+        gx-grid gy-grid: Cards
         gx-5 gy-5: XX-Large
     padding_block_start:
       type: string
@@ -197,6 +203,7 @@ props:
         - pt-3
         - pt-4
         - pt-5
+        - pt-section
       default: pt-0
       examples:
         - pt-0
@@ -207,6 +214,7 @@ props:
         pt-3: Large
         pt-4: Extra large
         pt-5: XX-Large
+        pt-section: Band
     padding_block_end:
       type: string
       title: Padding bottom
@@ -218,6 +226,7 @@ props:
         - pb-3
         - pb-4
         - pb-5
+        - pb-section
       default: pb-0
       examples:
         - pb-0
@@ -228,6 +237,7 @@ props:
         pb-3: Large
         pb-4: Extra large
         pb-5: XX-Large
+        pb-section: Band
     padding_inline_start:
       type: string
       title: Padding start
@@ -281,6 +291,7 @@ props:
         - mt-3
         - mt-4
         - mt-5
+        - mt-section
       default: mt-0
       examples:
         - mt-0
@@ -291,6 +302,7 @@ props:
         mt-3: Large
         mt-4: Extra large
         mt-5: XX-Large
+        mt-section: Section
     margin_block_end:
       type: string
       title: Margin bottom
@@ -302,6 +314,7 @@ props:
         - mb-3
         - mb-4
         - mb-5
+        - mb-section
       default: mb-0
       examples:
         - mb-0
@@ -312,6 +325,7 @@ props:
         mb-3: Large
         mb-4: Extra large
         mb-5: XX-Large
+        mb-section: Section
     margin_inline_start:
       type: string
       title: Margin start
@@ -383,6 +397,7 @@ props:
         - rounded-2
         - rounded-3
         - rounded-4
+        - rounded-5
         - rounded-pill
       default: none
       examples:
@@ -395,6 +410,7 @@ props:
         rounded-2: Medium
         rounded-3: Large
         rounded-4: Extra Large
+        rounded-5: XX-Large (a box with its own padding)
         rounded-pill: Round
     border:
       type: string

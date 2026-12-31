@@ -28,7 +28,7 @@
 {% set background_color = background_color|default('bg-primary-subtle') %}
 {% set background_color_class = (background_color != 'none') ? background_color : '' %}
 {% set box_shadow = box_shadow|default('shadow-none') %}
-{% set corner_style = corner_style|default('rounded-4') %}
+{% set corner_style = corner_style|default('rounded-5') %}
 {% set link_url = link_url|default('')|trim %}
 {% set link_target_raw = link_target|default('default') %}
 {% set link_target = (link_target_raw == 'default') ? '_self' : link_target_raw %}
@@ -118,6 +118,7 @@
         }, with_context = false) }}
       </div>
     {% endif %}
+    {% block icon %}{% endblock %}
 
     {# Drag & drop content slot #}
     <div{{ content_wrap_attributes }}>
