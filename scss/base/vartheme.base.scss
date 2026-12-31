@@ -369,11 +369,17 @@ a {
 // (scss/theme/sticky-header.theme.scss), attached only when the theme setting
 // is enabled.
 .page > header[role='banner'] {
+  padding-block: 0.75rem;
   transition: box-shadow 0.3s ease-out;
+  border-bottom: var(--bs-border-width) solid var(--bs-secondary-bg-subtle);
   background-color: var(--bs-body-bg);
 
   .navbar {
     transition: height 0.3s ease-out;
+  }
+
+  @include media-breakpoint-up(lg) {
+    padding-block: 0.25rem;
   }
 }
 
@@ -385,6 +391,8 @@ a {
 @include media-breakpoint-down(lg) {
   .page > header[role='banner'] {
     .row {
+      --bs-gutter-y: 0;
+
       position: relative;
     }
 
@@ -412,9 +420,7 @@ a {
     // up with the brand.
     .navbar-toggler {
       position: absolute;
-      inset-block-start: calc(
-        var(--bs-gutter-y, 0) - var(--bs-navbar-toggler-padding-y)
-      );
+      inset-block-start: var(--bs-gutter-y, 0);
       inset-inline-end: calc(var(--bs-gutter-x, 1.5rem) * 0.5);
       z-index: 2;
       padding-inline: 0;
@@ -428,6 +434,13 @@ a {
   }
 }
 
+// A language switcher has its own line below the logo.
+@include media-breakpoint-down(md) {
+  .page > header[role='banner'] .row:has(.navbar-toggler) .block-language {
+    margin-block-start: 1rem;
+  }
+}
+
 // From md the menu column stands beside the brand, so a language switcher in it
 // ends before the search and menu buttons.
 @include media-breakpoint-between(md, lg) {
@@ -437,104 +450,83 @@ a {
 }
 
 // Header menu uses Bootstrap 5.3 navbar + navbar-expand-lg + navbar-toggler
-// (the wrapper lives in templates/menu/menu--main.html.twig). At lg+ the
-// items render inline horizontally; below lg they stack inside the
-// collapse panel and the hamburger toggles visibility — all handled by
-// stock Bootstrap classes rather than custom media queries.
+// (the wrapper lives in templates/menu/menu--main.html.twig).
 
-// The design draws the mobile menu control as a two-bar mark that swaps to a
-// close (X) mark while the panel is open (`9640-555`, Showing open=Menu).
-// Bootstrap's stock icon is a three-bar hamburger with no open state, so both
-// marks are drawn here, in the brand navy, at the design's 24px box.
-.page > header[role='banner'] .navbar-toggler-icon {
-  width: 1.5rem;
-  height: 1.5rem;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M4 9h16M4 15h16' stroke='%230D2C54' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
-  background-size: 1.5rem;
-}
+// The menu button: two lines, and a cross while the menu is open.
+.page > header[role='banner'] .navbar-toggler {
+  padding-block: 0;
 
-.page
-  > header[role='banner']
-  .navbar-toggler[aria-expanded='true']
   .navbar-toggler-icon {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M5 5 19 19M19 5 5 19' stroke='%230D2C54' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+    width: 1.5rem;
+    height: 1.5rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M4 9h16M4 15h16' stroke='%230D2C54' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-size: 1.5rem;
+  }
+
+  &[aria-expanded='true'] .navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M5 5 19 19M19 5 5 19' stroke='%230D2C54' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  }
 }
 
-// Default stacked gap inside the collapsed navbar (< lg).
+// The menu opened below lg.
 .page > header[role='banner'] .navbar-nav {
-  gap: 0.25rem;
+  padding: 4.25rem 1.25rem 0.75rem;
+  gap: 1.5rem;
 }
 
-// Below lg the design lays the menu out as its own panel under the header:
-// 2rem of side padding, 2.5rem top and bottom, and 1.5rem between links
-// (`9640-555`, Showing open=Menu). Bootstrap's collapse carries none of that.
-@include media-breakpoint-down(lg) {
-  .page > header[role='banner'] .navbar-collapse {
-    padding-inline: 2rem;
-    padding-block: 2.5rem;
-  }
-
-  .page > header[role='banner'] .navbar-nav {
-    gap: 1.5rem;
-  }
-}
-
-// At lg+ inline items sit 2.25rem apart, text to text.
 @include media-breakpoint-up(lg) {
   .page > header[role='banner'] .navbar-nav {
+    padding: 0;
     gap: $spacer * 2.25;
+  }
+
+  .page > header[role='banner'] .nav-item--cta {
+    margin-inline-start: $spacer * -0.5;
   }
 }
 
-// Header menu links: text keeps its colour in every state; a line marks
-// hover and focus (accent) and the current page (primary).
+// The line of a menu link stands below its text, not below the chevron.
+@mixin menu-link-line {
+  text-decoration-line: underline;
+  text-decoration-color: var(--bs-primary);
+  text-decoration-thickness: var(--bs-border-width);
+  text-underline-offset: 0.375em;
+}
+
 .page > header[role='banner'] .nav-link {
   position: relative;
-  padding: 0.625rem 0;
+  padding: 0;
   text-decoration: none;
   color: var(--bs-body-color);
   font-size: 1rem;
   font-weight: $font-weight-bold;
   line-height: 1.5;
-
-  &:hover,
-  &:focus,
-  &:active {
-    text-decoration: none;
-    color: var(--bs-body-color);
-  }
 }
 
-// Dropdown chevron inherits the link color.
-.page > header[role='banner'] .nav-link.dropdown-toggle::after {
-  vertical-align: 0.15em;
-  border-top-color: currentColor;
-}
-
-// Below lg the stacked links are single text lines, 1.5rem apart.
 @include media-breakpoint-down(lg) {
-  .page > header[role='banner'] .navbar-nav .nav-link:not(.nav-link--cta) {
-    padding-block: 0;
+  .page > header[role='banner'] .nav-item.active > .nav-link,
+  .page > header[role='banner'] .nav-link.is-active {
+    color: $subtle-text;
+  }
+
+  .page > header[role='banner'] .nav-item.active > .nav-link,
+  .page
+    > header[role='banner']
+    .nav-link:is(:hover, :focus-visible, .is-active) {
+    @include menu-link-line;
   }
 }
 
-// At lg+ the links are navy medium with the underline right under the text.
-// Uses ::before so it does not collide with Bootstrap's ::after chevron; the
-// Donate button keeps its own look.
+// From lg on, a line grows below the link: blue, and yellow on the current page.
 @include media-breakpoint-up(lg) {
-  .page > header[role='banner'] .nav-link:not(.nav-link--cta) {
+  .page > header[role='banner'] .nav-link {
+    padding-block: 0.5rem;
     color: var(--bs-secondary);
     font-weight: $font-weight-medium;
 
-    &:hover,
-    &:focus,
-    &:active {
-      color: var(--bs-secondary);
-    }
-
     &::before {
       position: absolute;
-      bottom: 0.625rem;
+      bottom: 0.5rem;
       left: 0;
       width: 100%;
       height: 0.09375rem;
@@ -542,20 +534,20 @@ a {
       transition: transform 0.25s ease-out;
       transform: scaleX(0);
       transform-origin: right;
-      border-radius: $border-radius-pill;
-      background: rgb(var(--bs-accent-rgb));
+      background: var(--bs-accent);
+    }
+
+    &.dropdown-toggle::before {
+      width: calc(100% - 1.25rem);
+    }
+
+    &:is(:hover, :focus-visible, .show, .is-active)::before {
+      transform: scaleX(1);
+      transform-origin: left;
     }
 
     &.is-active::before {
-      transform: scaleX(1);
       background: var(--bs-primary);
-    }
-
-    &:hover::before,
-    &:focus-visible::before {
-      transform: scaleX(1);
-      transform-origin: left;
-      background: rgb(var(--bs-accent-rgb));
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -564,55 +556,64 @@ a {
       }
     }
   }
+
+  .page > header[role='banner'] .nav-item.active > .nav-link::before {
+    transform: scaleX(1);
+    background: var(--bs-primary);
+  }
 }
 
-// Header dropdown panel for child menu links (desktop floating panel).
-.page > header[role='banner'] .dropdown-menu {
-  margin-top: 0.25rem;
-  padding: 0.5rem 0;
-  border: 0;
-  border-radius: 0.375rem;
-  background-color: var(--bs-body-bg);
-  box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.12);
+.page > header[role='banner'] .dropdown-toggle {
+  &::after {
+    @include chevron;
 
-  // Child menu link styling - matches the parent (bold, dark) with the same
-  // primary-blue hover treatment but no underline (panel rows already separate).
+    width: 1rem;
+    margin-inline-start: 0.25rem;
+    content: '\F282';
+    vertical-align: 0;
+    color: var(--bs-secondary);
+    border: 0;
+  }
+
+  &.show::after {
+    content: '\F286';
+  }
+}
+
+// The links below a menu link: a panel, and below lg a list in the open menu.
+.page > header[role='banner'] .navbar-nav .dropdown-menu {
+  --bs-dropdown-min-width: 16.25rem;
+  --bs-dropdown-padding-x: 1.5rem;
+  --bs-dropdown-padding-y: 1rem;
+  --bs-dropdown-spacer: 0.25rem;
+  --bs-dropdown-font-size: 1rem;
+  --bs-dropdown-bg: var(--bs-secondary-bg-subtle);
+  --bs-dropdown-border-width: 0;
+  --bs-dropdown-border-radius: 1.25rem;
+  --bs-dropdown-link-color: var(--bs-body-color);
+  --bs-dropdown-link-hover-color: var(--bs-body-color);
+  --bs-dropdown-link-hover-bg: transparent;
+  --bs-dropdown-link-active-color: #{$subtle-text};
+  --bs-dropdown-link-active-bg: transparent;
+  --bs-dropdown-item-padding-x: 0;
+  --bs-dropdown-item-padding-y: 0.5rem;
+
   .dropdown-item {
-    padding: 0.5rem 1.25rem;
-    color: var(--bs-body-color);
-    font-size: 0.9375rem;
-    font-weight: 700;
-    line-height: 1.4;
+    line-height: 1.5;
 
-    &:hover,
-    &:focus,
-    &.active,
-    &:active {
-      color: var(--bs-primary);
-      background-color: transparent;
+    &:is(:hover, :focus-visible, .active) {
+      @include menu-link-line;
     }
   }
-}
 
-// Below lg the dropdown-menu sits inside the collapsed navbar panel — reveal
-// its children inline (no second click required) and drop the panel chrome
-// so it reads as a nested sub-list.
-@include media-breakpoint-down(lg) {
-  .page > header[role='banner'] .dropdown-menu {
-    position: static;
-    display: block;
-    margin: 0 0 0 1rem;
-    padding: 0.25rem 0;
-    border: 0;
-    border-radius: 0;
-    background-color: transparent;
-    box-shadow: none;
-  }
+  @include media-breakpoint-down(lg) {
+    --bs-dropdown-padding-x: 0;
+    --bs-dropdown-padding-y: 0;
+    --bs-dropdown-bg: transparent;
+    --bs-dropdown-item-padding-y: 0.75rem;
 
-  .page > header[role='banner'] .dropdown-menu .dropdown-item {
-    padding: 0.25rem 0;
-    font-size: 0.9375rem;
-    font-weight: 400;
+    margin-block: 0.75rem -0.75rem;
+    margin-inline-start: 1rem;
   }
 }
 
