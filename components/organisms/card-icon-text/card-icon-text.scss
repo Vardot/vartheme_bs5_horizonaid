@@ -53,6 +53,14 @@
       transition: color var(--card-icon-text-duration-color) ease;
       color: var(--bs-secondary);
     }
+
+    .rich-text {
+      font-size: 1rem;
+
+      > :last-child {
+        margin-bottom: 0;
+      }
+    }
   }
 
   &:hover &__content :is(h1, h2, h3, h4, h5, h6) {

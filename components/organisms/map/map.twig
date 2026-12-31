@@ -120,7 +120,7 @@
 {% if not controls_attributes %}
   {% set controls_attributes = create_attribute() %}
 {% endif %}
-{% set controls_attributes = controls_attributes.addClass(['map__controls', 'd-flex', 'flex-column', 'gap-2']) %}
+{% set controls_attributes = controls_attributes.addClass(['map__controls', 'd-flex', 'flex-column']) %}
 
 {# Print the HTML. #}
 {% if has_content_slot %}

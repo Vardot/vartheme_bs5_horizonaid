@@ -34,6 +34,23 @@
   // icons out of the card instead of wrapping.
   &__content {
     min-width: 0;
+
+    > :is(h2, h3, h4, h5, h6) {
+      margin-bottom: 0.25rem;
+    }
+
+    > .rich-text {
+      font-size: 1rem;
+
+      > :last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  // In line with the name.
+  &__social {
+    margin-block-start: 0.5rem;
   }
 
   // --- Social links ------------------------------------------------------

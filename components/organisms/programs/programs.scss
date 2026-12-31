@@ -14,17 +14,26 @@
 
 .programs {
   &__nav {
+    --bs-nav-link-padding-y: 0.25rem;
+    --bs-nav-link-padding-x: 0.75rem;
+    --bs-nav-link-font-size: 1rem;
+    --bs-nav-link-font-weight: 700;
+
     position: static;
     margin-block-end: $spacer;
+    padding: $spacer * 0.75;
+    border-radius: $border-radius-xxl;
+    gap: $spacer * 0.75;
 
     // As wide as its tabs, up to the whole image. Centered by `mx-auto`.
     @include media-breakpoint-up(lg) {
       position: absolute;
       z-index: 1;
       width: fit-content;
+      border-radius: $border-radius-pill;
       inset-block-start: 0;
       inset-inline: 0;
-      margin-block: $spacer 0;
+      margin-block: ($spacer * 1.25) 0;
     }
   }
 }

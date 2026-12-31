@@ -1,3 +1,17 @@
+.card-text {
+  --bs-card-spacer-y: 1.5rem;
+  --bs-card-spacer-x: 1.5rem;
+}
+
+.card-text:has(form) {
+  --bs-card-spacer-y: 1.25rem;
+  --bs-card-spacer-x: 1.25rem;
+}
+
+.card-text .card-body > .rich-text:last-child > :last-child {
+  margin-bottom: 0;
+}
+
 .card-text .stretched-link {
   z-index: 99;
 }
@@ -17,4 +31,11 @@
   display: block;
   max-width: 100%;
   height: auto;
+}
+
+@media (min-width: 992px) {
+  .card-text {
+    --bs-card-spacer-y: 2.5rem;
+    --bs-card-spacer-x: 2.5rem;
+  }
 }

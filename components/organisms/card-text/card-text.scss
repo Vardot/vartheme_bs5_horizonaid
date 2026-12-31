@@ -1,6 +1,20 @@
 @import '../../defaults'; // Global component defaults.
 
 .card-text {
+  --bs-card-spacer-y: 1.5rem;
+  --bs-card-spacer-x: 1.5rem;
+
+  // The filters of a page.
+  &:has(form) {
+    --bs-card-spacer-y: 1.25rem;
+    --bs-card-spacer-x: 1.25rem;
+  }
+
+  // The text ends at the padding of the card.
+  .card-body > .rich-text:last-child > :last-child {
+    margin-bottom: 0;
+  }
+
   .stretched-link {
     z-index: 99;
   }
@@ -23,5 +37,10 @@
         height: auto;
       }
     }
+  }
+
+  @include media-breakpoint-up(lg) {
+    --bs-card-spacer-y: 2.5rem;
+    --bs-card-spacer-x: 2.5rem;
   }
 }
