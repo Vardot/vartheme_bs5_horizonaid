@@ -17,6 +17,7 @@ props:
         - "py-3"
         - "py-4"
         - "py-5"
+        - "pt-4"
       default: "py-3"
       examples:
         - "py-3"
@@ -27,3 +28,4 @@ props:
         py-3: "Medium"
         py-4: "Large"
         py-5: "Extra large"
+        pt-4: "Between a text and its button (1.5rem)"

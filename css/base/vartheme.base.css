@@ -343,6 +343,11 @@ a {
   }
 }
 
+.sdc-section__inner > .row > * > :is(h1, h2, h3, h4, h5, h6):last-child,
+.sdc-section__inner > .row > * > .rich-text:last-child > :last-child {
+  margin-bottom: 0;
+}
+
 .text-subtle-text {
   color: rgba(0, 29, 56, 0.7);
 }
