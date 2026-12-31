@@ -245,9 +245,9 @@ props:
         - rounded-3
         - rounded-4
         - rounded-pill
-      default: rounded-1
+      default: rounded-pill
       examples:
-        - rounded-1
+        - rounded-pill
       meta:enum:
         rounded: Default
         rounded-0: None

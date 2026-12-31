@@ -161,10 +161,10 @@ $info-border-subtle: #9eeaf9;
 
 // No Figma token for the generic border color; falls back to Bootstrap's own default.
 
-// Links — Figma's "primary" text sample is the tertiary blue, not the brand
-// gold, so point link color at $accent instead of the Bootstrap default ($primary).
-$link-color: $accent;
-$link-hover-color: #084298;
+// Links are navy with a line below, and blue without it on hover.
+$link-color: $secondary;
+$link-hover-color: $accent;
+$link-hover-decoration: none;
 
 // Text variables (Figma "Text Variables" section).
 $border-white: #fff;
@@ -188,7 +188,6 @@ $border-radius-xxl: 1.25rem; // rounded-5
 $breadcrumb-divider: '\F285';
 $breadcrumb-divider-flipped: '\F284';
 
-// Override border radius for buttons with no radius.
 // The design system's `--spacing/block` (40px) has no Bootstrap default step
 // (the scale jumps 24px -> 48px). This file is loaded BEFORE Bootstrap defines
 // `$spacers`, so the whole map is declared here — Bootstrap's own defaults plus
@@ -218,15 +217,15 @@ $gutters: (
   grid: 2rem,
 );
 
-// Buttons are pills, matching the design system's `--border-radius/button` (20px).
+// Buttons are pills with a bold text.
+$btn-padding-y: 0.625rem;
+$btn-padding-x: 1.5rem;
+$btn-font-size: 1rem;
 $btn-font-weight: 700;
+$btn-line-height: 1.35;
 $btn-border-radius: 1.25rem;
 $btn-border-radius-sm: 1.25rem;
 $btn-border-radius-lg: 1.25rem;
-
-// Override the color and decoration of links.
-$link-hover-color: #084298;
-$link-hover-decoration: none;
 
 // Override the default card variables.
 $card-title-spacer-y: 0.94rem;
