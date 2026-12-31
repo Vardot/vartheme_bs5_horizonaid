@@ -11,11 +11,11 @@ A feature section: a heading, a short list of links, and a CTA on the left; a ho
 - **No Bootstrap component fits a multi-item-visible slider** — only the single-slide-at-a-time [Carousel](https://getbootstrap.com/docs/5.3/components/carousel/). The scrolling track uses [CSS Scroll Snap](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll_snap), the same technique `organisms/country-slider` established
 - **`cards` is a Canvas slot (unlimited); the links are bounded flat props** — the cards need no fixed limit, so they use a slot like `organisms/country-slider` does. The links are a small, bounded list, so they're `link_1_*`..`link_4_*` scalar props instead — even a link (label + URL) isn't one of Canvas's "well-known" `$ref` shapes, so an array of link objects would hit the exact same picker-visibility problem a slot solves for the cards
 - **`card-impressed` has no built-in text truncation** — `impressed-card-slider.scss` clamps each card's dropped `<p>` content to 2 lines, scoped only to cards inside this slider's track; `card-impressed` itself is unchanged
-- **Each active link reuses `atoms/link`'s underline props** (the same pattern `card-country` uses for its "Learn more" link) — `link_N_active: true` shows the gold underline
-- **The CTA renders via `atoms/button`** (`variant: btn-accent`, `radius: rounded-pill`) instead of a link styled with button utility classes
+- **The links have the look of a link button**: `link_N_active: true` shows the line below a link all the time, not on hover only
+- **The CTA renders via `atoms/button`** (yellow, on dark backgrounds blue, `radius: rounded-pill`) instead of a link styled with button utility classes
 - **`background_color` shares its full palette with `atoms/section`** — dark-enough options automatically flip the heading/links/placeholder text to white; every other option keeps dark text
-- **`padding_block_start`/`padding_block_end` mirror `atoms/section`'s spacing props** (`pt-0`..`pt-5` / `pb-0`..`pb-5`), both defaulting to `5` to preserve the section's original vertical rhythm
-- **The prev/next icons are custom SVG artwork** (pill outline + arrow baked into one graphic, colored via `currentColor`) — on hover/focus, only the arrow nudges a little further in the direction it points, not the pill outline
+- **`padding_block_start`/`padding_block_end` mirror `atoms/section`'s spacing props** (`pt-0`..`pt-5`, `pt-section` / `pb-0`..`pb-5`, `pb-section`), both with the padding of a band by default
+- **The prev/next buttons are pills with an arrow** in the color of their text: on hover and focus only the arrow moves a little in its direction
 
 > ### Bootstrap / other references
 > - [Buttons](https://getbootstrap.com/docs/5.3/components/buttons/)

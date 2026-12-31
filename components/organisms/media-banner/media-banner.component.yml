@@ -41,7 +41,7 @@ props:
         rounded-3: Medium (0.75rem)
         rounded-4: Large (1rem)
         rounded-hero: Default (1.25rem)
-        rounded-5: Extra large (1.5rem)
+        rounded-5: Extra large (1.25rem)
         rounded-pill: Pill
     content_bg:
       type: string

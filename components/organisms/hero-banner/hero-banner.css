@@ -1,84 +1,82 @@
-.hero-banner {
-  --hero-banner-content-padding: 2.5rem;
-  --hero-banner-content-radius: 1.25rem;
-  --hero-banner-content-offset-end: 8.125rem;
-  --hero-banner-content-top-gap: 15.6rem;
-  --hero-banner-content-min-height: 18rem;
-}
-
 .hero-banner__media {
+  height: 25rem;
+}
+
+.hero-banner__media :is(figure, .drimage, picture, img) {
   width: 100%;
+  height: 100%;
 }
 
-.hero-banner__media img,
-.hero-banner__media picture img {
+.hero-banner__media img {
   object-fit: cover;
-  object-position: center;
-}
-
-.hero-banner__media--radius-hero {
-  --hero-banner-image-radius: 1.25rem;
-}
-
-.hero-banner__media--radius-hero img,
-.hero-banner__media--radius-hero picture img {
-  border-radius: var(--hero-banner-image-radius);
-}
-
-@media (min-width: 992px) {
-  .hero-banner__media {
-    position: relative;
-    grid-row: 1/-1;
-    grid-column: 1;
-  }
-
-  .hero-banner__media figure {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    margin: 0;
-    inset: 0;
-  }
-
-  .hero-banner__media figure picture {
-    display: block;
-    height: 100%;
-  }
-
-  .hero-banner__media img,
-  .hero-banner__media picture img {
-    width: 100%;
-    height: 100%;
-  }
 }
 
 .hero-banner__content {
   position: relative;
-  z-index: 1;
-  width: calc(100% - 2rem);
-  margin-block-start: -2rem;
-  padding: var(--hero-banner-content-padding);
-  border-radius: var(--hero-banner-content-radius) var(--hero-banner-content-radius) 0 0;
-  margin-inline: auto;
+  margin-block-start: -5rem;
+  padding: 1.25rem;
+  border-radius: 1.25rem 1.25rem 0 0;
 }
 
-@media (min-width: 992px) {
-  .hero-banner__content {
-    z-index: 2;
-    grid-row: 2;
-    grid-column: 1;
-    justify-self: end;
-    width: auto;
-    max-width: 28rem;
-    margin: 0;
-    margin-inline-end: var(--hero-banner-content-offset-end);
-  }
+.hero-banner__content h1 {
+  margin-bottom: 0.75rem;
+  font-size: 2.625rem;
+}
+
+.hero-banner__content > .btn {
+  margin-block-start: -0.5rem;
 }
 
 @media (min-width: 992px) {
   .hero-banner {
-    display: grid;
-    grid-template-rows: var(--hero-banner-content-top-gap) minmax(var(--hero-banner-content-min-height), auto);
-    grid-template-columns: 1fr;
+    display: flex;
+    align-items: flex-end;
+    min-height: 37.5rem;
+    padding-block-start: 5rem;
+  }
+
+  .hero-banner:not(.row *) {
+    --hero-banner-width: calc(100vw - var(--drupal-displace-offset-left, 0rem) - var(--drupal-displace-offset-right, 0rem) - 2.5rem);
+
+    width: var(--hero-banner-width);
+    margin-inline: calc((100% - var(--hero-banner-width)) / 2);
+  }
+
+  .hero-banner__media {
+    position: absolute;
+    height: auto;
+    inset: 0;
+  }
+
+  .hero-banner__media--rounded {
+    border-radius: 1.25rem;
+  }
+
+  .hero-banner__content {
+    width: 28.5rem;
+    margin-block-start: 0;
+    padding: 2.5rem;
+    margin-inline: auto max(2.5rem, (100% - var(--hero-banner-container, 100%)) / 2 + 0.75rem);
+  }
+
+  .hero-banner__content h1 {
+    margin-bottom: 1rem;
+    font-size: 3.375rem;
+  }
+
+  .hero-banner__content > .btn {
+    margin-block-start: 0.5rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .hero-banner {
+    --hero-banner-container: 1140px;
+  }
+}
+
+@media (min-width: 1400px) {
+  .hero-banner {
+    --hero-banner-container: 1320px;
   }
 }

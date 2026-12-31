@@ -53,13 +53,11 @@
   {% set content_color = content_bg in dark_backgrounds ? 'text-white' : 'text-dark' %}
 {% endif %}
 
-{# Logic: image radius. `rounded-hero` is this component's own 1.25rem
- # preset (see hero-banner.scss) applied via a BEM modifier. Image has no
- # `rounded-5`, so the media wrapper gets it. Every other value is a stock
- # Bootstrap utility passed straight to atoms/image.
+{# Logic: image radius. The media wrapper gets the ones that Image does not
+ # have. `rounded-hero` has square corners on phones (see hero-banner.scss).
  #}
-{% set is_custom_radius = image_radius == 'rounded-hero' %}
-{% set wrapper_radius_classes = is_custom_radius ? ['hero-banner__media--radius-hero'] : (image_radius == 'rounded-5' ? ['rounded-5'] : []) %}
+{% set wrapper_radius_map = { 'rounded-hero': 'hero-banner__media--rounded', 'rounded-5': 'rounded-5' } %}
+{% set wrapper_radius_classes = wrapper_radius_map[image_radius] is defined ? [wrapper_radius_map[image_radius]] : [] %}
 {% set atom_image_rounded = wrapper_radius_classes ? 'none' : image_radius %}
 
 {# Logic: slot content. #}
@@ -67,7 +65,7 @@
 {% set content_slot = content_slot|trim %}
 
 {# Logic: root / media / content classes. #}
-{% set media_classes = ['hero-banner__media', 'position-relative', 'overflow-hidden']|merge(wrapper_radius_classes) %}
+{% set media_classes = ['hero-banner__media', 'overflow-hidden']|merge(wrapper_radius_classes) %}
 {% set content_classes = ['hero-banner__content', content_bg, content_color] %}
 
 {% set attributes = attributes.addClass(['hero-banner', 'position-relative']) %}

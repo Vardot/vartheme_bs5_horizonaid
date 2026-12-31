@@ -101,9 +101,10 @@ props:
         - pt-3
         - pt-4
         - pt-5
-      default: pt-5
+        - pt-section
+      default: pt-section
       examples:
-        - pt-5
+        - pt-section
       meta:enum:
         pt-0: None
         pt-1: Small
@@ -111,6 +112,7 @@ props:
         pt-3: Large
         pt-4: Extra large
         pt-5: XX-Large
+        pt-section: Band
     padding_block_end:
       type: string
       title: Padding bottom
@@ -122,9 +124,10 @@ props:
         - pb-3
         - pb-4
         - pb-5
-      default: pb-5
+        - pb-section
+      default: pb-section
       examples:
-        - pb-5
+        - pb-section
       meta:enum:
         pb-0: None
         pb-1: Small
@@ -132,6 +135,7 @@ props:
         pb-3: Large
         pb-4: Extra large
         pb-5: XX-Large
+        pb-section: Band
     heading_text:
       type: string
       title: Heading text

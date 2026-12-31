@@ -87,12 +87,14 @@ When `aos_animation` is not `none`, the attributes `data-aos`, `data-aos-duratio
 | Value | Output |
 |---|---|
 | `100` | 1 column |
+| `83` | 1 column, 10 of 12, centered |
 | `50-50` | 2 equal columns |
 | `33-33-33` | 3 equal columns |
 | `75-25` | 2 columns, wide left |
 | `25-75` | 2 columns, wide right |
 | `67-33` | 2 columns, 8/4 split |
 | `33-67` | 2 columns, 4/8 split |
+| `83-17` | 2 columns, 10/2 split |
 | `60-40` | 2 columns, 7/5 split |
 | `40-60` | 2 columns, 5/7 split |
 | `50-25-25` | 3 columns |

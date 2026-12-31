@@ -61,9 +61,9 @@ props:
       type: string
       title: Border radius
       description: Bootstrap rounded utility applied to the card.
-      default: rounded-4
+      default: rounded-5
       examples:
-        - rounded-4
+        - rounded-5
       enum:
         - rounded-0
         - rounded-1
