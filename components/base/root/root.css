@@ -92,11 +92,11 @@
     --bs-tertiary-bg: #212529;
     --bs-tertiary-bg-rgb: 33, 37, 41;
     --bs-heading-color: #0d2c54;
-    --bs-link-color: #0073e6;
-    --bs-link-color-rgb: 0, 115, 230;
+    --bs-link-color: #0d2c54;
+    --bs-link-color-rgb: 13, 44, 84;
     --bs-link-decoration: underline;
-    --bs-link-hover-color: #084298;
-    --bs-link-hover-color-rgb: 8, 66, 152;
+    --bs-link-hover-color: #0073e6;
+    --bs-link-hover-color-rgb: 0, 115, 230;
     --bs-link-hover-decoration: none;
     --bs-code-color: #d63384;
     --bs-highlight-color: #212529;
