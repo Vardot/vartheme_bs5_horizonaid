@@ -38,6 +38,7 @@ props:
         - bg-body-tertiary
         - bg-tertiary
         - bg-accent
+        - bg-accent-subtle
         - bg-primary
         - bg-primary-subtle
         - bg-secondary
@@ -67,6 +68,7 @@ props:
         bg-body-tertiary: Body tertiary
         bg-tertiary: Tertiary
         bg-accent: Accent
+        bg-accent-subtle: Accent subtle
         bg-primary: Primary
         bg-primary-subtle: Primary subtle
         bg-secondary: Secondary

@@ -936,6 +936,16 @@ progress {
   --bs-gutter-y: 2rem;
 }
 
+.g-section,
+.gx-section {
+  --bs-gutter-x: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem);
+}
+
+.g-section,
+.gy-section {
+  --bs-gutter-y: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem);
+}
+
 @media (min-width: 576px) {
   .col-sm {
     flex: 1 0 0;
@@ -1167,6 +1177,16 @@ progress {
   .g-sm-grid,
   .gy-sm-grid {
     --bs-gutter-y: 2rem;
+  }
+
+  .g-sm-section,
+  .gx-sm-section {
+    --bs-gutter-x: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem);
+  }
+
+  .g-sm-section,
+  .gy-sm-section {
+    --bs-gutter-y: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem);
   }
 }
 
@@ -1402,6 +1422,16 @@ progress {
   .gy-md-grid {
     --bs-gutter-y: 2rem;
   }
+
+  .g-md-section,
+  .gx-md-section {
+    --bs-gutter-x: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem);
+  }
+
+  .g-md-section,
+  .gy-md-section {
+    --bs-gutter-y: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem);
+  }
 }
 
 @media (min-width: 992px) {
@@ -1635,6 +1665,16 @@ progress {
   .g-lg-grid,
   .gy-lg-grid {
     --bs-gutter-y: 2rem;
+  }
+
+  .g-lg-section,
+  .gx-lg-section {
+    --bs-gutter-x: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem);
+  }
+
+  .g-lg-section,
+  .gy-lg-section {
+    --bs-gutter-y: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem);
   }
 }
 
@@ -1870,6 +1910,16 @@ progress {
   .gy-xl-grid {
     --bs-gutter-y: 2rem;
   }
+
+  .g-xl-section,
+  .gx-xl-section {
+    --bs-gutter-x: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem);
+  }
+
+  .g-xl-section,
+  .gy-xl-section {
+    --bs-gutter-y: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem);
+  }
 }
 
 @media (min-width: 1400px) {
@@ -2103,6 +2153,16 @@ progress {
   .g-xxl-grid,
   .gy-xxl-grid {
     --bs-gutter-y: 2rem;
+  }
+
+  .g-xxl-section,
+  .gx-xxl-section {
+    --bs-gutter-x: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem);
+  }
+
+  .g-xxl-section,
+  .gy-xxl-section {
+    --bs-gutter-y: clamp(3.75rem, 2.1875rem + 6.6667vw, 6.25rem);
   }
 }
 
