@@ -17,6 +17,13 @@
   margin-bottom: 0;
 }
 
+.card-impressed--linked .card-body > :is(.rich-text, p) {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
 .card-impressed .card-img img {
   transition: transform var(--card-impressed-img-duration) var(--card-impressed-easing);
   transform: scale(1);

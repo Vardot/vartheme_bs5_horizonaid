@@ -31,6 +31,16 @@
     margin-bottom: $spacer;
   }
 
+  .media--type-image {
+    &:not(:first-child, .align-left, .align-right) {
+      margin-top: $spacer * 2.5;
+    }
+
+    img {
+      border-radius: $border-radius-xxl;
+    }
+  }
+
   @include media-breakpoint-down(md) {
     h2 {
       font-size: $h3-font-size-phone;

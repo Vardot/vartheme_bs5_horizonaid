@@ -231,6 +231,11 @@
         fill: transparent;
       }
 
+      // Without its box, this glyph is smaller than the others.
+      &:has(rect) {
+        transform: scale(1.4);
+      }
+
       path {
         fill: var(--webshare-icon-color);
       }
@@ -302,6 +307,11 @@
     float: inline-end;
     margin-block-end: $spacer;
     margin-inline-start: var(--webshare-rail-gap);
+
+    // The links stand in the middle below the title.
+    &.webshare--vertical .webshare__list {
+      align-items: center;
+    }
   }
 }
 

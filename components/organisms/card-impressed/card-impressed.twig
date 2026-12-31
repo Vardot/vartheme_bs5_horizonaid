@@ -94,7 +94,7 @@
   (has_frame ? corner_style : ''),
   (card_border ? 'border' : 'border-0'),
   box_shadow,
-  (use_stretched_link ? 'position-relative' : ''),
+  (use_stretched_link ? 'card-impressed--linked' : ''),
   (equal_height ? 'h-100' : ''),
   (is_dark_background ? 'card-impressed--on-dark-bg' : 'card-impressed--on-light-bg'),
 ]|merge(media_position_classes)|filter(v => v is not empty)) %}
@@ -112,7 +112,7 @@
   'd-flex',
   'flex-column',
   'gap-3',
-  (padded ? 'p-4' : 'py-3 px-0'),
+  (padded ? 'p-4' : 'pt-3 px-0 pb-0'),
 ]|filter(v => v is not empty)) %}
 
 {% set overlay_slot_attributes = create_attribute().addClass([
