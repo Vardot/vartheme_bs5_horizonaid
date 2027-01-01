@@ -723,6 +723,12 @@ footer.footer > div {
   }
 }
 
+@media (min-width: 768px) {
+  footer.footer .bg-edge2edge > .position-relative {
+    padding-inline: 2.25rem;
+  }
+}
+
 footer.footer .container > .sdc-section__inner > .row:first-child {
   padding-block-start: 0.75rem;
 }
