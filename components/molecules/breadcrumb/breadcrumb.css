@@ -92,13 +92,24 @@
   padding-inline-start: var(--bs-breadcrumb-item-padding-x);
 }
 
-:is([data-bs-theme="dark"], .bg-dark, .text-bg-dark) .breadcrumb {
+:is([data-bs-theme="dark"], .bg-dark, .bg-black, .text-bg-dark) .breadcrumb {
   --bs-breadcrumb-divider-color: var(--bs-light);
 
   color: rgba(var(--bs-light-rgb), 0.7);
 }
 
-:is([data-bs-theme="dark"], .bg-dark, .text-bg-dark) .breadcrumb a:hover,
-:is([data-bs-theme="dark"], .bg-dark, .text-bg-dark) .breadcrumb a:focus {
+:is([data-bs-theme="dark"], .bg-dark, .bg-black, .text-bg-dark) .breadcrumb a:hover,
+:is([data-bs-theme="dark"], .bg-dark, .bg-black, .text-bg-dark) .breadcrumb a:focus {
   color: var(--bs-white);
+}
+
+.text-white:not(.bg-dark, .bg-black) .breadcrumb {
+  --bs-breadcrumb-divider-color: currentColor;
+
+  color: var(--bs-white);
+}
+
+.text-white:not(.bg-dark, .bg-black) .breadcrumb a:hover,
+.text-white:not(.bg-dark, .bg-black) .breadcrumb a:focus {
+  color: inherit;
 }
