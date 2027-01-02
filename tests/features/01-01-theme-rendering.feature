@@ -54,3 +54,16 @@ Feature: Horizon Aid theme - The site renders through the theme without errors
       And I wait until the page is loaded
      Then "i.bi" should be attached
       And "i.bi:not([aria-hidden='true'], [aria-hidden='true'] *)" should have a count of 0
+
+  @check @theme
+  Scenario: The keyboard opens and closes a card of the map
+    Given I am an anonymous user
+     When I go to "/countries"
+      And I wait until the page is loaded
+     Then ".map path[data-iso-a2='KE']" should be attached within 10 seconds
+     When I press the key "Enter" on the element ".map path[data-iso-a2='KE']"
+     Then ".map-info-card[data-country-code='KE']" should be visible
+      And the focused element should match ".map-info-card__close"
+     When I press the key "Escape"
+     Then ".map-info-card[data-country-code='KE']" should be hidden
+      And the focused element should match ".map path[data-iso-a2='KE']"

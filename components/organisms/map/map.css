@@ -32,7 +32,11 @@
   height: 100%;
   cursor: grab;
   inset: 0;
-  touch-action: none;
+  touch-action: pan-y pinch-zoom;
+}
+
+.map__canvas--zoomed {
+  touch-action: pinch-zoom;
 }
 
 .map__canvas--dragging {

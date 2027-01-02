@@ -10,6 +10,7 @@ use Drupal\Core\Render\Element;
 use Drupal\Core\Session\AccountInterface;
 use Drupal\Core\Site\Settings;
 use Drupal\Core\Url;
+use Drupal\vartheme_bs5_horizonaid\EmptyParts;
 
 /**
  * Implements hook_theme().
@@ -26,6 +27,19 @@ function vartheme_bs5_horizonaid_theme($existing, $type, $theme, $path) {
       ],
     ],
   ];
+}
+
+/**
+ * Implements hook_element_info_alter().
+ */
+function vartheme_bs5_horizonaid_element_info_alter(array &$info) {
+  // The element around every component that Drupal Canvas renders.
+  if (isset($info['component_container'])) {
+    $info['component_container']['#pre_render'] = [
+      [EmptyParts::class, 'preRender'],
+      ...$info['component_container']['#pre_render'],
+    ];
+  }
 }
 
 /**

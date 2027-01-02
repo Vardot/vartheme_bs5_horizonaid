@@ -31,6 +31,12 @@
  * otherwise follow on pointer-up, so panning across a highlighted country
  * never accidentally opens its popup.
  *
+ * Touch: at the first zoom level a vertical swipe scrolls the page; zoomed in,
+ * the finger moves the map in every direction (see map.scss).
+ *
+ * Keyboard: Enter or Space opens the card and moves the focus into it, Escape
+ * or its close button gives the focus back to the country.
+ *
  * The GeoJSON URL comes from drupalSettings
  * (varthemeBs5HorizonaidMap.geojsonUrl), computed server-side in
  * vartheme_bs5_horizonaid_page_attachments_alter() — not from a data
@@ -157,15 +163,15 @@
             pathEl.setAttribute('tabindex', '0');
             pathEl.setAttribute('role', 'button');
             // The heading of the card is in the language of the page.
-            const heading = countriesByCode
-              .get(code)
-              .querySelector('.map-info-card__heading');
-            pathEl.setAttribute(
-              'aria-label',
+            const card = countriesByCode.get(code);
+            const heading = card.querySelector('.map-info-card__heading');
+            const name =
               (heading && heading.textContent.trim()) ||
-                (feature.properties && feature.properties.name) ||
-                code,
-            );
+              (feature.properties && feature.properties.name) ||
+              code;
+            pathEl.setAttribute('aria-label', name);
+            card.setAttribute('role', 'dialog');
+            card.setAttribute('aria-label', name);
           }
           group.appendChild(pathEl);
         });
@@ -181,8 +187,11 @@
             'transform',
             `translate(${panX + cx}, ${panY + cy}) scale(${scale}) translate(${-cx}, ${-cy})`,
           );
+          canvas.classList.toggle('map__canvas--zoomed', scale > MIN_SCALE);
         }
         applyTransform();
+
+        let selectedPath = null;
 
         const selectCountry = (pathEl) => {
           if (!popup) {
@@ -195,6 +204,17 @@
           }
           hideAllCards(countriesByCode);
           showCard(mapRoot, popup, card, group, pathEl);
+          selectedPath = pathEl;
+          pathEl.focus({ preventScroll: true });
+        };
+
+        const closeCard = () => {
+          hideAllCards(countriesByCode);
+          popup.classList.remove('map__popup--positioned');
+          if (selectedPath) {
+            selectedPath.focus({ preventScroll: true });
+            selectedPath = null;
+          }
         };
 
         // --- Drag-to-pan ---------------------------------------------------
@@ -258,8 +278,12 @@
           pointerDownCountryPath = null;
         });
 
+        // The browser took the gesture over, to scroll the page for example.
         canvas.addEventListener('pointercancel', () => {
           isDragging = false;
+          panX = dragStartPanX;
+          panY = dragStartPanY;
+          applyTransform();
           canvas.classList.remove('map__canvas--dragging');
           pointerDownCountryPath = null;
         });
@@ -278,6 +302,18 @@
             if (pathEl) {
               event.preventDefault();
               selectCountry(pathEl);
+              const closeButton = popup.querySelector(
+                '.map-info-card:not([hidden]) .map-info-card__close',
+              );
+              if (closeButton) {
+                closeButton.focus();
+              }
+            }
+          });
+
+          mapRoot.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && selectedPath) {
+              closeCard();
             }
           });
 
@@ -285,9 +321,7 @@
             card.hidden = true;
             const closeButton = card.querySelector('.map-info-card__close');
             if (closeButton) {
-              closeButton.addEventListener('click', () => {
-                popup.classList.remove('map__popup--positioned');
-              });
+              closeButton.addEventListener('click', closeCard);
             }
           });
         }
@@ -309,8 +343,8 @@
                 panY = 0;
                 applyTransform();
                 if (popup) {
-                  hideAllCards(countriesByCode);
-                  popup.classList.remove('map__popup--positioned');
+                  selectedPath = null;
+                  closeCard();
                 }
               }
             });

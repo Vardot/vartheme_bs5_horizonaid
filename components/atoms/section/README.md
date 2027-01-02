@@ -183,6 +183,7 @@ When `aos_animation` is not `none`, the attributes `data-aos`, `data-aos-duratio
 
 - Only the selected number of column slots are rendered for the chosen preset.
 - Empty column slots are skipped.
+- In a content template of Drupal Canvas, a part without content is left out together with its heading, box and section (`src/EmptyParts.php`). The editor still shows it.
 - `text_color: auto` switches to `text-white` for dark backgrounds: `bg-primary`, `bg-secondary`, `bg-success`, `bg-danger`, `bg-dark`, `bg-black`.
 - For 5- and 6-column layouts, the component uses responsive `row-cols-*` classes.
 - Boolean props (`bg_edge2edge`, `section_header`, `section_footer`, `aos_once`) rely on Drupal SDC schema validation, which delivers real booleans; the template only applies a presence fallback to the schema default.
