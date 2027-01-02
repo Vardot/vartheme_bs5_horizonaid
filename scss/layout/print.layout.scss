@@ -31,6 +31,11 @@
     height: auto !important;
   }
 
+  // What opens with a click on the screen is open on paper.
+  .accordion-block__body-wrapper {
+    grid-template-rows: 1fr !important;
+  }
+
   // White pictures: the logo of the footer and the icons on a color.
   .footer img,
   [class*='bg-'] > img {

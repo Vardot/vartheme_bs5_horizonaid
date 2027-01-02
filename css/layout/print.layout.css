@@ -24,6 +24,10 @@
     height: auto !important;
   }
 
+  .accordion-block__body-wrapper {
+    grid-template-rows: 1fr !important;
+  }
+
   .footer img,
   [class*="bg-"] > img {
     filter: brightness(0);
