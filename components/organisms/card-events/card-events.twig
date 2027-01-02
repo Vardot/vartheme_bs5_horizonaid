@@ -70,8 +70,11 @@
   {% if time is empty %}
     {% set time_start = date_start_timestamp|format_date('custom', 'G:i') %}
     {% set time_end = date_end_timestamp ? date_end_timestamp|format_date('custom', 'G:i') : '' %}
-    {# A time zone such as +03 reads from left to right in every language. #}
-    {% set time %}{{ time_start }}{{ time_end ? ' - ' ~ time_end }} <bdi>{{ date_start_timestamp|format_date('custom', 'T') }}</bdi>{% endset %}
+    {# A whole day, from 0:00 to 23:59, has no time to show. #}
+    {% if time_start != '0:00' or time_end not in ['', '0:00', '23:59'] %}
+      {# A time zone such as +03 reads from left to right in every language. #}
+      {% set time %}{{ time_start }}{{ time_end ? ' - ' ~ time_end }} <bdi>{{ date_start_timestamp|format_date('custom', 'T') }}</bdi>{% endset %}
+    {% endif %}
   {% endif %}
 {% endif %}
 

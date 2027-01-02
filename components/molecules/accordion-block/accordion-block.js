@@ -4,11 +4,11 @@
  *
  * Replaces Bootstrap's Collapse plugin: expand/collapse is a single class
  * toggle (`is-expanded`) so the CSS grid-template-rows height animation in
- * accordion-block.scss can run without JS measuring pixel heights. When a
- * header's `data-accordion-parent` points at an ancestor id and
- * `data-accordion-allow-multiple` is not "true", opening the item collapses
- * its open siblings within that same ancestor (single-open-at-a-time
- * grouping, mirroring the old data-bs-parent behavior).
+ * accordion-block.scss can run without JS measuring pixel heights. Opening an
+ * item collapses the other open items of its group: the ancestor with the id in
+ * the header's `data-accordion-parent`, or else the accordion container with
+ * `data-accordion-single`. Items whose `data-accordion-allow-multiple` is "true"
+ * are left alone.
  */
 
 ((Drupal, once) => {
@@ -21,15 +21,12 @@
     }
   }
 
-  function collapseGroupSiblings(item, groupId) {
-    const group = document.getElementById(groupId);
-    if (!group) {
-      return;
-    }
+  function collapseGroupSiblings(item, group) {
     group
       .querySelectorAll('.accordion-block.is-expanded')
       .forEach((sibling) => {
-        if (sibling === item) {
+        // An accordion inside an item stays as it is.
+        if (sibling.contains(item) || item.contains(sibling)) {
           return;
         }
         const siblingHeader = sibling.querySelector('.accordion-block__header');
@@ -59,10 +56,14 @@
           const nowExpanded = !item.classList.contains('is-expanded');
           if (nowExpanded) {
             const groupId = header.getAttribute('data-accordion-parent');
+            // An item in a slot is rendered without the values of its container.
+            const group = groupId
+              ? document.getElementById(groupId)
+              : item.parentElement.closest('.accordion[data-accordion-single]');
             const allowMultiple =
               header.getAttribute('data-accordion-allow-multiple') === 'true';
-            if (groupId && !allowMultiple) {
-              collapseGroupSiblings(item, groupId);
+            if (group && !allowMultiple) {
+              collapseGroupSiblings(item, group);
             }
           }
 

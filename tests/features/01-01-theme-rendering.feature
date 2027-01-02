@@ -68,3 +68,13 @@ Feature: Horizon Aid theme - The site renders through the theme without errors
      When I press the key "Escape"
      Then ".map-info-card[data-country-code='KE']" should be hidden
       And the focused element should match ".map path[data-iso-a2='KE']"
+
+  @check @theme
+  Scenario: An accordion keeps one item open at a time
+    Given I am an anonymous user
+     When I go to "/about"
+      And I wait until the page is loaded
+     Then ".accordion-block.is-expanded" should have a count of 1
+     When I click on the element ".accordion-block:nth-child(2) .accordion-block__header"
+     Then ".accordion-block:nth-child(2).is-expanded" should have a count of 1
+      And ".accordion-block.is-expanded" should have a count of 1

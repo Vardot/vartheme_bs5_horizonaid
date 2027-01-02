@@ -10,6 +10,8 @@
  *    URL to the clipboard as a graceful fallback so the control is still
  *    useful — and adds a `webshare--copied` flash so the user gets feedback.
  *
+ * The "Copy site URL" platform copies the address in the same way.
+ *
  * Web Share API notes (per the W3C spec):
  *  - Requires transient activation: only call from inside the click handler.
  *  - title / text / url are all passed; text + url are the fields most
@@ -75,6 +77,14 @@
 
   Drupal.behaviors.webshareNative = {
     attach(context) {
+      once('webshare-copy', '.webshare-copy-url', context).forEach((button) => {
+        button.addEventListener('click', async () => {
+          if (await copyToClipboard(button.dataset.url)) {
+            flashCopied(button);
+          }
+        });
+      });
+
       once('webshare-native', '.webshare', context).forEach((wrapper) => {
         const button = wrapper.querySelector('.webshare__native-button');
         if (!button) {

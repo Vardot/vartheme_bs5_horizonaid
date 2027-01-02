@@ -8,6 +8,9 @@
  *
  * Available properties:
  * - date: ISO 8601 date string for the datetime attribute (e.g. 2025-01-31). Defaults to today's date.
+ * - timestamp: UNIX timestamp, used in place of the date.
+ * - timestamp_end: UNIX timestamp of the end. A later day shows as the last day.
+ * - show_time: (true|false) Show the time after the date. Defaults to `false`.
  * - size: Font size class. (fs-1|fs-2|fs-3|fs-4|fs-5|fs-6) Defaults to none (inherits from context).
  * - text_color: Bootstrap text color utility class.
  *              (text-primary|text-secondary|text-success|text-danger|text-warning|
@@ -37,13 +40,33 @@
 {# Variables: scalar props with schema defaults. #}
 {% set date = date|default('now'|date('Y-m-d')) %}
 {% set text_color = text_color|default('text-body') %}
-{% set format = format|default('M j, Y')|t({}, {'context': 'PHP date format'}) ~ '' %}
+{% set format = format|default('M j, Y') %}
 {% set icon = icon|default('none') %}
+{% set show_time = show_time ?? false %}
 
 {# Logic: a Smart Date field item gives a UNIX timestamp and wins over an ISO
  # 8601 date string. format_date renders both in the site's timezone. #}
 {% set timestamp = timestamp|default(null) %}
 {% set stamp = timestamp ?: date|date('U') %}
+{% set end_stamp = timestamp_end|default(null) ?: stamp %}
+
+{# Logic: first and last day. In the same year only the last one names it. #}
+{% set is_range = end_stamp|format_date('custom', 'Ymd') > stamp|format_date('custom', 'Ymd') %}
+{% set same_year = end_stamp|format_date('custom', 'Y') == stamp|format_date('custom', 'Y') %}
+{% set formats_without_year = { 'M j, Y': 'M j', 'j F Y': 'j F', 'F j, Y': 'F j', 'j M Y': 'j M' } %}
+{% set start_format = is_range and same_year ? formats_without_year[format]|default(format) : format %}
+{% set date_text = stamp|format_date('custom', start_format|t({}, {'context': 'PHP date format'}) ~ '') %}
+{% if is_range %}
+  {% set date_text = date_text ~ ' – ' ~ end_stamp|format_date('custom', format|t({}, {'context': 'PHP date format'}) ~ '') %}
+{% endif %}
+
+{# Logic: a whole day, from 0:00 to 23:59, has no time to show. #}
+{% set hours = stamp|format_date('custom', 'Hi') ~ end_stamp|format_date('custom', 'Hi') %}
+{% set has_time = show_time and hours not in ['00000000', '00002359'] %}
+{% if has_time %}
+  {% set time_text = stamp|format_date('custom', 'G:i') ~ (end_stamp > stamp ? ' - ' ~ end_stamp|format_date('custom', 'G:i')) %}
+  {% set date_text = '@date, @time'|t({'@date': date_text, '@time': time_text}) %}
+{% endif %}
 
 {# Logic: optional utility classes, only when set. #}
 {% set size_classes = size is defined and size is not empty ? [size] : [] %}
@@ -64,12 +87,13 @@
 ]|merge(size_classes)|merge(weight_classes)|merge(text_color_classes) %}
 
 {% set attributes = attributes.addClass(classes) %}
-{% set attributes = attributes.setAttribute('datetime', stamp|format_date('custom', 'Y-m-d')) %}
+{% set attributes = attributes.setAttribute('datetime', stamp|format_date('custom', has_time ? 'Y-m-d\\TH:i:sP' : 'Y-m-d')) %}
 
 {# Print the HTML. #}
 <time{{ attributes }}>
   {% if icon != 'none' %}
     <i class="bi bi-{{ icon }} d-inline-block lh-1 fs-5" aria-hidden="true"></i>
   {% endif %}
-  <span>{{ stamp|format_date('custom', format) }}</span>
+  {# A time zone such as +03 reads from left to right in every language. #}
+  <span>{{ date_text }}{% if has_time %} <bdi>{{ stamp|format_date('custom', 'T') }}</bdi>{% endif %}</span>
 </time>

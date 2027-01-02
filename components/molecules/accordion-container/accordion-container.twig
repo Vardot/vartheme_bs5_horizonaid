@@ -42,6 +42,9 @@
 
 {# Logic: build attributes. #}
 {% set attributes = attributes.setAttribute('id', accordion_id).addClass(['accordion']) %}
+{% if not always_open %}
+  {% set attributes = attributes.setAttribute('data-accordion-single', true) %}
+{% endif %}
 
 {# Print the HTML. #}
 <div{{ attributes }}>

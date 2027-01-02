@@ -262,11 +262,6 @@
     -webkit-appearance: none;
     appearance: none;
 
-    &.webshare--copied {
-      color: var(--webshare-copied-color);
-      background: var(--webshare-copied-bg);
-    }
-
     .bi {
       display: inline-flex;
       align-items: center;
@@ -289,6 +284,12 @@
         fill: var(--webshare-icon-color);
       }
     }
+  }
+
+  &__item > button.webshare--copied {
+    --webshare-icon-color: var(--webshare-copied-color);
+
+    background: var(--webshare-copied-bg);
   }
 
   &__native-icon {

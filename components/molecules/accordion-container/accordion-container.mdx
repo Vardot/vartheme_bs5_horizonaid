@@ -10,7 +10,7 @@ A wrapper that manages a group of collapsible **Accordion block** items, stacked
 
 - `always_open: true` lets multiple items be expanded at the same time
 - Nested items can still override the container's grouping individually with their own `always_open: true`
-- The items are rendered before the container: give each one the container's `id` as `parent_id`, as in the examples
+- An item without a `parent_id` belongs to the container it stands in
 - Leave `id` empty to have the container generate a unique ID automatically
 - Items always keep their own rounded corners and background — there is no edge-to-edge "flush" mode
 

@@ -82,6 +82,22 @@
   background-color: transparent;
 }
 
+.view-id-blog.view-display-id-all {
+  scroll-margin-top: 24rem;
+}
+
+@media (min-width: 768px) {
+  .view-id-blog.view-display-id-all {
+    scroll-margin-top: 18.5625rem;
+  }
+}
+
+@media (min-width: 992px) {
+  .view-id-blog.view-display-id-all {
+    scroll-margin-top: 12.5625rem;
+  }
+}
+
 .views-exposed-form[id^="views-exposed-form-blog"] > [class*="form-item-search"] input {
   padding-inline-end: 2.5rem;
   background-image: url("data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3e%3cpath fill=%27%230073e6%27 d=%27M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0%27/%3e%3c/svg%3e");
@@ -153,6 +169,11 @@
 .facets-widget-checkbox .form-check-label {
   max-width: 100%;
   hyphens: auto;
+}
+
+div:has(> .block-views[class*="search-date-block"]) > h2:not(:has(+ .block)),
+div:has(> .block-views[class*="search-date-block"]) > h2:not(:has(+ .block)) + * {
+  display: none;
 }
 
 .block-views[class*="search-date-block"] .views-exposed-form {

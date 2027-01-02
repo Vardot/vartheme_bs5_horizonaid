@@ -246,11 +246,6 @@
   appearance: none;
 }
 
-.webshare__native-button.webshare--copied {
-  color: var(--webshare-copied-color);
-  background: var(--webshare-copied-bg);
-}
-
 .webshare__native-button .bi {
   display: inline-flex;
   align-items: center;
@@ -272,6 +267,12 @@
 
 .webshare__native-button svg path {
   fill: var(--webshare-icon-color);
+}
+
+.webshare__item > button.webshare--copied {
+  --webshare-icon-color: var(--webshare-copied-color);
+
+  background: var(--webshare-copied-bg);
 }
 
 .webshare__native-icon {

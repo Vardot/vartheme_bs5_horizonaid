@@ -19,11 +19,12 @@
  * integer, so only the numeric core is counted up — any non-numeric prefix
  * (`$`) and suffix (`K+`, `M`, `%`) are kept static around it instead of
  * being dropped, and decimal precision (e.g. `4.8`) is preserved throughout
- * the animation rather than rounded to a whole number.
+ * the animation rather than rounded to a whole number. The digits and signs
+ * are those of the text, not those of the visitor's browser language.
  */
 ((Drupal, once) => {
   const COUNT_UP_DURATION = 1800;
-  const NUMBER_PATTERN = /-?[\d,]*\.?\d+/;
+  const NUMBER_PATTERN = /\d(?:[\d.,]*\d)?/;
 
   const easeOutCubic = (t) => 1 - (1 - t) ** 3;
 
@@ -43,21 +44,37 @@
       ),
     );
 
-  const formatCount = (value, decimals) =>
-    value.toLocaleString(undefined, {
-      minimumFractionDigits: decimals,
-      maximumFractionDigits: decimals,
-    });
+  // Finds the signs in a number: `1,200` has a group sign, `3.2` a decimal
+  // sign, `1.200,5` has both. One sign before three digits is a group sign.
+  const readFormat = (numberText) => {
+    const signs = numberText.replace(/\d/g, '');
+    const last = signs.slice(-1);
+    const digitsAfter = numberText.length - numberText.lastIndexOf(last) - 1;
+    const hasBoth = new Set(signs).size > 1;
+    const hasDecimals = last !== '' && (hasBoth || digitsAfter !== 3);
+    return {
+      decimals: hasDecimals ? digitsAfter : 0,
+      decimalSign: last,
+      groupSign: hasBoth || !hasDecimals ? signs.slice(0, 1) : '',
+    };
+  };
 
-  const animateCountUp = (el, target, duration, prefix, suffix, decimals) => {
+  const formatCount = (value, { decimals, decimalSign, groupSign }) => {
+    const [whole, rest] = value.toFixed(decimals).split('.');
+    const number = whole.replace(/\B(?=(\d{3})+$)/g, groupSign);
+    return rest ? number + decimalSign + rest : number;
+  };
+
+  const animateCountUp = (el, text, target, duration, render) => {
     const start = performance.now();
 
     const tick = (now) => {
       const progress = Math.min((now - start) / duration, 1);
-      const current = easeOutCubic(progress) * target;
-      el.textContent = prefix + formatCount(current, decimals) + suffix;
       if (progress < 1) {
+        el.textContent = render(easeOutCubic(progress) * target);
         window.requestAnimationFrame(tick);
+      } else {
+        el.textContent = text;
       }
     };
 
@@ -88,26 +105,18 @@
         const numberText = match[0];
         const prefix = raw.slice(0, match.index);
         const suffix = raw.slice(match.index + numberText.length);
-        const target = parseFloat(numberText.replace(/,/g, ''));
-        if (Number.isNaN(target)) {
-          return;
-        }
-        const decimals = (numberText.split('.')[1] || '').length;
+        const format = readFormat(numberText);
+        const target =
+          Number(numberText.replace(/\D/g, '')) / 10 ** format.decimals;
+        const render = (value) => prefix + formatCount(value, format) + suffix;
 
-        el.textContent = prefix + formatCount(0, decimals) + suffix;
+        el.textContent = render(0);
 
         const observer = new IntersectionObserver(
           (entries, obs) => {
             entries.forEach((entry) => {
               if (entry.isIntersecting) {
-                animateCountUp(
-                  el,
-                  target,
-                  COUNT_UP_DURATION,
-                  prefix,
-                  suffix,
-                  decimals,
-                );
+                animateCountUp(el, raw, target, COUNT_UP_DURATION, render);
                 obs.unobserve(entry.target);
               }
             });
@@ -116,6 +125,11 @@
         );
 
         observer.observe(el);
+
+        // The number that is printed is never one from the middle of the count.
+        window.addEventListener('beforeprint', () => {
+          el.textContent = raw;
+        });
       });
     },
   };

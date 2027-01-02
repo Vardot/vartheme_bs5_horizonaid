@@ -3,12 +3,29 @@
     content: none !important;
   }
 
-  *,
-  *:before,
-  *:after {
+  :root:root body *,
+  :root:root body *:before,
+  :root:root body *:after {
     color: #000 !important;
     background: transparent !important;
     box-shadow: none !important;
     text-shadow: none !important;
+  }
+
+  :root:root body [class*="bg-"] {
+    background: #fff !important;
+  }
+
+  .page > header[role="banner"] {
+    position: static !important;
+  }
+
+  .card.h-100 {
+    height: auto !important;
+  }
+
+  .footer img,
+  [class*="bg-"] > img {
+    filter: brightness(0);
   }
 }

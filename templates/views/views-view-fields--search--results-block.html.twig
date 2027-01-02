@@ -1,0 +1,28 @@
+{#
+/**
+ * @file
+ * One search result: content in its view mode, a Canvas page as the same card.
+ */
+#}
+{% if fields.title_1 is defined %}
+  {# A Canvas page has no view modes, so its card is made here. #}
+  {% set page = row._object.getEntity() %}
+  {% embed 'vartheme_bs5_horizonaid:card-impressed' with {
+    equal_height: true,
+    stretched_link: true,
+    link_url: path('entity.canvas_page.canonical', { canvas_page: page.id() }),
+    page: page,
+  } only %}
+    {% block overlay %}
+      {{ include('vartheme_bs5_horizonaid:taxonomy', { label: 'Page'|t ~ '', size: 'taxonomy-lg', color: 'taxonomy-primary' }, false) }}
+    {% endblock %}
+    {% block content %}
+      {{ include('vartheme_bs5_horizonaid:heading', { heading_text: page.label, level: 2, text_size: 'h3' }, false) }}
+      {% if page.description.value %}
+        {{ include('vartheme_bs5_horizonaid:text', { text: page.description.value|e, text_size: 'fs-5' }, false) }}
+      {% endif %}
+    {% endblock %}
+  {% endembed %}
+{% else %}
+  {{ include('@views/views-view-fields.html.twig') }}
+{% endif %}

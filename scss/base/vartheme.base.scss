@@ -17,6 +17,22 @@ em.placeholder {
   background-color: unset !important;
 }
 
+// A long word or address goes on in the next line. From md a title keeps its
+// words, also in a narrow column.
+body {
+  overflow-wrap: break-word;
+}
+
+@include media-breakpoint-up(md) {
+  :is(h1, h2, h3, h4, h5, h6):not(.card *, .card-events *) {
+    overflow-wrap: normal;
+  }
+}
+
+.d-flex > .rich-text {
+  min-width: 0;
+}
+
 // Texts and headings are smaller on phones.
 @include media-breakpoint-down(md) {
   :root {

@@ -85,11 +85,11 @@ Use this component when you need a reusable accordion item that can:
 
 ## Notes
 
-- An item in the slot of an Accordion container is rendered before the container and does not receive its values: set `parent_id` and `always_open` on the item.
+- An item in the slot of an Accordion container is rendered before the container and does not receive its values. Without a `parent_id` it belongs to that container; set `always_open` on the item to keep it independent.
 - When `item_id` is empty, a unique ID is generated so the `heading-*` / `body-*` IDs stay unique on the page.
 - Expand/collapse is handled by `accordion-block.js` toggling an `is-expanded` class — no Bootstrap Collapse plugin is used. The header title switches to the accent color on hover, and the plus icon fades its vertical stroke into a minus on expand, both via `accordion-block.scss`.
 - The body height animates with a CSS `grid-template-rows` transition (0fr → 1fr) rather than a measured pixel height, so it works without JavaScript computing sizes.
-- Grouping (only one item open at a time) is driven by `data-accordion-parent` / `data-accordion-allow-multiple` attributes read by `accordion-block.js`, which looks up the ancestor by ID and collapses its other open, non-`always_open` items.
+- Grouping (only one item open at a time) is driven by `data-accordion-parent` / `data-accordion-allow-multiple` attributes read by `accordion-block.js`, which looks up the ancestor by ID, or else the accordion container, and collapses its other open, non-`always_open` items.
 - In the Canvas / SDC component preview, items are forced open so their body content is visible while editing.
 - When `accordion_content` is empty, a placeholder body is rendered via the `vartheme_bs5_horizonaid:text` component.
 - Boolean props (`open_by_default`, `always_open`) are validated by SDC and arrive as real booleans.

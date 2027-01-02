@@ -22,6 +22,17 @@ props:
       type: integer
       title: Date (timestamp)
       description: "UNIX timestamp, e.g. bound from a Smart Date field item. Takes precedence over date."
+    timestamp_end:
+      type: integer
+      title: End date (timestamp)
+      description: "UNIX timestamp of the end, e.g. bound from a Smart Date field item. Shows the last day when it is not the first one."
+    show_time:
+      type: boolean
+      title: Show the time
+      description: "Shows the start and end time after the date. A whole day has none."
+      default: false
+      examples:
+        - false
     format:
       type: string
       title: Date format

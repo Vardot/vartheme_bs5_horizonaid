@@ -35,5 +35,16 @@ import templateSource from './date.twig?raw';
 } only %}
 ```
 
+An event of several days:
+
+```twig
+{% include 'vartheme_bs5_horizonaid:date' with {
+  timestamp: 1812787200,
+  timestamp_end: 1816947000,
+  format: 'j F Y',
+  show_time: true
+} only %}
+```
+
 ## Source code
 <Source code={templateSource} />

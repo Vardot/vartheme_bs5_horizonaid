@@ -97,10 +97,10 @@ Use this component when you need a reusable accordion wrapper that can:
 
 ## Notes
 
-- The items are rendered before the container and do not receive its values. Give each item the container's `id` as `parent_id`, as in the examples. An always-open group needs no `parent_id`.
+- The items are rendered before the container and do not receive its values. An item without a `parent_id` belongs to the container it stands in.
 - If no `id` is provided, an `accordion-*` ID is generated automatically.
 - Items stack in a flex column with a fixed gap (`accordion-container.scss`); each item keeps its own rounded corners and background — there is no edge-to-edge "flush" mode.
-- Grouping is enforced entirely in `accordion-block.js`: each item's header carries a `data-accordion-parent` attribute pointing at this container's ID, so opening one item collapses its open siblings within the same container (unless `always_open` is enabled, either on the container or on the individual item).
+- Grouping is enforced entirely in `accordion-block.js`: the container carries a `data-accordion-single` attribute, so opening one item collapses its open siblings within the same container (unless `always_open` is enabled, either on the container or on the individual item).
 - When `always_open` is enabled, opening one item does not close the others.
 - When the `accordion_content` slot is empty, a built-in two-item demo accordion is rendered for preview purposes.
 - Boolean props (`always_open`) are validated by SDC and arrive as real booleans.

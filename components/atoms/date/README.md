@@ -9,6 +9,7 @@ Use this component when you need a machine-readable, accessible date that can:
 - render an ISO 8601 date (`YYYY-MM-DD`) inside a `<time datetime="...">` element
 - show the date as human-readable visible text (`M j, Y`, e.g. `Jan 31, 2025`)
 - default to today's date when no date is provided
+- show the first and last day and the time of an event
 - apply a Bootstrap text color utility
 - optionally apply a Bootstrap font-size utility
 
@@ -23,6 +24,9 @@ Use this component when you need a machine-readable, accessible date that can:
 ### Content
 
 - `date`: ISO 8601 date string (`YYYY-MM-DD`); defaults to today's date. Uses `format: date` so Drupal Canvas maps it to a datetime field.
+- `timestamp`: UNIX timestamp, used in place of `date`. Bind a Smart Date field to it.
+- `timestamp_end`: UNIX timestamp of the end. Shows the last day when it is not the first one.
+- `show_time`: show the start and end time after the date — `true` / `false`; defaults to `false`
 
 ### Appearance
 
@@ -54,6 +58,17 @@ Use this component when you need a machine-readable, accessible date that can:
 } only %}
 ```
 
+An event of several days, `12 June – 30 July 2027, 11:00 - 14:30 +03`:
+
+```twig
+{% include 'vartheme_bs5_horizonaid:date' with {
+  timestamp: 1812787200,
+  timestamp_end: 1816947000,
+  format: 'j F Y',
+  show_time: true
+} only %}
+```
+
 Minimal usage (defaults to today's date and `text-body`):
 
 ```twig
@@ -65,3 +80,4 @@ Minimal usage (defaults to today's date and `text-body`):
 - The `datetime` attribute carries the raw ISO value while the visible text is formatted as `M j, Y`.
 - The base classes `vb-date` and `gap-2` are always applied; `text_color` and `size` are merged in only when set.
 - When `date` is empty, the template falls back to the current date.
+- In the same year only the last day names it. A whole day, from 0:00 to 23:59, shows no time.

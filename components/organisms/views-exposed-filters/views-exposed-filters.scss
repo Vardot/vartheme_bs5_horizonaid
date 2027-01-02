@@ -111,6 +111,19 @@
   background-color: transparent;
 }
 
+// A list with AJAX comes into view after a filter. Its filters stay above it.
+.view-id-blog.view-display-id-all {
+  scroll-margin-top: $spacer * 24;
+
+  @include media-breakpoint-up(md) {
+    scroll-margin-top: $spacer * 18.5625;
+  }
+
+  @include media-breakpoint-up(lg) {
+    scroll-margin-top: $spacer * 12.5625;
+  }
+}
+
 // The keyword field of the resources has the magnifier.
 .views-exposed-form[id^='views-exposed-form-blog']
   > [class*='form-item-search']
@@ -177,6 +190,14 @@
 .facets-widget-checkbox .form-check-label {
   max-width: 100%;
   hyphens: auto;
+}
+
+// Search rail: without filters below, a heading and the line after it stay hidden.
+div:has(> .block-views[class*='search-date-block']) > h2:not(:has(+ .block)) {
+  &,
+  & + * {
+    display: none;
+  }
 }
 
 // The rail's Date Published form sits inside the rail panel, so it drops its own.

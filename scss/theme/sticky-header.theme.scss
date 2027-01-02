@@ -21,11 +21,11 @@
 }
 
 // What gets the focus, or is the target of a link, must not end up behind the
-// header. sticky-header.js writes the height.
+// header. sticky-header.js writes the height, 5.25rem count until then.
 :root {
   scroll-padding-top: calc(
     var(--drupal-displace-offset-top, 0px) +
-      var(--vartheme-sticky-header-height, 0px) + #{$spacer * 0.5}
+      var(--vartheme-sticky-header-height, #{$spacer * 5.25}) + #{$spacer * 0.5}
   );
 }
 

@@ -6,12 +6,34 @@
     content: none !important;
   }
 
-  *,
-  *:before,
-  *:after {
+  // Stronger than the !important colors of Bootstrap and of the brand kit.
+  :root:root body *,
+  :root:root body *:before,
+  :root:root body *:after {
     color: #000 !important;
     background: transparent !important;
     box-shadow: none !important;
     text-shadow: none !important;
+  }
+
+  // A box over a picture stays a box.
+  :root:root body [class*='bg-'] {
+    background: #fff !important;
+  }
+
+  // On paper the header stays at the top of the first page.
+  .page > header[role='banner'] {
+    position: static !important;
+  }
+
+  // A card that starts on the page before keeps its last lines.
+  .card.h-100 {
+    height: auto !important;
+  }
+
+  // White pictures: the logo of the footer and the icons on a color.
+  .footer img,
+  [class*='bg-'] > img {
+    filter: brightness(0);
   }
 }
