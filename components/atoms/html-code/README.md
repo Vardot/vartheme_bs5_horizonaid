@@ -36,3 +36,4 @@ Use this component when you need to:
 
 - The `code` value is rendered with the Twig `raw` filter — only ever pass trusted content, as no sanitization or escaping is applied.
 - When `code` is empty (or whitespace only), the component renders nothing.
+- The token `[current-date:custom:Y]` becomes the current year. Other tokens stay as they are.

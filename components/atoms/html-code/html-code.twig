@@ -7,6 +7,7 @@
  *
  * Available properties:
  * - code: Raw HTML markup string. Use only with trusted content.
+ *         The token [current-date:custom:Y] becomes the current year.
  *         Defaults to empty.
  *
  * Available attributes:
@@ -28,6 +29,9 @@
 
 {# Variables: scalar props with schema defaults. #}
 {% set code = code|default('') %}
+
+{# Logic: a copyright line names the current year. #}
+{% set code = code|replace({'[current-date:custom:Y]': 'now'|date('Y')}) %}
 
 {# Print the HTML. #}
 {% if code|trim is not empty %}

@@ -25,9 +25,13 @@ final class EmptyParts implements TrustedCallbackInterface {
   ];
 
   /**
-   * The components that print an empty tag, with the prop of their content.
+   * The components that have no use without the value of this prop.
    */
-  private const CONTENT_PROPS = ['image' => 'media', 'rich-text' => 'text'];
+  private const CONTENT_PROPS = [
+    'button' => 'href',
+    'image' => 'media',
+    'rich-text' => 'text',
+  ];
 
   /**
    * The rank of content: below the headings, which have the ranks 1 to 6.

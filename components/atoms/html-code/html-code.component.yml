@@ -6,7 +6,7 @@ props:
     code:
       type: string
       title: HTML code
-      description: "Adds raw HTML markup. Use only with trusted content."
+      description: "Adds raw HTML markup. Use only with trusted content. The token [current-date:custom:Y] becomes the current year."
       pattern: (.|\r?\n)*
       examples:
         - "<p class=\"mb-0\">Hello <strong>world</strong>.</p>"

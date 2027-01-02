@@ -18,6 +18,7 @@
  *
  * Available attributes:
  * - attributes: HTML attributes for the time element.
+ * - time_attributes: HTML attributes for the time after the date.
  *
  * Available slots:
  * - N/A
@@ -65,7 +66,11 @@
 {% set has_time = show_time and hours not in ['00000000', '00002359'] %}
 {% if has_time %}
   {% set time_text = stamp|format_date('custom', 'G:i') ~ (end_stamp > stamp ? ' - ' ~ end_stamp|format_date('custom', 'G:i')) %}
-  {% set date_text = '@date, @time'|t({'@date': date_text, '@time': time_text}) %}
+  {# The time and its zone stay on one line. A zone such as +03 reads from left
+   # to right in every language. #}
+  {% set time_attributes = time_attributes|default(create_attribute()).addClass(['text-nowrap']) %}
+  {% set time_text %}<span{{ time_attributes }}>{{ time_text }} <bdi>{{ stamp|format_date('custom', 'T') }}</bdi></span>{% endset %}
+  {% set date_text = '@date, @time'|t({'@date': date_text, '@time': { '#markup': time_text ~ '' }|render}) %}
 {% endif %}
 
 {# Logic: optional utility classes, only when set. #}
@@ -94,6 +99,5 @@
   {% if icon != 'none' %}
     <i class="bi bi-{{ icon }} d-inline-block lh-1 fs-5" aria-hidden="true"></i>
   {% endif %}
-  {# A time zone such as +03 reads from left to right in every language. #}
-  <span>{{ date_text }}{% if has_time %} <bdi>{{ stamp|format_date('custom', 'T') }}</bdi>{% endif %}</span>
+  <span>{{ date_text }}</span>
 </time>
