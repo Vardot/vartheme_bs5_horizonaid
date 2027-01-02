@@ -25,6 +25,7 @@ Feature: Horizon Aid theme - The site renders through the theme without errors
      Then ".navbar" should be visible
       And ".navbar-nav" should be attached
       And ".navbar-nav .nav-link" should be visible
+      And ".navbar-nav .nav-item--cta" should have a count of 1
 
   @check @theme
   Scenario: An interior page renders through the same theme

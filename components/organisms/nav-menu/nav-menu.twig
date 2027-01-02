@@ -54,12 +54,24 @@
   ]|merge(nav_menu_utility_classes)
 %}
 
+{# Logic: the classes of each link, set in the form of the menu link. #}
+{% set link_classes = [] %}
+{% for item in items %}
+  {% set own_classes = item.url.options.attributes.class %}
+  {% set own_classes = (own_classes is iterable ? own_classes|join(' ') : own_classes)|split(' ') %}
+  {% set link_classes = link_classes|merge([own_classes|filter(v => v is not empty)]) %}
+{% endfor %}
+
+{# Logic: a link with the class `btn` is the button; without one it is the last link. #}
+{% set has_cta_item = link_classes|filter(own_classes => 'btn' in own_classes) is not empty %}
+
 {# Print the HTML. #}
 {% if items %}
   {% set attributes = attributes.addClass(nav_menu_classes) %}
   <ul{{ attributes }}>
     {% for item in items %}
-      {% set is_cta_item = last_item_is_cta and loop.last and not (item.is_expanded and item.below) %}
+      {% set own_classes = link_classes[loop.index0] %}
+      {% set is_cta_item = last_item_is_cta and (has_cta_item ? 'btn' in own_classes : loop.last) and not (item.is_expanded and item.below) %}
       {% set nav_item_classes = [
         'nav-item',
         item.is_expanded and item.below ? 'dropdown' : '',
@@ -67,12 +79,7 @@
         item.in_active_trail ? 'active',
         is_cta_item ? 'nav-item--cta',
       ] %}
-      {% set nav_link_classes = is_cta_item ? ['btn', 'btn-primary', 'nav-link--cta'] : ['nav-link'] %}
-      {% if item.url.options.attributes.class is iterable %}
-        {% set nav_link_classes = nav_link_classes|merge(item.url.options.attributes.class) %}
-      {% elseif item.url.options.attributes.class %}
-        {% set nav_link_classes = nav_link_classes|merge([item.url.options.attributes.class]) %}
-      {% endif %}
+      {% set nav_link_classes = (is_cta_item ? ['btn', 'btn-primary', 'nav-link--cta'] : ['nav-link'])|merge(own_classes) %}
       <li class="{{ nav_item_classes|join(' ') }}">
         {% if item.is_expanded and item.below %}
           <a href="{{ item.url }}" class="{{ nav_link_classes|merge(['dropdown-toggle'])|join(' ') }}" data-bs-toggle="dropdown" aria-expanded="false">{{ item.title }}</a>
@@ -92,7 +99,7 @@
           {% if item.url %}
           {% set nav_link_attributes = {class: nav_link_classes}|merge(item.link_attributes ?? {}) %}
           {# An icon class draws a character of the icon font, which would be part of the link's name. #}
-          {% if 'bi' in nav_link_classes|join(' ')|split(' ') %}
+          {% if 'bi' in own_classes %}
             {% set nav_link_attributes = {'aria-label': item.url.options.attributes['aria-label'] ?? item.title}|merge(nav_link_attributes) %}
           {% endif %}
           {{ link(item.title, item.url, nav_link_attributes) }}

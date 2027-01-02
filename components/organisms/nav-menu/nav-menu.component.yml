@@ -68,8 +68,9 @@ props:
     last_item_is_cta:
       type: boolean
       title: Last item is a CTA button
-      description: When enabled, styles the last top-level item (e.g. "Donate") as
-        a pill-shaped button instead of a plain link. Used by the main menu only.
+      description: When enabled, styles the link with the class "btn" (e.g. "Donate")
+        as a pill-shaped button instead of a plain link. Without such a link it is
+        the last top-level item. Used by the main menu only.
       default: false
       examples:
         - false

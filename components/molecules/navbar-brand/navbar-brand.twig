@@ -33,7 +33,7 @@
 
 {# Declare a function called image that returns an image tag with all its attributes. #}
 {% macro image(src, width, height, alt) %}
-  <img src="{{ src }}" height="{{ height }}" width="{{ width }}" alt="{{ alt|default('') }}" class="brand-logo-image" />
+  <img src="{{ src }}" height="{{ height }}" width="{{ width }}" alt="{{ alt|default('') }}" class="brand-logo-image mw-100 object-fit-contain" />
 {% endmacro %}
 
 {# Variables: scalar props with schema defaults. #}

@@ -516,10 +516,17 @@ a {
   }
 }
 
+// The logo ends before the search and menu buttons, also with a large text size.
 // A language switcher has its own line below the logo.
 @include media-breakpoint-down(md) {
-  .page > header[role='banner'] .row:has(.navbar-toggler) .block-language {
-    margin-block-start: 1rem;
+  .page > header[role='banner'] .row:has(.navbar-toggler) {
+    .navbar-brand {
+      max-width: calc(100% - #{$spacer * 5.5});
+    }
+
+    .block-language {
+      margin-block-start: 1rem;
+    }
   }
 }
 
@@ -559,11 +566,28 @@ a {
 @include media-breakpoint-up(lg) {
   .page > header[role='banner'] .navbar-nav {
     padding: 0;
-    gap: $spacer * 2.25;
+    gap: ($spacer * 0.5) ($spacer * 2.25);
   }
 
   .page > header[role='banner'] .nav-item--cta {
     margin-inline-start: $spacer * -0.5;
+  }
+
+  // A long menu goes on in a second line, the search stays beside it.
+  .page > header[role='banner'] .block:has(.navbar-collapse) {
+    flex: 1 1 0;
+    max-width: max-content;
+  }
+}
+
+// One more link fits in the line with less space between the links.
+@include media-breakpoint-between(lg, xl) {
+  .page > header[role='banner'] .navbar-nav:has(> :nth-child(7)) {
+    column-gap: $spacer;
+
+    .nav-item--cta {
+      margin-inline-start: 0;
+    }
   }
 }
 
